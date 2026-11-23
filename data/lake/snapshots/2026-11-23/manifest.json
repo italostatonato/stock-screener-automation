@@ -1,0 +1,43 @@
+{
+  "data_execucao": "2026-11-23",
+  "created_at": "2026-11-23T21:31:08",
+  "layer": "lake_snapshot",
+  "schema_version": 1,
+  "files": [
+    {
+      "name": "fii_universe.parquet",
+      "path": "data/lake/snapshots/2026-11-23/fii_universe.parquet",
+      "rows": 551,
+      "columns": 33,
+      "sha256": "c5f893abbd4580c4b3ca17584face2ff77a215dbbeaf51d717febf4e39a177a6"
+    },
+    {
+      "name": "acoes_universe.parquet",
+      "path": "data/lake/snapshots/2026-11-23/acoes_universe.parquet",
+      "rows": 958,
+      "columns": 20,
+      "sha256": "a8069bfd89f587897a1a759e069b85c5342130be643cc98c2f92bd08be9122f3"
+    },
+    {
+      "name": "top_fiis.parquet",
+      "path": "data/lake/snapshots/2026-11-23/top_fiis.parquet",
+      "rows": 20,
+      "columns": 32,
+      "sha256": "3c00056f3d924440a7a0aa55c466eacfc180198214de35e0a92ea36474913b73"
+    },
+    {
+      "name": "top_acoes.parquet",
+      "path": "data/lake/snapshots/2026-11-23/top_acoes.parquet",
+      "rows": 20,
+      "columns": 19,
+      "sha256": "0cc8cb55ec98e5d9fc34d8a4a2d43d5f9c1c2543a08e4337a6c7c8699b15f0f4"
+    },
+    {
+      "name": "carteira.parquet",
+      "path": "data/lake/snapshots/2026-11-23/carteira.parquet",
+      "rows": 40,
+      "columns": 6,
+      "sha256": "0ebb337bd141739ef78013815503b29da51f37955163bd97174578c606357dca"
+    }
+  ]
+}
