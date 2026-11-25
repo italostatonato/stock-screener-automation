@@ -5,15 +5,17 @@ HTML = Path("docs/index.html").read_text(encoding="utf-8")
 
 
 def test_dashboard_tabs_e_buscas_tem_rotulos_acessiveis():
-    assert 'role="tablist" aria-label="Seções do Radar Semanal"' in HTML
-    assert HTML.count('role="tab"') == 6
-    assert 'aria-controls="introducao" aria-selected="true"' in HTML
+    assert 'role="tablist" aria-label="Seções do site da Psyche"' in HTML
+    assert HTML.count('role="tab"') == 7
+    assert 'aria-controls="introducao" aria-selected="false"' in HTML
+    assert 'aria-controls="psyche" aria-selected="true"' in HTML
+    assert 'role="tabpanel" aria-labelledby="tab-psyche" aria-hidden="false"' in HTML
     assert 'aria-controls="overview" aria-selected="false"' in HTML
     assert 'for="searchFiis">Buscar FII ou setor</label>' in HTML
     assert 'for="searchAcoes">Buscar ação ou empresa</label>' in HTML
     assert "item.setAttribute('aria-selected',active?'true':'false')" in HTML
     assert "item.setAttribute('aria-hidden',active?'false':'true')" in HTML
-    ordem = ["introducao", "overview", "hibrida", "modelos", "top20", "indicadores"]
+    ordem = ["psyche", "introducao", "overview", "hibrida", "modelos", "top20", "indicadores"]
     posicoes = [HTML.index(f'id="tab-{tab}"') for tab in ordem]
     assert posicoes == sorted(posicoes)
 
@@ -24,6 +26,23 @@ def test_dashboard_graficos_tem_descricao_e_textos_revisados():
     assert "Índices em base 100 para comparação visual" in HTML
     assert "Carteira FIIs Top 20 ·" not in HTML
     assert "Carteira Ações Top 20 ·" not in HTML
+
+
+def test_aba_psyche_reune_metodo_e_materiais_com_destinos_validos():
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(HTML, "html.parser")
+    panel = soup.select_one('#psyche[role="tabpanel"]')
+    assert panel.select_one("h1").get_text(strip=True) == "Psyche"
+    assert [item.get_text(strip=True) for item in panel.select(".psyche-steps h3")] == [
+        "Diagnóstico", "Propostas de solução", "Aplicação"
+    ]
+    for link in panel.select('.psyche-hero a[href^="#"]'):
+        assert panel.find(id=link["href"][1:]) is not None
+    materials = panel.select(".psyche-materials a")
+    assert len({link["href"] for link in materials}) == 4
+    assert all(link["href"].startswith("https://www.instagram.com/") for link in materials)
+    assert panel.select_one('a[href="https://forms.gle/H348RcDqoMCkNsoTA"]') is not None
 
 
 def test_dashboard_mobile_reduz_histograma_e_nao_forca_scroll_ml():
@@ -80,7 +99,7 @@ def test_dashboard_compensa_cabecalho_fixo_e_respeita_reducao_de_movimento():
 
 
 def test_dashboard_mobile_tem_alvos_e_textos_mais_legiveis():
-    assert ".tab,.kpi-window,.chart-period,.hero-tag-link,.github-top,.ml-chart-toggle{min-height:44px" in HTML
+    assert ".tab,.kpi-window,.chart-period,.hero-tag-link,.topbar-link,.ml-chart-toggle{min-height:44px" in HTML
     assert ".kpi .label{font-size:11px!important" in HTML
     assert "#fiis .metric span,#acoes .metric span{font-size:11px!important" in HTML
 
@@ -128,7 +147,13 @@ def test_visao_geral_nao_exibe_mais_a_faixa_de_kpis():
 
 
 def test_dashboard_tabelas_tem_legendas_acessiveis():
-    assert HTML.count('<caption class="sr-only">') == 7
+    from bs4 import BeautifulSoup
+
+    tables = BeautifulSoup(HTML, "html.parser").find_all("table")
+    assert tables
+    for table in tables:
+        caption = table.find("caption", recursive=False)
+        assert caption and caption.get_text(strip=True)
 
 
 def test_visao_geral_prioriza_mudancas_lideres_e_um_unico_grafico():
@@ -149,6 +174,8 @@ def test_score_fontes_e_histograma_ficam_na_introducao():
     soup = BeautifulSoup(HTML, "html.parser")
     score = soup.find(id="score")
     assert score.find_parent(id="introducao") is not None
+    assert soup.select_one('#tab-introducao').get_text(strip=True) == "Radar Semanal"
+    assert soup.select_one('#introducao #radar-semanal .hero-copy h1').get_text(" ", strip=True) == "Radar Semanal"
     assert score.find(id="scoreChart") is not None
     assert "Fontes de dados" in score.get_text()
     assert "Sobre o projeto" in score.get_text()

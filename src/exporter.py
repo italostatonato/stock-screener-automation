@@ -3,12 +3,14 @@
 import json
 import logging
 import os
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
 
 from src.ml_confidence import add_confidence_to_performance_records, build_ml_confidence_summary
 from src.ml_horizons import prediction_horizons, predictions_for_horizon
+from src.scorer import score_breakdown_acao, score_breakdown_fii
 logger = logging.getLogger(__name__)
 
 
@@ -241,7 +243,7 @@ def _calc_tendencia(val_hoje, val_anterior, threshold_pct=2.0) -> str:
         return "neutro"
 
 
-def _load_previous_json(data_dir: str, data_hoje: str) -> dict:
+def _load_previous_json(data_dir: str, data_hoje: str, days_back: int = 1) -> dict:
     try:
         index_path = os.path.join(data_dir, "index.json")
         if not os.path.exists(index_path):
@@ -250,7 +252,8 @@ def _load_previous_json(data_dir: str, data_hoje: str) -> dict:
         with open(index_path, encoding="utf-8") as f:
             datas = json.load(f)
 
-        datas_anteriores = [d for d in sorted(datas, reverse=True) if d < data_hoje]
+        cutoff = (date.fromisoformat(data_hoje) - timedelta(days=days_back)).isoformat()
+        datas_anteriores = [d for d in sorted(datas, reverse=True) if d <= cutoff]
         if not datas_anteriores:
             return {}
 
@@ -426,6 +429,60 @@ def _load_parquet_safe(path: str) -> pd.DataFrame:
     except Exception as e:
         logger.warning(f"Nao foi possivel carregar parquet {path}: {e}")
         return pd.DataFrame()
+
+
+def _ranking_movements(output_dir, data_dir, date, acoes, fiis):
+    previous = _load_previous_json(output_dir, date, days_back=7)
+    previous_date = previous.get("data")
+    if not previous_date:
+        return {}
+    movements = {"data_anterior": previous_date}
+    snapshots = os.path.join(data_dir, "lake", "snapshots")
+    classes = (
+        ("acoes", "Ação", "acoes_universe.parquet", acoes, score_breakdown_acao),
+        ("fiis", "FUNDOS", "fii_universe.parquet", fiis, score_breakdown_fii),
+    )
+    for key, ticker_col, filename, current, breakdown in classes:
+        current_tickers = {row[ticker_col] for row in current if row.get(ticker_col)}
+        previous_tickers = {row[ticker_col] for row in previous.get(key, []) if row.get(ticker_col)}
+        changed = current_tickers ^ previous_tickers
+        if not current_tickers or not previous_tickers or not changed:
+            continue
+        before = _load_parquet_safe(os.path.join(snapshots, previous_date, filename))
+        after = _load_parquet_safe(os.path.join(snapshots, date, filename))
+        if any(not {ticker_col, "Status", "Score"}.issubset(frame.columns) for frame in (before, after)):
+            continue
+        entries = {}
+        for ticker in sorted(changed):
+            first = before[before[ticker_col].eq(ticker)]
+            last = after[after[ticker_col].eq(ticker)]
+            detail = {}
+            for name, rows in (("anterior", first), ("atual", last)):
+                if len(rows) == 1:
+                    detail[name] = {"status": _safe(rows.iloc[0]["Status"]), "score": _safe(rows.iloc[0]["Score"])}
+                elif rows.empty:
+                    detail[name] = {"status": "Ativo ausente do universo coletado"}
+            if len(first) == len(last) == 1:
+                factors = []
+                initial = breakdown(first.iloc[0], before)
+                final = breakdown(last.iloc[0], after)
+                # Guard against applying today's formula to snapshots scored with other weights.
+                reconstructed = [_finite_number(row.iloc[0]["Score"]) for row in (first, last)]
+                values = [sum((item["percentil"] if item["percentil"] is not None else 50.0) * item["peso"]
+                              for item in parts.values()) for parts in (initial, final)]
+                if all(score is not None and abs(score - value) <= 0.10 for score, value in zip(reconstructed, values)):
+                    for indicator, old in initial.items():
+                        new = final[indicator]
+                        if old["percentil"] is None or new["percentil"] is None:
+                            continue
+                        points = round((new["percentil"] - old["percentil"]) * new["peso"], 2)
+                        if points:
+                            factors.append({"indicador": indicator, "pontos": points})
+                    detail["fatores"] = sorted(factors, key=lambda factor: -abs(factor["pontos"]))[:2]
+            if detail:
+                entries[ticker] = detail
+        movements[key] = entries
+    return movements
 
 
 def _combine_current_frames(*frames: pd.DataFrame) -> pd.DataFrame:
@@ -1339,6 +1396,79 @@ _ML_HISTORY_SCORE_COLUMNS = {
 }
 
 
+def _ml_champion_portfolios(ml_dir: str, file_suffix: str, ticker_col: str, as_of: str) -> dict:
+    """Compare fixed Top 20 selections on the same fully observed 7-day windows."""
+    if not as_of:
+        return {}
+    predictions = _load_parquet_safe(os.path.join(ml_dir, f"model_predictions_{file_suffix}.parquet"))
+    dataset = _load_parquet_safe(os.path.join(ml_dir, f"dataset_{file_suffix}.parquet"))
+    return_col, result_col = "Retorno_Futuro_7d", "Data_Futura_7d"
+    if not {"Data_Execucao", "Ticker", "score_top"}.issubset(predictions):
+        return {}
+    if not {"Data_Execucao", ticker_col, return_col, result_col}.issubset(dataset):
+        return {}
+
+    predicted = predictions_for_horizon(predictions, 7).copy()
+    actual = dataset[["Data_Execucao", ticker_col, return_col, result_col]].rename(columns={ticker_col: "Ticker"})
+    for frame in (predicted, actual):
+        frame["Data_Execucao"] = pd.to_datetime(frame["Data_Execucao"], errors="coerce").dt.strftime("%Y-%m-%d")
+        frame["Ticker"] = frame["Ticker"].astype("string").str.strip().str.upper()
+    actual[result_col] = pd.to_datetime(actual[result_col], errors="coerce").dt.strftime("%Y-%m-%d")
+    actual[return_col] = pd.to_numeric(actual[return_col], errors="coerce")
+    actual = actual.dropna(subset=["Data_Execucao", "Ticker"]).drop_duplicates(["Data_Execucao", "Ticker"], keep="last")
+    predicted = predicted.dropna(subset=["Data_Execucao", "Ticker"])
+    predicted = predicted[predicted["Data_Execucao"].le(as_of) & predicted["Ticker"].ne("")]
+    samples = predicted.drop_duplicates(["Data_Execucao", "Ticker"], keep="last").merge(
+        actual, on=["Data_Execucao", "Ticker"], how="left"
+    )
+    current = {}
+    realized = {name: {} for name in _ML_HISTORY_SCORE_COLUMNS.values()}
+    for reference_date, group in samples.groupby("Data_Execucao", sort=True):
+        expected = (date.fromisoformat(reference_date) + timedelta(days=7)).isoformat()
+        for column, model in _ML_HISTORY_SCORE_COLUMNS.items():
+            if column not in group:
+                continue
+            scores = pd.to_numeric(group[column], errors="coerce")
+            top = (group.assign(_score=scores).loc[np.isfinite(scores)]
+                   .sort_values(["_score", "Ticker"], ascending=[False, True]).head(20))
+            if len(top) < 20:
+                continue
+            assets = [{"ticker": row.Ticker, "score": round(float(score), 2)}
+                      for row, score in zip(top.itertuples(), top["_score"])]
+            if reference_date == as_of:
+                current[model] = {"data_previsao": reference_date, "ativos": assets}
+            result_dates = top[result_col]
+            returns = top[return_col]
+            if result_dates.isna().any() or result_dates.nunique() != 1 or not np.isfinite(returns).all():
+                continue
+            result_date = result_dates.iloc[0]
+            if not expected <= result_date <= as_of:
+                continue
+            realized[model][reference_date, result_date] = {
+                "data_previsao": reference_date, "data_resultado": result_date, "retorno": float(returns.mean()),
+                "ativos": [dict(asset, retorno=float(value)) for asset, value in zip(assets, returns)],
+            }
+
+    baseline = realized["Score Top"]
+    candidates = {model: windows for model, windows in realized.items() if model != "Score Top"
+                  and len(windows.keys() & baseline.keys()) >= ML_MIN_VALID_WINDOWS}
+    if not candidates:
+        return {}
+    common = sorted(set(baseline).intersection(*candidates.values()))
+    if len(common) < ML_MIN_VALID_WINDOWS:
+        return {}
+    alphas = {model: float(np.median([windows[window]["retorno"] - baseline[window]["retorno"]
+                                    for window in common])) for model, windows in candidates.items()}
+    champion = min(alphas, key=lambda model: (-alphas[model], model))
+    latest = common[-1]
+    result = realized[champion][latest]
+    return {
+        "modelo": champion, "janelas_validas": len(common), "alpha_mediano": alphas[champion],
+        "atual": current.get(champion),
+        "realizada": dict(result, retorno_score_top=baseline[latest]["retorno"]),
+    }
+
+
 def _model_performance_history_records(
     predictions_path: str,
     dataset_path: str,
@@ -1589,6 +1719,10 @@ def _calc_modelos_ml(top_fiis: pd.DataFrame = None, top_acoes: pd.DataFrame = No
         },
         "performance": performance,
         "performance_historica": performance_history,
+        "carteiras_campeas": {
+            "acoes": _ml_champion_portfolios(ml_dir, "acoes", "Ação", data_hoje),
+            "fiis": _ml_champion_portfolios(ml_dir, "fiis", "FUNDOS", data_hoje),
+        },
         "guardrails": {
             "min_janelas_validas_projecao": ML_MIN_VALID_WINDOWS,
             "limite_retorno_esperado_abs_pct": ML_MAX_ABS_EXPECTED_RETURN * 100.0,
@@ -1634,7 +1768,7 @@ def export_dashboard_json(
 
     fii_cols = [
         "FUNDOS", "NOME", "Nome", "NOME DO FUNDO", "RAZÃO SOCIAL", "SETOR",
-        "PREÇO ATUAL (R$)", "DIVIDEND YIELD", "P/VP",
+        "PREÇO ATUAL (R$)", "DIVIDEND YIELD", "DY (12M) ACUMULADO", "P/VP",
         "LIQUIDEZ DIÁRIA (R$)", "PATRIMÔNIO LÍQUIDO", "VOLATILIDADE",
         "VPA", "ÚLTIMO DIVIDENDO", "NUM. COTISTAS",
     ]
@@ -1682,6 +1816,7 @@ def export_dashboard_json(
         "data": data_hoje,
         "fiis": fiis_records,
         "acoes": acoes_records,
+        "movimentacao_ranking": _ranking_movements(output_dir, data_dir, data_hoje, acoes_records, fiis_records),
         "indicadores": {
             "cambio": market_data.get("cambio", {}),
             "cripto": market_data.get("cripto", []),

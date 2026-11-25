@@ -1,6 +1,12 @@
 import pandas as pd
+import pytest
 
-from src.exporter import _apply_ml_prediction_guardrails, _model_performance_history_records, _latest_records_from_predictions
+from src.exporter import (
+    _apply_ml_prediction_guardrails,
+    _latest_records_from_predictions,
+    _ml_champion_portfolios,
+    _model_performance_history_records,
+)
 
 
 def test_ranking_rejects_old_date_and_different_horizon(tmp_path):
@@ -65,6 +71,34 @@ def test_model_performance_history_preserva_janela_e_calcula_alpha(tmp_path):
     assert by_model["Score Top"]["Ativos_Top20"] == 20
     assert by_model["Score Top"]["Alpha_vs_Score_Top"] == 0.0
     assert by_model["Ridge"]["Alpha_vs_Score_Top"] < 0
+
+
+def test_campeao_compara_janelas_comuns_e_preserva_carteira_publicada(tmp_path):
+    predictions = []
+    actual = []
+    dates = ["2026-01-02", "2026-01-09", "2026-01-16", "2026-01-23", "2026-01-30", "2026-02-06"]
+    for date, result_date in zip(dates, dates[1:]):
+        for i in range(22):
+            ticker = f"TEST{i:02d}"
+            predictions.append({"Data_Execucao": date, "Ticker": ticker, "Horizonte": "7d",
+                                "score_top": i, "score_ridge": 21-i, "score_catboost": i})
+            # Leave a selected asset unobserved in one historical window.
+            if date != dates[2] or i != 0:
+                actual.append({"Data_Execucao": date, "Ação": ticker, "Data_Futura_7d": result_date,
+                               "Retorno_Futuro_7d": (22-i)/100})
+    pd.DataFrame(predictions).to_parquet(tmp_path / "model_predictions_acoes.parquet", index=False)
+    pd.DataFrame(actual).to_parquet(tmp_path / "dataset_acoes.parquet", index=False)
+
+    champion = _ml_champion_portfolios(str(tmp_path), "acoes", "Ação", dates[4])
+
+    assert champion["modelo"] == "Ridge"
+    assert champion["janelas_validas"] == 3
+    assert champion["alpha_mediano"] == pytest.approx(.02)
+    assert champion["atual"]["data_previsao"] == dates[4]
+    assert champion["realizada"]["data_resultado"] == dates[4]
+    assert champion["realizada"]["data_previsao"] == dates[3]
+    assert champion["realizada"]["retorno"] == pytest.approx(.125)
+    assert [row["ticker"] for row in champion["realizada"]["ativos"]] == [f"TEST{i:02d}" for i in range(20)]
 
 
 def test_ml_guardrail_oculta_projecao_com_amostra_insuficiente():

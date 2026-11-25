@@ -19,18 +19,18 @@ function renderingContext(data = {}) {
   const elements = {};
   const context = vm.createContext({
     state: {data, marketFallbackAttempted: true},
-    document: {getElementById(id) { return elements[id] ||= {innerHTML:'', textContent:'', value:''}; }},
+    document: {getElementById(id) { return elements[id] ||= {innerHTML:'', textContent:'', value:'', scrollLeft:0,scrollWidth:0,clientWidth:0}; }},
     scoreOf:()=>0, fmtNum:value=>Number(value).toFixed(2), fmtMoney:()=> 'R$ 10,00',
     fmtPct:()=> '1,00%', fmtBig:()=> '10',
     finite:value=>value!=null&&Number.isFinite(Number(value)),
-    recNum:()=> '0',recPct:()=> '0%',mlScore:()=> '0',mlReturn:()=> '0%',
+    mlScore:()=> '0',mlReturn:()=> '0%',BR:'pt-BR',
     mlExpectedReturn:()=> '0',mlRankMovement:()=>'',mlStatusClass:()=>'',renderMlPerformanceChart:()=>{},
     trendIcon:()=>'',scoreBar:()=>'',relativeTone:()=>'',metric:()=>'',sectorColor:()=> '#2563EB',
     hybridSettings:{weights:{acoes_top20:.3,fiis_top20:.3}},
     fullAssetName:()=>'',signed:()=> '0',fmtCryptoPrice:()=> 'R$ 10,00',changeMarkup:()=>'',
   });
   vm.runInContext(lines.find(line=>line.startsWith('    const escapeAttr =')), context);
-  for (const name of ['recurringAssetCell','renderRecorrentesTable','mlAssetCell',
+  for (const name of ['recurringCard','recurringCsvRows','syncRecurringScroll','renderRecorrentes','fmtDateShort','mlAssetCell','renderMlChampionPortfolios',
                       'renderMlModelsTables','renderFiiSectorLegend','cardFii','cardAcao',
                       'renderCards','hybridTickers','renderHybridHoldings','renderFx','loadLiveMarketFallback']) {
     vm.runInContext(source(name), context);
@@ -39,11 +39,10 @@ function renderingContext(data = {}) {
 }
 
 const cases = [
-  ['ticker recorrente', m=>({recorrentes:{acoes:[{ticker:m}]}}), 'renderRecorrentesTable()', 'recorrentesTableBody'],
-  ['alias ticker recorrente', m=>({recorrentes:{fiis:[{Ticker:m}]}}), 'renderRecorrentesTable()', 'recorrentesTableBody'],
-  ['empresa recorrente', m=>({recorrentes:{acoes:[{ticker:'TEST3',empresa:m}]}}), 'renderRecorrentesTable()', 'recorrentesTableBody'],
-  ['setor recorrente', m=>({recorrentes:{fiis:[{ticker:'TEST11',setor:m}]}}), 'renderRecorrentesTable()', 'recorrentesTableBody'],
-  ['data recorrente', m=>({recorrentes:{fiis:[{ticker:'TEST11',ultima_aparicao:m}]}}), 'renderRecorrentesTable()', 'recorrentesTableBody'],
+  ['ticker recorrente', m=>({recorrentes:{acoes:[{ticker:m}]}}), 'renderRecorrentes()', 'recorrentes-acoes-grid'],
+  ['alias ticker recorrente', m=>({recorrentes:{fiis:[{Ticker:m}]}}), 'renderRecorrentes()', 'recorrentes-fiis-grid'],
+  ['empresa recorrente', m=>({recorrentes:{acoes:[{ticker:'TEST3',empresa:m}]}}), 'renderRecorrentes()', 'recorrentes-acoes-grid'],
+  ['setor recorrente', m=>({recorrentes:{fiis:[{ticker:'TEST11',setor:m}]}}), 'renderRecorrentes()', 'recorrentes-fiis-grid'],
   ['ticker ML', m=>({modelos_ml:{ranking:{acoes:[{Tipo:'ACAO',Ticker:m}]}}}), 'renderMlModelsTables()', 'mlRankingBody'],
   ['nome ML', m=>({modelos_ml:{ranking:{acoes:[{Tipo:'ACAO',Ticker:'TEST3',Nome:m}]}}}), 'renderMlModelsTables()', 'mlRankingBody'],
   ['legenda FII', m=>({fiis:[{SETOR:m}]}), 'renderFiiSectorLegend(state.data.fiis)', 'fiiSectorLegend'],
@@ -69,6 +68,36 @@ for (const [label, makeData, code, id] of cases) {
     }
   });
 }
+
+test('cards recorrentes mantêm a posição quando filtrados e exportam a lista completa', () => {
+  const acoes=Array.from({length:6},(_,i)=>({ticker:`ACAO${i}`,empresa:'Companhia',score_medio:80,ultima_aparicao:'2026-11-23'}));
+  const fiis=[{Ticker:'TEST11',ultima_aparicao:'<img src=x>'}];
+  const {context,elements}=renderingContext({recorrentes:{acoes,fiis}});
+  vm.runInContext('renderRecorrentes()',context);
+  assert.doesNotMatch(elements['recorrentes-fiis-grid'].innerHTML, /<img|Invalid Date/);
+  assert.match(elements['recorrentes-acoes-grid'].innerHTML, /23\/11\/2026/);
+  const grid=elements['recorrentes-acoes-grid'];
+  assert.match(grid.innerHTML, /ACAO5/);
+  grid.clientWidth=400;
+  grid.scrollWidth=1600;
+  grid.scrollLeft=600;
+  vm.runInContext('syncRecurringScroll(document.getElementById("recorrentes-acoes-grid"), document.getElementById("recorrentes-acoes-scroll"))',context);
+  const slider=elements['recorrentes-acoes-scroll'];
+  assert.equal(slider.value,'50');
+  assert.equal(slider.hidden,false);
+  const search=elements['recorrentes-acoes-search'];
+  search.value='acao5';
+  grid.scrollWidth=400;
+  search.oninput();
+  assert.match(grid.innerHTML, /Posição 6/);
+  assert.doesNotMatch(grid.innerHTML, /ACAO0/);
+  assert.equal(grid.scrollLeft,0);
+  assert.equal(slider.value,'0');
+  assert.equal(slider.hidden,true);
+  const csv=vm.runInContext('recurringCsvRows(state.data.recorrentes.acoes,state.data.recorrentes.fiis)',context);
+  assert.equal(csv.length,7);
+  assert.equal(csv[1][7],'TEST11');
+});
 
 test('timestamp de câmbio é escapado mesmo depois de truncado', () => {
   const {context, elements} = renderingContext({indicadores:{cambio:{'USD/BRL':{valor:10,atualizado_em:'<b>X</b>'}}}});

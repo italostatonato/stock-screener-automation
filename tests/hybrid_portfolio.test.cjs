@@ -69,6 +69,19 @@ function history(){
 }
 const close=(actual,expected,epsilon=1e-8)=>assert.ok(Math.abs(actual-expected)<epsilon,`${actual} != ${expected}`);
 
+test('allocation tooltips use the same holdings, budget and cash as the purchase simulation',()=>{
+  const {run,elements}=loadDashboard();
+  run('renderHybridPortfolio()');
+  const bar=elements.hybridDistributionBar.innerHTML;
+  assert.match(bar,/AAAA3, BBBB4/);
+  assert.match(bar,/Valor-alvo: R\$\s3\.000,00/);
+  assert.match(bar,/Aplicado na simulação: R\$\s3\.000,00/);
+  assert.match(elements.hybridDistributionLegend.innerHTML,/data-tooltip-trigger/);
+  elements.hybridAmount.edit('500,00');
+  assert.match(elements.hybridDistributionBar.innerHTML,/Informe um aporte válido/);
+  assert.doesNotMatch(elements.hybridDistributionBar.innerHTML,/Valor-alvo:/);
+});
+
 test('all inline scripts compile',()=>{
   const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
   scripts.forEach((match,index)=>new vm.Script(match[1],{filename:`dashboard-script-${index}`}));
@@ -396,7 +409,22 @@ test('monetary results use historical contributions and update when the investme
   elements.hybridAmount.edit('20.000,00');
   assert.match(elements.hybridCompositionBody.innerHTML,/-R\$\s18,00/);
   assert.match(elements.hybridCompositionBody.innerHTML,/Saldo teórico: R\$\s19\.982,00/);
-  assert.equal((elements.hybridCompositionBody.innerHTML.match(/<td(?:\s|>)/g)||[]).length,25);
+  assert.equal((elements.hybridCompositionBody.innerHTML.match(/<td(?:\s|>)/g)||[]).length,30);
+});
+
+test('estimated distributions use equal weights and the selected duration, with no invented missing yields',()=>{
+  const data=fixture();
+  data.acoes[0]['Dividend Yield']=.02;
+  data.acoes[1]['Dividend Yield']=.08;
+  data.fiis[0]['DY (12M) ACUMULADO']=.12;
+  const {run}=loadDashboard(data);
+  assert.equal(run('estimateHybridProventos(state.data,"acoes_top20",10000,.3,365)'),15000);
+  assert.equal(run('estimateHybridProventos(state.data,"fiis_top20",10000,.3,90)'),8877);
+  assert.equal(run('estimateHybridProventos(state.data,"cdi",10000,.2,365)'),null);
+  assert.equal(run('estimateHybridProventos(state.data,"fiis_top20",10000,.3,0)'),null);
+  run('delete state.data.fiis[0]["DY (12M) ACUMULADO"]');
+  assert.equal(run('estimateHybridProventos(state.data,"fiis_top20",10000,.3,365)'),null);
+  assert.equal(run('estimateHybridProventos(state.data,"fiis_top20",10000,0,365)'),0);
 });
 
 test('every time-series chart starts at 3M and preserves a later explicit period selection',()=>{

@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Radar Semanal · Ações e FIIs BR</title>
-  <meta name="description" content="Entenda ações, FIIs, cotas e indicadores de investimento. Explore os rankings e compare o desempenho das seleções do Radar Semanal." />
-  <meta name="theme-color" content="#0b1020" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <title>Psyche · Finanças pessoais</title>
+  <meta name="description" content="Conheça o Método Psyche, explore materiais de organização financeira e acompanhe ações, FIIs e indicadores no Radar Semanal." />
+  <meta name="theme-color" content="#1F3552" />
+  <link rel="icon" type="image/png" href="assets/psyche/psyche-symbol.png" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="assets/vendor/imask-7.6.1.min.js"></script>
   <style>
+    @font-face{font-family:"Sora";src:url("assets/psyche/Sora-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("assets/psyche/SourceSans3-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:"Source Sans 3";src:url("assets/psyche/SourceSans3-Semibold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
     :root{
       --bg:#080c18; --surface:#0e1426; --surface2:#111a31; --card:#121b32;
       --border:rgba(148,163,184,.18); --border-strong:rgba(148,163,184,.35);
@@ -985,7 +986,7 @@
     .compare-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.chart-ai{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(90deg,rgba(227,190,114,.10),rgba(8,12,24,.45));box-shadow:none}.chart-ai b{margin:0;padding-right:12px;border-right:1px solid rgba(227,190,114,.24)}
     .metric-scale-legend,.sector-legend{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;color:var(--muted2);font-size:10px;margin:-8px 0 12px}.metric-scale-legend b,.sector-legend b{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.scale-dot,.sector-swatch{width:8px;height:8px;border-radius:50%;background:var(--swatch)}.metric.tone-high{border-color:rgba(52,211,153,.34);background:rgba(52,211,153,.075)}.metric.tone-mid{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.055)}.metric.tone-low{border-color:rgba(251,113,133,.26);background:rgba(251,113,133,.055)}.metric.tone-neutral{opacity:.94}.metric-tone-label{display:block;margin-top:4px!important;font-size:8px!important;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.tone-high .metric-tone-label{color:var(--good)}.tone-mid .metric-tone-label{color:var(--warn)}.tone-low .metric-tone-label{color:var(--bad)}
     .asset-card.fii{--sector-color:var(--fii);border-color:color-mix(in srgb,var(--sector-color) 28%,rgba(177,195,222,.14))!important}.asset-card.fii:before{background:linear-gradient(90deg,var(--sector-color),transparent)}.sector-badge{display:inline-flex;align-items:center;gap:6px;color:var(--sector-color);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}.sector-badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sector-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--sector-color) 13%,transparent)}
-    .rec-group-head th{font-size:11px!important;letter-spacing:.12em!important;text-align:center!important}.rec-group-head .group-acao{color:var(--acao)!important;background:color-mix(in srgb,var(--acao) 8%,#121b32)}.rec-group-head .group-fii{color:var(--fii)!important;background:color-mix(in srgb,var(--fii) 8%,#121b32);border-left:3px solid color-mix(in srgb,var(--fii) 60%,transparent)}#recorrentes .rec-table tbody td:nth-child(8),#recorrentes .rec-table thead tr:not(.rec-group-head) th:nth-child(7){border-left:3px solid color-mix(in srgb,var(--fii) 55%,transparent);padding-left:18px}.rec-table tbody tr:hover td{background:rgba(255,255,255,.018)}
+    .rec-table tbody tr:hover td{background:rgba(255,255,255,.018)}
     .rank-movement{display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:2px 5px;border-radius:999px;font-size:9px;font-weight:900;vertical-align:middle}.rank-movement.up{color:var(--good);background:rgba(52,211,153,.10)}.rank-movement.down{color:var(--bad);background:rgba(251,113,133,.10)}.rank-movement.same{color:var(--muted);background:rgba(148,163,184,.09)}.rank-movement.new{color:var(--accent);background:rgba(227,190,114,.10)}
     .ml-evolution-panel{position:relative;overflow:hidden;border-color:rgba(214,180,111,.30);background:radial-gradient(circle at 92% 0,rgba(167,139,250,.11),transparent 30%),linear-gradient(145deg,rgba(18,27,50,.88),rgba(8,13,26,.82))}.ml-evolution-panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--accent),var(--acao),var(--fii))}.ml-evolution-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:12px}.ml-evolution-copy{max-width:720px}.ml-chart-controls{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.ml-control-group{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid rgba(177,195,222,.15);border-radius:999px;background:rgba(4,8,17,.32)}.ml-control-label{padding:0 6px;color:var(--muted2);font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}.ml-chart-toggle{border:0;border-radius:999px;padding:7px 10px;background:transparent;color:var(--muted);font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}.ml-chart-toggle:hover{color:var(--text);background:rgba(255,255,255,.05)}.ml-chart-toggle.active{color:#0b1020;background:var(--accent)}.ml-evolution-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 10px}.ml-evolution-stat{padding:10px 12px;border:1px solid rgba(177,195,222,.12);border-radius:13px;background:rgba(4,8,17,.22)}.ml-evolution-stat small{display:block;color:var(--muted2);font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.ml-evolution-stat b{display:block;margin-top:3px;color:var(--text);font-size:14px}.ml-evolution-stat em{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-style:normal}.ml-evolution-chart{height:380px}.ml-evolution-note{display:flex;align-items:center;gap:8px;min-height:18px;margin-top:8px}.ml-evolution-note .warning-dot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.08)}
     .score-warning{position:relative;border-color:rgba(251,191,36,.42)!important;background:linear-gradient(145deg,rgba(251,191,36,.12),rgba(11,17,31,.82))!important}.score-warning:before{content:"!";position:absolute;right:20px;top:18px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--warn);color:#171006;font-size:18px;font-weight:900}.score-warning-copy{padding:12px 14px;border-left:3px solid var(--warn);border-radius:0 12px 12px 0;background:rgba(251,191,36,.075);font-weight:800}.score-warning-copy strong{color:#ffe4a3}
@@ -1015,12 +1016,16 @@
     .hybrid-distribution{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--border)}
     .hybrid-distribution figcaption{margin-bottom:10px;font-size:14px;font-weight:800}
     .hybrid-distribution-bar{display:flex;width:100%;height:38px;overflow:hidden;border-radius:8px;background:var(--surface2)}
-    .hybrid-distribution-bar>span{flex-shrink:0;height:100%;display:flex;align-items:center;justify-content:center;color:#08111f;font-size:14px;font-weight:900}
+    .hybrid-distribution-bar>span{flex-shrink:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--segment-text);font-size:14px;font-weight:900;cursor:help}
+    .hybrid-distribution-bar>span:hover{box-shadow:inset 0 0 0 2px currentColor}
     .hybrid-distribution-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
-    .hybrid-distribution-legend li{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px}
+    .hybrid-distribution-legend li{min-width:0}
+    .hybrid-distribution-legend button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:4px 6px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:help}
+    .hybrid-distribution-legend button:hover,.hybrid-distribution-legend button:focus-visible{background:var(--psyche-ivory)}
+    .hybrid-distribution-legend button:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
     .hybrid-distribution-legend i{flex:0 0 10px;width:10px;height:10px;border-radius:3px}
     .hybrid-distribution-legend b{margin-left:auto;font-variant-numeric:tabular-nums}
-    @media(max-width:620px){.hybrid-distribution-legend{grid-template-columns:1fr 1fr;gap:10px 20px}}
+    @media(max-width:620px){.hybrid-distribution-legend{grid-template-columns:1fr 1fr;gap:2px 12px}.hybrid-distribution-legend button{min-height:44px}}
     .allocation-weight{display:flex;align-items:center;gap:4px;color:var(--allocation-color);font-size:26px;font-weight:800}
     .allocation-weight input{width:112px;min-height:48px;max-width:100%;padding:6px 8px;border:1px solid var(--allocation-color);border-radius:10px;background:rgba(4,8,17,.28);color:inherit;font:inherit;font-size:26px}
     .hybrid-presets button:focus-visible,.allocation-weight input:focus-visible,.hybrid-money-input:focus-within{outline:2px solid var(--accent);outline-offset:3px}
@@ -1053,7 +1058,7 @@
     .kpi .note,.kpi-windowbar .window-label{color:#91a0b6!important}
 
     @media(max-width:720px){
-      .tab,.kpi-window,.chart-period,.hero-tag-link,.github-top,.ml-chart-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+      .tab,.kpi-window,.chart-period,.hero-tag-link,.topbar-link,.ml-chart-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
       .section-head{align-items:stretch!important;flex-direction:column;gap:12px!important}
       .toolbar{width:100%}
       .kpi{min-height:116px!important}
@@ -1337,7 +1342,6 @@
     }
 
     /* Overview: small weekly summaries, then compact cards for each ranked asset. */
-body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-strip{display:none}
 #overview .section-head{align-items:center;margin:24px 0 22px;gap:12px}
 #overview .section-head h2{font-size:30px!important}
 #overview .section-head .desc{font-size:14px;margin-top:4px}
@@ -1356,6 +1360,9 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
 #overview .overview-change-line{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
 #overview .overview-same-selection{margin:0!important;font-size:14px!important;line-height:1.45!important}
 #overview .ticker-chip{font-size:12px;min-height:24px;padding:3px 7px;border-radius:6px}
+#overview .ticker-chip[data-tooltip]{font-family:inherit;cursor:help}
+#overview .ticker-chip:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+#overview .ticker-chip.exit{color:var(--bad)}
 #overview .overview-position-changes{margin-top:6px;color:var(--muted);font-size:13px}
 #overview .overview-position-changes p{margin:0;padding:4px 0;line-height:1.45}
 #overview .overview-position-changes .movement-list{margin-top:8px}
@@ -1435,15 +1442,502 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
     #score .score-dy-values{font-variant-numeric:tabular-nums;line-height:2}
     #score .score-note-link{color:var(--accent);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:28px}
     @media(max-width:760px){.score-dy-layout{grid-template-columns:1fr;gap:16px}.score-dy-result{padding:16px}.score-dy-table th,.score-dy-table td{padding:10px 6px;font-size:12px}}
+    /* Psyche 2026 — identidade oficial aplicada ao Radar Semanal. */
+    :root{
+      --psyche-navy:#1F3552;
+      --psyche-blue:#356589;
+      --psyche-sand:#E7DECF;
+      --psyche-ivory:#F7F3EB;
+      --psyche-gold:#B29153;
+      --psyche-gold-bright:#E9CC98;
+      --psyche-white:#FCFAF5;
+      --psyche-muted-blue:#C7D8E7;
+      --psyche-ink:#294765;
+      --bg:var(--psyche-ivory);
+      --surface:var(--psyche-white);
+      --surface2:#EEE7DB;
+      --card:var(--psyche-white);
+      --border:rgba(31,53,82,.15);
+      --border-strong:rgba(31,53,82,.30);
+      --text:var(--psyche-navy);
+      --muted:#526A82;
+      --muted2:#70839A;
+      --accent:var(--psyche-gold);
+      --accent2:var(--psyche-blue);
+      --acao:var(--psyche-blue);
+      --fii:var(--psyche-gold);
+      --good:#1E6B57;
+      --bad:#A64B45;
+      --warn:#B47A2B;
+      --shadow:0 20px 55px rgba(31,53,82,.10);
+      --radius:20px;
+      --font-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    html{color-scheme:light;scrollbar-color:var(--psyche-gold) var(--psyche-sand)}
+    body{
+      background:
+        radial-gradient(58rem 26rem at -10% 0%,rgba(178,145,83,.16),transparent 66%),
+        radial-gradient(52rem 30rem at 105% 6%,rgba(53,101,137,.11),transparent 64%),
+        linear-gradient(180deg,#FBF8F2 0%,var(--psyche-ivory) 46%,#F1EADD 100%) !important;
+      color:var(--text);
+      font-family:var(--font-sans);
+      letter-spacing:0;
+    }
+    h1,h2,h3,h4,.brand-name,.ticker,.kpi .value,.market-price,.rank{font-family:"Sora",var(--font-sans) !important}
+    ::selection{background:var(--psyche-gold-bright);color:var(--psyche-navy)}
+    :where(a,button,input,summary):focus-visible{outline:3px solid color-mix(in srgb,var(--psyche-gold) 72%,white);outline-offset:3px}
+
+    .topbar{
+      background:rgba(31,53,82,.97) !important;
+      border-bottom:1px solid rgba(233,204,152,.36) !important;
+      box-shadow:0 12px 34px rgba(31,53,82,.16) !important;
+      backdrop-filter:blur(18px);
+    }
+    .nav{min-height:76px !important}
+    .brand-area{gap:18px}
+    .brand{gap:11px;color:var(--psyche-white);text-decoration:none}
+    .logo{
+      flex:none;
+      width:46px !important;
+      height:46px !important;
+      padding:5px;
+      border:1px solid rgba(233,204,152,.64);
+      border-radius:14px !important;
+      background:var(--psyche-white) !important;
+      box-shadow:none !important;
+    }
+    .logo img{display:block;width:100%;height:100%;object-fit:contain}
+    .brand-name{font-size:20px !important;font-weight:600 !important;letter-spacing:-.025em !important;color:var(--psyche-white)}
+    .brand small{margin-top:4px;color:var(--psyche-muted-blue) !important;font-size:12px !important;letter-spacing:.015em !important}
+    .brand-links{display:flex;flex:none;align-items:center;gap:6px}
+    .topbar-link{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      min-height:42px;
+      padding:8px 13px;
+      border:1px solid rgba(233,204,152,.42);
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      color:var(--psyche-white);
+      font-size:13px;
+      font-weight:800;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .topbar-link svg{width:17px;height:17px;flex:none}
+    .topbar-link:hover{border-color:var(--psyche-gold-bright);background:rgba(255,255,255,.10)}
+    .brand:focus-visible,.topbar-link:focus-visible{outline-color:var(--psyche-gold-bright) !important}
+    .topbar-link--instagram{
+      border-color:var(--psyche-gold-bright);
+      background:var(--psyche-gold-bright);
+      color:var(--psyche-navy);
+    }
+    .topbar-link--instagram:hover{background:color-mix(in srgb,var(--psyche-gold-bright) 72%,var(--psyche-white))}
+    .tabs{gap:4px}
+    .tab{min-height:42px;padding:9px 12px !important;color:var(--psyche-muted-blue) !important;font-size:14px !important;font-weight:600 !important;border-radius:10px !important}
+    .tab:hover{background:rgba(255,255,255,.07) !important;color:var(--psyche-white) !important;border-color:transparent !important}
+    .tab.active{background:var(--psyche-ivory) !important;color:var(--psyche-navy) !important;border-color:transparent !important;box-shadow:none !important}
+
+    #psyche{padding-top:clamp(16px,3vw,44px)}
+    .psyche-hero{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(160px,30%);
+      align-items:center;
+      gap:clamp(16px,4vw,48px);
+      padding:clamp(24px,5vw,64px);
+      border-radius:24px;
+      background:radial-gradient(ellipse at top right,var(--psyche-blue),transparent 70%),var(--psyche-navy);
+      color:var(--psyche-white);
+    }
+    .psyche-hero .intro-kicker{color:var(--psyche-gold-bright) !important}
+    .psyche-hero h1{
+      margin:8px 0 12px;
+      color:var(--psyche-white);
+      font-size:clamp(36px,6vw,68px) !important;
+      font-weight:600;
+      line-height:1.08;
+    }
+    .psyche-hero p{max-width:35em;margin:0;color:var(--psyche-muted-blue);font-size:clamp(16px,2vw,20px);line-height:1.55}
+    .psyche-hero .intro-button{border-color:var(--psyche-muted-blue) !important;background:transparent !important;color:var(--psyche-white) !important}
+    .psyche-hero .intro-button.primary{border-color:var(--psyche-gold-bright) !important;background:var(--psyche-gold-bright) !important;color:var(--psyche-navy) !important}
+    .psyche-hero .intro-button:focus-visible{outline-color:var(--psyche-gold-bright) !important}
+    .psyche-emblem{
+      position:relative;
+      display:grid;
+      place-items:center;
+      justify-self:center;
+      width:min(100%,220px);
+      aspect-ratio:1;
+      border:1px solid rgba(233,204,152,.40);
+      border-radius:50%;
+    }
+    .psyche-emblem img{position:relative;z-index:1;display:block;width:64%;aspect-ratio:1;object-fit:contain;padding:7%;border-radius:22%;background:var(--psyche-white)}
+    .psyche-orbit{
+      --orbit-phase:28deg;
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      pointer-events:none;
+      transform:rotate(var(--orbit-phase));
+    }
+    .psyche-orbit::after{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      width:clamp(6px,.65vw,9px);
+      aspect-ratio:1;
+      border-radius:50%;
+      background:var(--psyche-gold-bright);
+      opacity:.86;
+      transform:translate(-50%,-50%);
+    }
+    .psyche-orbit--inner{
+      --orbit-phase:-125deg;
+      inset:8%;
+      border:1px solid rgba(233,204,152,.26);
+    }
+    .psyche-orbit--inner::after{width:clamp(4px,.48vw,6px);background:var(--psyche-muted-blue);opacity:.78}
+    @keyframes psyche-revolve{
+      to{transform:rotate(calc(var(--orbit-phase) + 1turn))}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .psyche-orbit{animation:psyche-revolve 52s linear infinite}
+      .psyche-orbit--inner{animation-duration:37s;animation-direction:reverse}
+    }
+    .psyche-block{margin-top:clamp(26px,4vw,48px);scroll-margin-top:8px}
+    #psyche .psyche-block-title{margin:0 0 6px;font-size:clamp(23px,3vw,34px) !important;line-height:1.2}
+    .psyche-block-intro{max-width:65ch;margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.55}
+    .psyche-pillars,.psyche-steps,.psyche-materials,.psyche-channels{display:grid;gap:14px}
+    .psyche-pillars,.psyche-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .psyche-pillars{margin:0 0 14px;padding:16px 20px;border:1px solid var(--border);border-radius:16px;background:var(--psyche-sand)}
+    .psyche-pillars dt{margin-bottom:3px;font-weight:700;color:var(--psyche-navy)}
+    .psyche-pillars dd{margin:0;color:var(--psyche-ink);font-size:15px;line-height:1.4}
+    .psyche-steps{margin:0;padding:0;list-style-position:inside}
+    .psyche-steps li::marker{color:#806537;font-weight:800}
+    .psyche-steps h3{display:inline;margin:0;font-size:16px}
+    #psyche .psyche-steps p{margin:8px 0 0;font-size:15px !important;line-height:1.5}
+    .psyche-materials,.psyche-channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .psyche-material{display:block;text-decoration:none}
+    .psyche-material:hover{border-color:var(--psyche-gold) !important;background:var(--psyche-white) !important}
+    .psyche-material-type{display:flex;align-items:center;justify-content:space-between}
+    .psyche-material-type span{color:var(--psyche-blue);font-size:17px;line-height:1}
+    .psyche-material h3{margin:5px 0 6px;font-size:17px}
+    #psyche .psyche-material p,#psyche .psyche-channel p{margin:0;font-size:15px !important;line-height:1.5}
+    .psyche-channel{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    .psyche-channel h3{margin:0;font-size:17px}
+    .psyche-channel .intro-button{margin-top:auto}
+
+    .hero{position:relative;padding:30px 0 20px !important}
+    .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(270px,.72fr) 230px !important;gap:18px !important}
+    .hero-copy{position:relative;z-index:1;padding:6px 0 !important}
+    .eyebrow{color:var(--psyche-blue) !important;font-size:12px !important;letter-spacing:.13em !important}
+    .eyebrow:before{width:32px;background:var(--psyche-gold) !important;opacity:1}
+    .hero h1{margin:12px 0 13px !important;color:var(--psyche-navy);font-size:clamp(44px,5vw,68px) !important;font-weight:600 !important;letter-spacing:-.055em !important}
+    .hero h1 em{color:var(--psyche-gold) !important}
+    .hero p{color:var(--psyche-ink) !important;font-size:17px !important;line-height:1.55 !important}
+    .hero-tags{margin-top:19px;gap:8px}
+    .hero-tags span,.hero-tag-link{
+      min-height:38px;
+      display:inline-flex;
+      align-items:center;
+      padding:8px 12px !important;
+      border:1px solid var(--border-strong) !important;
+      border-radius:10px !important;
+      background:rgba(252,250,245,.76) !important;
+      color:var(--psyche-ink) !important;
+      font-size:13px !important;
+      font-weight:600 !important;
+      letter-spacing:0 !important;
+    }
+    .hero-tags span:first-child{border-color:rgba(178,145,83,.48) !important;background:rgba(233,204,152,.27) !important;color:#70572D !important}
+    .hero-tag-link:hover,.hero-tag-link:focus-visible{border-color:var(--psyche-gold) !important;background:var(--psyche-white) !important;box-shadow:0 8px 24px rgba(31,53,82,.10) !important;transform:translateY(-1px)}
+    .about-card{
+      border:1px solid var(--border) !important;
+      border-radius:18px !important;
+      background:rgba(252,250,245,.92) !important;
+      box-shadow:0 12px 32px rgba(31,53,82,.08) !important;
+    }
+    .about-card .about-photo,.about-card .about-fallback{border-color:rgba(178,145,83,.55) !important;border-radius:50% !important}
+    .about-kicker{color:var(--psyche-gold) !important;font-size:10px !important}
+    .about-card h2{font-family:"Sora",var(--font-sans);font-size:15px !important;font-weight:600}
+    .about-card h2 a{color:var(--psyche-navy) !important}
+    .about-card p{color:var(--muted) !important;font-size:12px !important;line-height:1.45 !important}
+    .about-link{color:var(--psyche-blue) !important;font-size:12px !important}
+    .asof{
+      border:1px solid rgba(233,204,152,.46) !important;
+      background:linear-gradient(145deg,#243F61,var(--psyche-navy)) !important;
+      box-shadow:0 16px 38px rgba(31,53,82,.16) !important;
+      color:var(--psyche-white) !important;
+    }
+    .asof:before{border-color:rgba(233,204,152,.32) !important;box-shadow:0 0 0 24px rgba(233,204,152,.06),0 0 0 48px rgba(233,204,152,.035) !important}
+    .asof .pill{border-color:rgba(233,204,152,.38) !important;background:rgba(255,255,255,.07) !important;color:var(--psyche-muted-blue) !important}
+    .asof strong{color:var(--psyche-white) !important;font-family:"Sora",var(--font-sans) !important;font-weight:600 !important}
+    .asof .update-note{color:var(--psyche-muted-blue) !important}
+    .asof .update-note b{color:var(--psyche-white) !important}
+    .signal-strip{border-color:var(--border) !important;background:rgba(252,250,245,.88) !important;box-shadow:0 10px 30px rgba(31,53,82,.06)}
+    .signal-cell{border-color:var(--border) !important}
+    .signal-cell:first-child{background:linear-gradient(90deg,rgba(233,204,152,.31),rgba(252,250,245,.65)) !important}
+    .signal-cell span{color:var(--psyche-blue) !important;font-size:10px !important}
+    .signal-cell b,.signal-cell:first-child b{color:var(--psyche-navy) !important;font-size:12px !important}
+
+    .section h2,.section h3,.section h4{color:var(--psyche-navy)}
+    .section .desc,.panel p,.chart-explain,.mini-note{color:var(--muted) !important}
+    .panel,.info-card{
+      border-color:var(--border) !important;
+      background:rgba(252,250,245,.94) !important;
+      box-shadow:0 12px 34px rgba(31,53,82,.07) !important;
+    }
+    .panel h3,.info-card h3{font-weight:600 !important;letter-spacing:-.02em !important}
+    .chart-explain{border-top-color:var(--border) !important}
+    .chart-explain b{color:var(--psyche-navy) !important}
+    .chart-ai{border-color:rgba(178,145,83,.34) !important;background:linear-gradient(90deg,rgba(233,204,152,.30),rgba(252,250,245,.76)) !important;color:var(--muted) !important;box-shadow:none !important}
+    .chart-ai b{color:#806537 !important;border-color:rgba(178,145,83,.30) !important}
+    .search{min-height:44px;border-color:var(--border-strong) !important;background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+    .search::placeholder{color:var(--muted2)}
+
+    .kpi-windowbar .window-label{color:var(--psyche-blue) !important;font-size:11px !important}
+    .kpi-window,.chart-period,.overview-toggle,.ml-chart-toggle{
+      border-color:var(--border) !important;
+      background:rgba(252,250,245,.78) !important;
+      color:var(--muted) !important;
+    }
+    .kpi-window:hover,.chart-period:hover,.overview-toggle:hover,.ml-chart-toggle:hover{border-color:var(--psyche-gold) !important;background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+    .kpi-window.active,.chart-period.active,.overview-toggle.active,.ml-chart-toggle.active{border-color:var(--psyche-navy) !important;background:var(--psyche-navy) !important;color:var(--psyche-white) !important;box-shadow:none !important}
+    .kpi{
+      border-color:var(--border) !important;
+      background:rgba(252,250,245,.95) !important;
+      box-shadow:0 10px 28px rgba(31,53,82,.07) !important;
+    }
+    .kpi:after{background:linear-gradient(180deg,var(--psyche-gold),transparent 78%) !important}
+    .kpi.good:after{background:linear-gradient(180deg,var(--good),transparent 78%) !important}
+    .kpi.bad:after{background:linear-gradient(180deg,var(--bad),transparent 78%) !important}
+    .kpi:hover{border-color:rgba(178,145,83,.55) !important;box-shadow:0 15px 34px rgba(31,53,82,.10) !important}
+    .kpi .label{color:var(--psyche-blue) !important;font-size:11px !important}
+    .kpi .value{font-weight:600 !important;letter-spacing:-.035em !important}
+    .kpi.neutral .value{color:var(--psyche-navy) !important}
+    .kpi .note{color:var(--muted2) !important}
+    .kpi-tip,.rich-tooltip{border-color:rgba(233,204,152,.42) !important;background:var(--psyche-navy) !important;color:var(--psyche-white) !important;box-shadow:0 18px 50px rgba(31,53,82,.26) !important}
+
+    .asset-card{
+      border-color:var(--border) !important;
+      background:rgba(252,250,245,.96) !important;
+      box-shadow:0 10px 28px rgba(31,53,82,.07) !important;
+    }
+    .asset-card:hover{border-color:rgba(178,145,83,.58) !important;box-shadow:0 16px 34px rgba(31,53,82,.10) !important}
+    .rank{background:var(--psyche-sand) !important;color:var(--psyche-navy) !important;font-weight:600 !important}
+    .ticker{color:var(--psyche-navy);font-weight:600 !important}
+    .metric{border-color:var(--border) !important;background:rgba(231,222,207,.28) !important}
+    .metric.tone-high{border-color:rgba(30,107,87,.30) !important;background:rgba(30,107,87,.07) !important}
+    .metric.tone-mid{border-color:rgba(178,145,83,.35) !important;background:rgba(233,204,152,.20) !important}
+    .metric.tone-low{border-color:rgba(166,75,69,.27) !important;background:rgba(166,75,69,.06) !important}
+    .bar,.result-meter{background:rgba(31,53,82,.12) !important}
+
+    .rank-table-wrap,.rec-table-wrap,.hybrid-table-wrap{border-color:var(--border) !important;background:rgba(252,250,245,.72) !important}
+    .table th{color:var(--psyche-blue) !important}
+    .table td{border-bottom-color:rgba(31,53,82,.10) !important}
+    .rec-table th{background:#F4EFE6 !important}
+    .rank-table td:first-child,.rank-table th:first-child,.rec-table td:first-child,.rec-table th:first-child{color:#806537 !important}
+    .rank-asset.fii .asset-name{color:#806537 !important}
+    .rank-asset.acao .asset-name{color:var(--psyche-blue) !important}
+    .rec-table tbody tr:hover td{background:rgba(233,204,152,.14) !important}
+    .recurring-block+.recurring-block{margin-top:24px}
+    .recurring-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+    .recurring-head h3,.recurring-head p{margin:0}
+    .recurring-head .toolbar{max-width:100%}
+    .recurring-strip{
+      display:grid;
+      grid-auto-flow:column;
+      grid-auto-columns:calc((100% - 36px)/4);
+      gap:12px;
+      min-width:0;
+      padding:4px 0 8px;
+      overflow-x:auto;
+      overflow-y:hidden;
+      overscroll-behavior-inline:contain;
+      scrollbar-width:none;
+    }
+    .recurring-strip::-webkit-scrollbar{display:none}
+    .recurring-scroll{width:100%;min-height:24px;margin:0;vertical-align:middle;accent-color:var(--psyche-blue);cursor:ew-resize}
+    .recurring-strip:focus-visible,.recurring-scroll:focus-visible{outline:2px solid var(--psyche-blue);outline-offset:3px;border-radius:8px}
+    .recurring-card{min-width:0}
+    .recurring-card .asset-top>div{min-width:0}
+    .recurring-card .ticker{margin:0}
+    .recurring-card .name{min-height:0;white-space:normal;overflow-wrap:anywhere}
+    .recurring-card .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .recurring-card .metric b{white-space:normal !important;overflow-wrap:anywhere}
+    .recurring-card .recurring-last{margin:9px 0 0;color:var(--muted);font-size:12px}
+    @media(max-width:1000px){.recurring-strip{grid-auto-columns:calc((100% - 12px)/2)}}
+    @media(max-width:620px){.recurring-strip{grid-auto-columns:min(88%,360px)}}
+
+    .change-group,.leader-column,#overviewTopFive .overview-asset-card,.performance-stat,.ml-evolution-stat,.market-card,.holdings-card,.hybrid-buy-list,.hybrid-simulation-stat{
+      border-color:var(--border) !important;
+      background:rgba(252,250,245,.92) !important;
+    }
+    #overviewTopFive .overview-ranking-head{border-bottom-color:var(--border) !important}
+    #overviewTopFive .overview-card-ticker,#overviewTopFive .overview-card-score,.leader-ticker,.leader-score b,.performance-stat b{color:var(--psyche-navy) !important}
+    .overview-toggle-group,.ml-control-group{border-color:var(--border) !important;background:rgba(231,222,207,.36) !important}
+    .overview-performance-summary{border-color:rgba(178,145,83,.36) !important;background:rgba(233,204,152,.16) !important}
+    .performance-copy{color:var(--muted) !important}
+    .performance-warning{background:rgba(180,122,43,.08) !important;color:#76571F !important}
+    .overview-snapshot-date,.overview-date{border-color:var(--border) !important;color:var(--muted) !important}
+
+    #introducao{--intro-copy:var(--muted)}
+    .intro-block.intro-disclosure{background:var(--psyche-white)}
+    .ml-champion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+    .ml-champion-card{min-width:0;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--psyche-white)}
+    .ml-champion-card h4{margin:0 0 5px}
+    .ml-champion-card h5{margin:14px 0 3px;font-size:14px}
+    .ml-champion-card .ml-champion-note{margin:0;color:var(--muted)}
+    .ml-champion-result{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--psyche-ivory)}
+    .ml-champion-result strong{font-size:18px}
+    .ml-champion-assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;list-style:none;padding:0;margin:10px 0 12px}
+    .ml-champion-assets li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;padding:5px 7px;border:1px solid var(--border);border-radius:7px;font-size:12px}
+    .ml-champion-assets small{color:var(--muted);font-variant-numeric:tabular-nums}
+    .ml-champion-history summary{cursor:pointer;padding:8px 0;color:var(--psyche-blue);font-weight:700}
+    @media(max-width:720px){.ml-champion-grid{grid-template-columns:minmax(0,1fr)}}
+    .intro-disclosure>.intro-summary:hover{background:rgba(233,204,152,.18)}
+    .intro-risk-figure{background:rgba(231,222,207,.24)}
+    .intro-risk-readout>div{background:var(--psyche-white)}
+    .intro-risk-readout strong,.intro-risk-control-label output,.intro-risk-presets button[aria-pressed="true"]{color:#806537}
+    .intro-welcome{
+      border-color:rgba(178,145,83,.34) !important;
+      background:
+        radial-gradient(circle at 92% 8%,rgba(233,204,152,.28),transparent 28%),
+        rgba(252,250,245,.95) !important;
+      box-shadow:0 14px 38px rgba(31,53,82,.07);
+    }
+    .intro-kicker{color:#806537 !important}
+    .intro-welcome p,.intro-heading p,.intro-concept p,.intro-reference p,.intro-term p,.intro-steps p,#score p{color:var(--muted) !important}
+    .intro-button{border-color:var(--border-strong) !important;background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+    .intro-button.primary{border-color:var(--psyche-navy) !important;background:var(--psyche-navy) !important;color:var(--psyche-white) !important}
+    .intro-route{border-color:var(--border) !important;background:rgba(231,222,207,.34) !important}
+    .intro-route a{border-bottom-color:var(--border) !important;color:var(--muted) !important}
+    .intro-route a:hover{color:var(--psyche-blue) !important}
+    .intro-concept,.intro-reference,.intro-term,.intro-steps li{border-color:var(--border) !important;background:rgba(252,250,245,.94) !important;box-shadow:0 8px 22px rgba(31,53,82,.045)}
+    .intro-concept-tag,.intro-reference-label{color:var(--psyche-blue) !important}
+    .intro-takeaway,.intro-note{border-color:rgba(178,145,83,.50) !important;background:rgba(233,204,152,.18) !important;color:var(--muted) !important}
+    .intro-example{border-color:rgba(178,145,83,.35) !important;background:rgba(233,204,152,.14) !important}
+    .intro-example-values>div{border-color:var(--border) !important;background:var(--psyche-white) !important}
+    .intro-term summary:hover{background:rgba(233,204,152,.16) !important}
+    .score-equation,.score-example-result,.score-dy-result{border-color:rgba(178,145,83,.34) !important;background:rgba(233,204,152,.17) !important}
+    #score .score-formula{border-color:var(--border) !important;background:var(--psyche-white) !important}
+    .score-warning{border-color:rgba(180,122,43,.42) !important;background:rgba(233,204,152,.20) !important}
+    .score-warning-copy{background:rgba(180,122,43,.08) !important}
+    .score-warning-copy strong{color:#76571F !important}
+
+    .hybrid-thesis{border-color:rgba(178,145,83,.30) !important;background:rgba(233,204,152,.18) !important}
+    .hybrid-thesis p{color:var(--muted) !important}
+    .allocation-card{border-color:var(--border) !important;background:rgba(252,250,245,.95) !important}
+    .allocation-card .allocation-title{color:var(--psyche-navy) !important}
+    .allocation-card p{color:var(--muted) !important}
+    .allocation-foot{border-top-color:var(--border) !important}
+    .allocation-foot span,.holding-pill,.hybrid-method span{border-color:var(--border) !important;background:rgba(231,222,207,.34) !important;color:var(--muted) !important}
+    .hybrid-money-input,.allocation-weight input{background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+    .hybrid-money-input input{color:var(--psyche-navy) !important}
+    .hybrid-table .total-row td{background:rgba(233,204,152,.20) !important;color:var(--psyche-navy) !important}
+    .hybrid-distribution-bar{background:var(--psyche-sand) !important}
+    .hybrid-presets button{background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+    .hybrid-presets button[aria-pressed="true"]{background:var(--profile-color) !important;color:white !important}
+
+    .ml-evolution-panel{border-color:rgba(178,145,83,.36) !important;background:rgba(252,250,245,.96) !important}
+    .ml-evolution-panel:before{background:linear-gradient(90deg,var(--psyche-gold),var(--psyche-blue),var(--psyche-navy)) !important}
+    #ml-confidence-panel{margin:12px 0 20px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--psyche-white)}
+    #ml-confidence-panel h3{margin:0 0 12px}
+    #ml-confidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+    .ml-confidence-card{display:grid;align-content:start;gap:4px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--psyche-ivory);color:var(--psyche-navy)}
+    .ml-confidence-card.featured{border-color:rgba(178,145,83,.48);background:color-mix(in srgb,var(--psyche-gold-bright) 24%,var(--psyche-white))}
+    .ml-confidence-card span,.ml-confidence-card small{color:var(--muted);font-size:13px}
+    .ml-confidence-card strong{font-size:clamp(17px,2vw,22px);line-height:1.25;overflow-wrap:anywhere}
+    #ml-confidence-message{margin:12px 0 0;color:var(--muted) !important}
+    .market-card.crypto{border-color:rgba(111,92,143,.28) !important}
+    .empty{border-color:var(--border-strong) !important;color:var(--muted) !important;background:rgba(252,250,245,.65)}
+    .csv-download{border-color:var(--border) !important;background:var(--psyche-white) !important;color:var(--psyche-navy) !important}
+
+    footer{border-top-color:var(--border) !important;background:rgba(231,222,207,.34);color:var(--muted) !important}
+
+    @media(max-width:1320px){
+      .nav{flex-direction:column;align-items:stretch;gap:10px}
+      .brand-area{justify-content:space-between}
+    }
+    @media(max-width:1200px){
+      .hero-grid{grid-template-columns:minmax(0,1fr) 230px !important;grid-template-areas:"copy copy" "about status" !important}
+    }
+    @media(max-width:860px){
+      .nav{padding:10px 0 !important}
+      .hero{padding-top:24px !important}
+      .hero h1{font-size:clamp(42px,11vw,60px) !important}
+      .signal-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+      .signal-cell:first-child{grid-column:1/-1}
+    }
+    @media(max-width:720px){
+      .hero-grid{grid-template-columns:1fr !important;grid-template-areas:"copy" "status" "about" !important}
+      .about-card{grid-template-columns:58px minmax(0,1fr)}
+      .hero-tags>*{flex:1 1 auto;justify-content:center}
+      .panel{padding:18px !important}
+      .psyche-steps{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(100% - 24px,var(--max))}
+      .nav{gap:9px !important}
+      .brand-area{flex-wrap:wrap;gap:6px 10px}
+      .brand-links{flex-wrap:wrap;max-width:100%}
+      .logo{width:38px !important;height:38px !important;border-radius:12px !important}
+      .brand-name{font-size:18px !important}
+      .brand small{display:block !important;font-size:10px !important;white-space:normal}
+      .topbar-link{gap:5px;min-height:44px;padding:7px 8px;font-size:12px}
+      .topbar-link svg{width:15px;height:15px}
+      .tabs{gap:5px;padding-bottom:2px}
+      .tab{min-height:40px;padding:8px 10px !important;font-size:13px !important}
+      .psyche-hero,.psyche-pillars,.psyche-materials,.psyche-channels{grid-template-columns:1fr}
+      .psyche-emblem{grid-row:1;justify-self:start;width:88px}
+      .hero p{font-size:16px !important}
+      .hero-tags span,.hero-tag-link{font-size:12px !important}
+      .signal-cell{padding:11px 12px !important}
+      .signal-cell span{font-size:9px !important}
+      .signal-cell b{font-size:12px !important}
+      .kpi .label{font-size:10px !important}
+      .kpi .note{font-size:9px !important}
+      .metrics{gap:7px}
+      .metric{padding:8px}
+      .metric b{font-size:12px}
+      .metric span{font-size:10px}
+      .chart-box{height:280px}
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
   <header class="topbar">
     <div class="wrap nav">
-      <div class="brand-area"><div class="brand"><div class="logo">RS</div><div><div class="brand-name">Radar Semanal</div><small class="muted">Ações e FIIs BR · leitura quantitativa</small></div></div><a class="github-top" href="https://github.com/italostatonato/stock-screener-automation" target="_blank" rel="noopener">● GitHub</a></div>
-      <div class="tabs" role="tablist" aria-label="Seções do Radar Semanal">
-        <button type="button" id="tab-introducao" class="tab active" role="tab" aria-controls="introducao" aria-selected="true" tabindex="0" data-tab="introducao">Introdução</button>
+      <div class="brand-area">
+        <a class="brand" href="#psyche" data-go-tab="psyche" aria-label="Psyche, página inicial">
+          <div class="logo"><img src="assets/psyche/psyche-symbol.png" alt="" aria-hidden="true"></div>
+          <div><div class="brand-name">Psyche</div><small>Finanças pessoais</small></div>
+        </a>
+        <div class="brand-links">
+          <a class="topbar-link topbar-link--instagram" href="https://www.instagram.com/psyche.financas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Psyche">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none"/>
+            </svg>
+            Instagram
+          </a>
+          <a class="topbar-link" href="https://github.com/italostatonato/stock-screener-automation" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a class="topbar-link" href="https://forms.gle/H348RcDqoMCkNsoTA" target="_blank" rel="noopener noreferrer">Pesquisa Psyche</a>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Seções do site da Psyche">
+        <button type="button" id="tab-psyche" class="tab active" role="tab" aria-controls="psyche" aria-selected="true" tabindex="0" data-tab="psyche">Psyche</button>
+        <button type="button" id="tab-introducao" class="tab" role="tab" aria-controls="introducao" aria-selected="false" tabindex="-1" data-tab="introducao">Radar Semanal</button>
         <button type="button" id="tab-overview" class="tab" role="tab" aria-controls="overview" aria-selected="false" tabindex="-1" data-tab="overview">Visão geral</button>
         <button type="button" id="tab-hibrida" class="tab" role="tab" aria-controls="hibrida" aria-selected="false" tabindex="-1" data-tab="hibrida">Carteira Híbrida</button>
         <button type="button" id="tab-modelos" class="tab" role="tab" aria-controls="modelos" aria-selected="false" tabindex="-1" data-tab="modelos">Modelos ML</button>
@@ -1454,34 +1948,116 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
   </header>
 
   <main id="main-content" class="wrap" tabindex="-1">
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">Boletim quantitativo · Brasil</div>
-          <h1>Radar <em>Semanal</em></h1>
-          <p>Acompanhe ações e fundos imobiliários, entenda os indicadores e compare o desempenho das seleções semanais.</p>
-          <div class="hero-tags"><span>Seleção quantitativa</span><button type="button" class="hero-tag-link fii" data-go-tab="fiis">Ver Top 20 FIIs</button><button type="button" class="hero-tag-link" data-go-tab="acoes">Ver Top 20 Ações</button><a class="hero-tag-link presentation-link" href="https://docs.google.com/presentation/d/1I61xKNvQ8kfBDXqel5YaoVeTCqhdRXxYmw3mCQqed60/preview?rm=minimal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Abrir apresentação do Radar Semanal em modo somente leitura">Ver apresentação ↗</a><span>Dados públicos</span></div>
+    <section id="psyche" class="section active" role="tabpanel" aria-labelledby="tab-psyche" aria-hidden="false">
+      <div class="psyche-hero">
+        <div>
+          <span class="intro-kicker">Finanças pessoais</span>
+          <h1>Psyche</h1>
+          <p>Organize o orçamento, entenda para onde vai seu dinheiro e enxergue os próximos meses com mais clareza.</p>
+          <div class="intro-actions">
+            <a class="intro-button primary" href="#psyche-metodo">Conhecer o método</a>
+            <a class="intro-button" href="#psyche-materiais">Ver materiais</a>
+          </div>
         </div>
-        <aside class="about-card" aria-labelledby="aboutItaloTitle">
-          <img class="about-photo" src="assets/italo-profile.png" alt="Foto de Ítalo Petricioni Statonato" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-fallback',textContent:'IP'}));">
-          <div><span class="about-kicker">Sobre o criador</span><h2 id="aboutItaloTitle"><a href="https://www.linkedin.com/in/italo-petricioni-statonato/" target="_blank" rel="noopener">Ítalo Petricioni Statonato</a></h2><p>Profissional de dados, analytics e estratégia. Criou o Radar Semanal para unir automação, mercado financeiro e disciplina quantitativa.</p><a class="about-link" href="https://www.linkedin.com/in/italo-petricioni-statonato/" target="_blank" rel="noopener">Perfil no LinkedIn ↗</a></div>
-        </aside>
-        <aside class="asof" id="dataStatusCard">
-          <span class="pill" id="dataStatusPill"><span class="dot"></span> Carregando</span>
-          <strong id="asOf">Carregando...</strong>
-          <span class="update-note" id="asOfRange">Histórico: —</span>
-        </aside>
+        <div class="psyche-emblem" aria-hidden="true">
+          <span class="psyche-orbit"></span>
+          <span class="psyche-orbit psyche-orbit--inner"></span>
+          <img src="assets/psyche/psyche-symbol.png" alt="">
+        </div>
       </div>
+      <section class="psyche-block" id="psyche-metodo" aria-labelledby="psyche-metodo-title">
+        <h2 class="psyche-block-title" id="psyche-metodo-title">Método Psyche</h2>
+        <p class="psyche-block-intro">O ponto de partida é entender quanto você ganha, gasta e destina a investimentos. Suas prioridades ajudam a decidir o que vale mudar e o que faz sentido preservar.</p>
+        <dl class="psyche-pillars">
+          <div><dt>Quanto você ganha</dt><dd>Quais são suas fontes de renda e quando o dinheiro entra?</dd></div>
+          <div><dt>Quanto você gasta</dt><dd>Quais contas e parcelas já estão comprometidas? Onde há espaço para ajuste?</dd></div>
+          <div><dt>Quanto você investe</dt><dd>Quanto do orçamento você já separa para investir e para quais objetivos?</dd></div>
+        </dl>
+        <ol class="psyche-steps" aria-label="Etapas do Método Psyche">
+          <li class="panel">
+            <h3>Diagnóstico</h3>
+            <p>Mapeie a renda, os gastos fixos e variáveis e os vencimentos. Veja quanto cada categoria pesa no mês.</p>
+          </li>
+          <li class="panel">
+            <h3>Propostas de solução</h3>
+            <p>Projete o saldo dos próximos meses e compare ajustes que caibam no orçamento e respeitem suas prioridades.</p>
+          </li>
+          <li class="panel">
+            <h3>Aplicação</h3>
+            <p>Coloque as mudanças em prática, compare o que aconteceu com o que foi planejado e ajuste a rotina.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="psyche-block" id="psyche-materiais" aria-labelledby="psyche-materiais-title">
+        <h2 class="psyche-block-title" id="psyche-materiais-title">Materiais para começar</h2>
+        <p class="psyche-block-intro">Publicações da Psyche sobre o método, o primeiro registro de gastos e a revisão do orçamento. Os links abrem o Instagram em uma nova aba.</p>
+        <div class="psyche-materials">
+          <a class="panel psyche-material" href="https://www.instagram.com/reel/DfjxAlOhyho/" target="_blank" rel="noopener noreferrer" aria-labelledby="psyche-material-intro">
+            <span class="intro-kicker psyche-material-type">Vídeo<span aria-hidden="true">↗</span></span>
+            <h3 id="psyche-material-intro">Conheça a Psyche</h3>
+            <p>Ítalo apresenta a proposta da Psyche e explica como começa o trabalho de organização financeira.</p>
+          </a>
+          <a class="panel psyche-material" href="https://www.instagram.com/p/DfijGWWDST7/" target="_blank" rel="noopener noreferrer" aria-labelledby="psyche-material-metodo">
+            <span class="intro-kicker psyche-material-type">Carrossel<span aria-hidden="true">↗</span></span>
+            <h3 id="psyche-material-metodo">O método na prática</h3>
+            <p>Veja as três etapas e como o saldo de um mês passa para o seguinte.</p>
+          </a>
+          <a class="panel psyche-material" href="https://www.instagram.com/p/DfYN0z_jTbF/" target="_blank" rel="noopener noreferrer" aria-labelledby="psyche-material-registro">
+            <span class="intro-kicker psyche-material-type">Publicação<span aria-hidden="true">↗</span></span>
+            <h3 id="psyche-material-registro">Seu primeiro registro de gastos</h3>
+            <p>Comece a anotar entradas e saídas e agrupe as despesas em categorias que façam sentido para você.</p>
+          </a>
+          <a class="panel psyche-material" href="https://www.instagram.com/p/DfqIX-3GbAg/" target="_blank" rel="noopener noreferrer" aria-labelledby="psyche-material-revisao">
+            <span class="intro-kicker psyche-material-type">Publicação<span aria-hidden="true">↗</span></span>
+            <h3 id="psyche-material-revisao">Revisão das contas em 10 minutos</h3>
+            <p>Confira o que já passou, veja as próximas contas e escolha um ajuste possível para a semana.</p>
+          </a>
+        </div>
+      </section>
+      <section class="psyche-block" aria-labelledby="psyche-participe-title">
+        <h2 class="psyche-block-title" id="psyche-participe-title">Fale com a Psyche</h2>
+        <div class="psyche-channels">
+          <article class="panel psyche-channel">
+            <h3>Instagram</h3>
+            <p>Acompanhe os conteúdos e use o Direct para saber mais sobre o atendimento, o guia e a planilha de orçamento.</p>
+            <a class="intro-button" href="https://www.instagram.com/psyche.financas/" target="_blank" rel="noopener noreferrer">Abrir @psyche.financas</a>
+          </article>
+          <article class="panel psyche-channel">
+            <h3>Pesquisa Psyche</h3>
+            <p>Conte como você lida com suas finanças. Suas respostas ajudam a escolher os próximos temas da Psyche.</p>
+            <a class="intro-button primary" href="https://forms.gle/H348RcDqoMCkNsoTA" target="_blank" rel="noopener noreferrer">Responder à pesquisa</a>
+          </article>
+        </div>
+      </section>
     </section>
 
-    <section class="signal-strip" aria-label="Resumo do Radar Semanal">
-      <div class="signal-cell"><span>Leitura da semana</span><b>Dados para orientar análise, não recomendações.</b></div>
-      <div class="signal-cell"><span>Universo</span><b>Ações + FIIs brasileiros</b></div>
-      <div class="signal-cell"><span>Metodologia</span><b>Nota por indicadores</b></div>
-      <div class="signal-cell"><span>Coleta</span><b>Semanal · segunda, 10h BRT</b></div>
-    </section>
+    <section id="introducao" class="section" role="tabpanel" aria-labelledby="tab-introducao" aria-hidden="true">
+      <section class="hero" id="radar-semanal">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Psyche · análise de investimentos</div>
+            <h1>Radar <em>Semanal</em></h1>
+            <p>Acompanhe ações e fundos imobiliários, entenda os indicadores e compare o desempenho das seleções semanais.</p>
+            <div class="hero-tags"><span>Seleção quantitativa</span><button type="button" class="hero-tag-link fii" data-go-tab="fiis">Ver Top 20 FIIs</button><button type="button" class="hero-tag-link" data-go-tab="acoes">Ver Top 20 Ações</button><a class="hero-tag-link presentation-link" href="https://docs.google.com/presentation/d/1I61xKNvQ8kfBDXqel5YaoVeTCqhdRXxYmw3mCQqed60/preview?rm=minimal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Abrir apresentação do Radar Semanal em modo somente leitura">Ver apresentação</a><span>Dados públicos</span></div>
+          </div>
+          <aside class="about-card" aria-labelledby="aboutItaloTitle">
+            <img class="about-photo" src="assets/italo-profile.png" alt="Foto de Ítalo Petricioni Statonato" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'about-fallback',textContent:'IP'}));">
+            <div><span class="about-kicker">Sobre o criador</span><h2 id="aboutItaloTitle"><a href="https://www.linkedin.com/in/italo-petricioni-statonato/" target="_blank" rel="noopener">Ítalo Petricioni Statonato</a></h2><p>Profissional de dados, analytics e estratégia. Criou o Radar Semanal para unir automação, mercado financeiro e disciplina quantitativa.</p><a class="about-link" href="https://www.linkedin.com/in/italo-petricioni-statonato/" target="_blank" rel="noopener">Perfil no LinkedIn</a></div>
+          </aside>
+          <aside class="asof" id="dataStatusCard">
+            <span class="pill" id="dataStatusPill"><span class="dot"></span> Carregando</span>
+            <strong id="asOf">Carregando...</strong>
+            <span class="update-note" id="asOfRange">Histórico: —</span>
+          </aside>
+        </div>
+      </section>
+      <section class="signal-strip" aria-label="Resumo do Radar Semanal">
+        <div class="signal-cell"><span>Leitura da semana</span><b>Dados para orientar análise, não recomendações.</b></div>
+        <div class="signal-cell"><span>Universo</span><b>Ações + FIIs brasileiros</b></div>
+        <div class="signal-cell"><span>Metodologia</span><b>Nota por indicadores</b></div>
+        <div class="signal-cell"><span>Coleta</span><b>Semanal · segunda, 10h BRT</b></div>
+      </section>
 
-    <section id="introducao" class="section active" role="tabpanel" aria-labelledby="tab-introducao" aria-hidden="false">
       <div class="intro-welcome">
         <div>
           <span class="intro-kicker">Primeiros passos</span>
@@ -1489,7 +2065,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
           <p>Este guia serve como introdução aos conceitos e indicadores usados no Radar Semanal, com exemplos do dia a dia para ajudar você a entender os dados, estudar e comparar investimentos.</p>
           <div class="intro-actions"><a class="intro-button primary" href="#intro-conceitos">Começar pelo básico <span aria-hidden="true">↓</span></a><a class="intro-button" href="#score">Como calculamos o score</a><button type="button" class="intro-button" data-go-tab="overview">Explorar o painel <span aria-hidden="true">→</span></button></div>
         </div>
-        <nav class="intro-route" aria-label="Neste guia de introdução">
+        <nav class="intro-route" aria-label="Neste guia do Radar Semanal">
           <h3>O que você vai encontrar</h3>
           <a href="#intro-conceitos"><span aria-hidden="true">01</span> Ações, FIIs, cotas e rendimentos</a>
           <a href="#intro-diversificacao"><span aria-hidden="true">02</span> Por que selecionamos até 20 ativos?</a>
@@ -1696,7 +2272,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       <details id="intro-roteiro" class="intro-block intro-disclosure" aria-labelledby="intro-roteiro-title">
         <summary class="intro-summary"><h3 id="intro-roteiro-title"><span class="intro-kicker">06 · Da leitura à exploração</span><span class="intro-summary-label">Um caminho para conhecer o Radar</span><svg class="intro-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></h3></summary>
         <div class="intro-disclosure-body">
-          <p class="intro-lead">Você pode voltar a esta introdução a qualquer momento pela primeira aba.</p>
+          <p class="intro-lead">Você pode voltar a este guia pela aba Radar Semanal.</p>
         <ol class="intro-steps">
           <li><h4>Entenda a semana</h4><p>A Visão geral mostra quem entrou ou saiu das seleções, os primeiros colocados e o desempenho comparado às referências.</p><div class="intro-step-links"><button type="button" class="intro-button" data-go-tab="overview">Abrir Visão geral <span aria-hidden="true">→</span></button></div></li>
           <li><h4>Conheça os investimentos</h4><p>Na aba Top 20, alterne entre Ações e FIIs para consultar preço, nota e indicadores. Use o glossário para interpretar os números e compare ativos semelhantes.</p><div class="intro-step-links"><button type="button" class="intro-button" data-go-tab="acoes">Ver Ações</button><button type="button" class="intro-button" data-go-tab="fiis">Ver FIIs</button></div></li>
@@ -1740,14 +2316,14 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       </div>
       <article class="panel wide overview-performance-panel" aria-labelledby="overviewPerformanceTitle">
         <div class="overview-performance-head">
-          <div><span class="overview-eyebrow">Desempenho</span><h3 id="overviewPerformanceTitle">Top 20 Ações vs referências</h3><p id="overviewPerformanceDescription">Retorno acumulado contra IBOV e CDI no mesmo período.</p></div>
-          <div class="overview-toggle-group" role="group" aria-label="Classe exibida no desempenho"><button type="button" class="overview-toggle active" data-overview-type="acoes" aria-pressed="true">Ações</button><button type="button" class="overview-toggle" data-overview-type="fiis" aria-pressed="false">FIIs</button><button type="button" class="overview-toggle" data-overview-type="misto" aria-pressed="false">Ações + FIIs (50/50)</button></div>
+          <div><span class="overview-eyebrow">Desempenho</span><h3 id="overviewPerformanceTitle">Ações + FIIs (50/50) vs referências</h3><p id="overviewPerformanceDescription">Metade em Top 20 Ações e metade em Top 20 FIIs, contra CDI, IFIX e IBOV.</p></div>
+          <div class="overview-toggle-group" role="group" aria-label="Classe exibida no desempenho"><button type="button" class="overview-toggle" data-overview-type="acoes" aria-pressed="false">Ações</button><button type="button" class="overview-toggle" data-overview-type="fiis" aria-pressed="false">FIIs</button><button type="button" class="overview-toggle active" data-overview-type="misto" aria-pressed="true">Ações + FIIs (50/50)</button></div>
         </div>
         <div class="overview-performance-layout">
           <div class="overview-performance-visual"><div class="chart-box overview-performance-chart"><canvas id="overviewPerformanceChart" role="img" aria-label="Desempenho do Top 20 selecionado comparado aos seus principais benchmarks"></canvas></div><div class="mini-note" id="overviewPerformanceNote"></div></div>
           <aside id="overviewPerformanceStats" class="overview-performance-summary" aria-label="Resumo numérico do desempenho"></aside>
         </div>
-        <div class="chart-explain" id="overviewPerformanceExplain"><b>Como ler:</b> o gráfico mostra a seleção de ações contra IBOV e CDI. Use os cartões para ver retorno, excesso e pior queda no período.</div>
+        <div class="chart-explain" id="overviewPerformanceExplain"><b>Como ler:</b> a carteira mantém 50% em cada classe a cada observação semanal. Compare com CDI, IFIX e IBOV. As séries Top 20 usam preços e não reinvestem proventos.</div>
       </article>
     </section>
 
@@ -1801,13 +2377,14 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
         <div class="chart-box"><canvas id="hybridPortfolioChart" role="img" aria-label="Desempenho da Carteira Híbrida com os percentuais escolhidos comparado aos principais benchmarks"></canvas></div>
         <div class="mini-note" id="hybridPortfolioNote"></div>
         <div id="hybridUnavailable" class="empty hybrid-empty" hidden></div>
-        <div class="hybrid-table-wrap">
+        <div class="hybrid-table-wrap" role="region" aria-label="Resultados e proventos estimados" tabindex="0">
           <table class="table hybrid-table">
             <caption class="sr-only">Composição, resultado e contribuição da Carteira Híbrida com os percentuais escolhidos</caption>
-            <thead><tr><th>Componente</th><th>Alocação</th><th>Resultado no período</th><th>Contribuição ponderada</th><th>Resultado estimado (R$)</th></tr></thead>
+            <thead><tr><th>Componente</th><th>Alocação</th><th>Resultado no período</th><th>Contribuição ponderada</th><th>Resultado estimado (R$)</th><th>Proventos estimados (R$)</th></tr></thead>
             <tbody id="hybridCompositionBody"></tbody>
           </table>
         </div>
+        <p class="chart-explain"><b>Proventos estimados:</b> aplica o DY dos últimos 12 meses da seleção atual de ações e FIIs ao valor alocado e à duração da janela. É uma estimativa bruta, sem reinvestimento e separada do resultado. Os pagamentos efetivos dependem da data com e da distribuição de cada ativo. CDI e IVVB11 ficam fora desta estimativa.</p>
         <div class="holdings-grid" id="hybridHoldings"></div>
         <div class="hybrid-method"><span>Rebalanceamento a cada nova composição semanal</span><span>Sem custos e impostos</span><span>Carteiras Top 20 igualmente ponderadas</span><span>Contribuições exibidas com 3 casas decimais</span><span>Proventos não reinvestidos nas séries Top 20</span></div>
         <div class="chart-explain"><b>Como ler:</b> os percentuais escolhidos são aplicados em cada intervalo de rebalanceamento. A soma das contribuições acumuladas forma o resultado da carteira no período. O resultado em reais multiplica o aporte pela contribuição de cada bloco; é uma simulação do período histórico, sem custos e impostos. O saldo teórico soma o aporte ao resultado. O gráfico e essa estimativa usam os pesos teóricos, sem o arredondamento de quantidades das compras.</div>
@@ -1836,19 +2413,18 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
     </section>
 
     <section id="recorrentes" class="top20-view" aria-label="Recorrentes" hidden>
-      <div class="section-head"><div><h2>Recorrentes</h2><p class="desc">Todos os ativos que já apareceram no Top 20, ordenados por recorrência e score médio.</p></div></div>
-      <div class="panel wide">
-        <h3>Todos os ativos recorrentes no Top 20</h3>
-        <p>Ranking histórico separado por Ações e FIIs, com recorrência, score médio e indicadores atuais do último snapshot.</p>
-        <div class="rec-table-wrap">
-          <table class="table rec-table">
-            <caption class="sr-only">Ranking histórico de recorrência de ações e FIIs no Top 20</caption>
-            <thead><tr class="rec-group-head"><th rowspan="2">Rank</th><th colspan="6" class="group-acao">Ações BR</th><th colspan="6" class="group-fii">FIIs</th></tr><tr><th>Ação</th><th>Aparições</th><th>Score médio</th><th>Preço atual</th><th>DY</th><th>P/VPA</th><th>FII</th><th>Aparições</th><th>Score médio</th><th>Preço atual</th><th>DY</th><th>P/VP</th></tr></thead>
-            <tbody id="recorrentesTableBody"></tbody>
-          </table>
-        </div>
-        <div class="chart-explain"><b>Como ler:</b> quanto mais aparições, mais vezes o ativo entrou no Top 20 histórico do robô. A tabela não limita em 20 linhas; ela lista todos os ativos encontrados no histórico. O score médio ajuda a separar recorrência com qualidade de recorrência apenas por falta de alternativas no mercado. Os indicadores atuais usam o último snapshot disponível; quando o ativo não estiver no universo atual, a coluna fica em branco.</div>
-      </div>
+      <div class="section-head"><div><h2>Recorrentes</h2><p class="desc">Ativos que já apareceram no Top 20, ordenados por número de aparições e score médio.</p></div><button type="button" id="recorrentesCsv" class="csv-download" aria-label="Baixar CSV: Ranking histórico de recorrência de ações e FIIs no Top 20">Baixar CSV</button></div>
+      <section class="panel wide recurring-block" aria-labelledby="recorrentes-acoes-title">
+        <div class="recurring-head"><div><h3 id="recorrentes-acoes-title">Ações recorrentes</h3><p id="recorrentes-acoes-count" aria-live="polite"></p></div><div class="toolbar"><label class="sr-only" for="recorrentes-acoes-search">Buscar ação recorrente</label><input id="recorrentes-acoes-search" class="search" type="search" placeholder="Buscar ação ou empresa…"></div></div>
+        <div class="recurring-strip" id="recorrentes-acoes-grid" role="region" aria-label="Cards de ações recorrentes" tabindex="0"></div>
+        <input type="range" class="recurring-scroll" id="recorrentes-acoes-scroll" data-recurring-scroll aria-controls="recorrentes-acoes-grid" aria-label="Rolar os cards de ações recorrentes" min="0" max="100" value="0" hidden>
+      </section>
+      <section class="panel wide recurring-block" aria-labelledby="recorrentes-fiis-title">
+        <div class="recurring-head"><div><h3 id="recorrentes-fiis-title">FIIs recorrentes</h3><p id="recorrentes-fiis-count" aria-live="polite"></p></div><div class="toolbar"><label class="sr-only" for="recorrentes-fiis-search">Buscar FII recorrente</label><input id="recorrentes-fiis-search" class="search" type="search" placeholder="Buscar FII ou setor…"></div></div>
+        <div class="recurring-strip" id="recorrentes-fiis-grid" role="region" aria-label="Cards de FIIs recorrentes" tabindex="0"></div>
+        <input type="range" class="recurring-scroll" id="recorrentes-fiis-scroll" data-recurring-scroll aria-controls="recorrentes-fiis-grid" aria-label="Rolar os cards de FIIs recorrentes" min="0" max="100" value="0" hidden>
+      </section>
+      <p class="chart-explain">O score médio considera as aparições no Top 20. Preço, DY e múltiplo usam a coleta mais recente. Um traço indica dado indisponível.</p>
     </section>
 
 
@@ -1883,12 +2459,12 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
         <div class="chart-explain"><b>Como ler:</b> cada ponto mede uma janela independente: seleciona-se o Top 20 na data indicada e observa-se seu retorno médio sete dias depois. O eixo mostra a data da previsão; o cartão “Última janela realizada” mostra a data do resultado. As linhas não são retornos compostos. Compare quem liderou, a estabilidade dos resultados e o alpha contra o Score Top; datas anteriores à ativação de um modelo permanecem honestamente vazias.</div>
       </div>
       <div class="panel wide">
-        <div id="ml-confidence-panel" style="margin: 16px 0 22px; padding: 16px; border: 1px solid rgba(148,163,184,.25); border-radius: 16px; background: rgba(15,23,42,.45);">
-  <h3 style="margin:0 0 10px;">Status e confiabilidade dos modelos</h3>
-  <div id="ml-confidence-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;"></div>
-  <p id="ml-confidence-message" style="margin:12px 0 0; color:#94a3b8; font-size:.92rem;"></p>
-</div>
-<h3>Ranking dos modelos</h3>
+        <div id="ml-confidence-panel">
+          <h3>Status e confiabilidade dos modelos</h3>
+          <div id="ml-confidence-grid"></div>
+          <p id="ml-confidence-message"></p>
+        </div>
+        <h3>Ranking dos modelos</h3>
         <p>Resultado semanal por ativo, com Score Top, modelos de árvore, regressão, boosting e ensemble. O ranking oficial ainda não muda automaticamente. Retornos projetados são experimentais e podem ter outliers em ativos de baixa cotação.</p>
         <div class="mini-note" id="mlStatusNote"></div>
         <div class="rec-table-wrap">
@@ -1912,6 +2488,12 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
         </div>
         <div class="chart-explain"><b>Como ler:</b> retorno médio Top 20 mede o desempenho dos ativos escolhidos pelo modelo. Hit rate mostra a proporção de escolhas com retorno positivo. Spearman IC mede se scores maiores realmente ordenaram retornos maiores. Alpha positivo indica ganho contra o Score Top atual.</div>
       </div>
+      <div class="panel wide" aria-labelledby="mlChampionTitle">
+        <h3 id="mlChampionTitle">Carteiras dos modelos campeões</h3>
+        <p>Um líder por classe, escolhido pela maior mediana de excesso de retorno sobre o Score Top. A comparação usa as mesmas janelas realizadas de 7 dias e 20 ativos com pesos iguais.</p>
+        <div id="mlChampionPortfolios" class="ml-champion-grid"></div>
+        <div class="chart-explain">Carteiras de teste em modo sombra. O resultado realizado usa a composição da janela anterior indicada, com variação de preço e sem custos ou proventos.</div>
+      </div>
     </section>
 
     <section id="indicadores" class="section" role="tabpanel" aria-labelledby="tab-indicadores" aria-hidden="true">
@@ -1927,12 +2509,12 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
     </section>
   </main>
 
-  <footer><div class="wrap">Atualizado automaticamente uma vez por semana · GitHub Pages · dados públicos e APIs gratuitas</div></footer>
+  <footer><div class="wrap">Psyche · Finanças pessoais</div></footer>
 
   <script>
-    const state = { data:null, charts:{}, allDates:[], selectedDate:null, snapshotCache:{}, overviewComparisonLoading:false, overviewPerformanceType:'acoes', top20Type:'acoes', chartWindows:{}, marketFallbackLoading:false, marketFallbackAttempted:false, marketFallbackLive:false, mlChartType:'ACAO', mlChartMetric:'Retorno_Top20' };
+    const state = { data:null, charts:{}, allDates:[], selectedDate:null, snapshotCache:{}, overviewComparisonLoading:false, overviewPerformanceType:'misto', top20Type:'acoes', chartWindows:{}, marketFallbackLoading:false, marketFallbackAttempted:false, marketFallbackLive:false, mlChartType:'ACAO', mlChartMetric:'Retorno_Top20' };
     const BR = 'pt-BR';
-    const RADAR_FONT_FAMILY = '"Proxima Nova", "ProximaNova", Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+    const RADAR_FONT_FAMILY = '"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif';
     if(window.Chart){ Chart.defaults.font.family = RADAR_FONT_FAMILY; }
     const fmtNum = (v,d=2)=> v==null || Number.isNaN(Number(v)) ? '—' : Number(v).toLocaleString(BR,{maximumFractionDigits:d,minimumFractionDigits:d});
     const fmtMoney = v => v==null || Number.isNaN(Number(v)) ? '—' : Number(v).toLocaleString(BR,{style:'currency',currency:'BRL',maximumFractionDigits:2});
@@ -1962,7 +2544,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
         const {ctx} = chart;
         ctx.save();
         ctx.font = `800 11px ${RADAR_FONT_FAMILY}`;
-        ctx.fillStyle = opts.color || css('--text') || '#eef2ff';
+        ctx.fillStyle = opts.color || css('--text') || '#1F3552';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
         chart.data.datasets.forEach((dataset, datasetIndex)=>{
@@ -2049,7 +2631,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       preloadOverviewComparison();
     }
 
-    function renderAll(){ renderCards('fiis'); renderCards('acoes'); renderOverviewChanges(); renderOverviewTopFive(); renderRecorrentesTable(); renderMlModelsTables(); renderCharts(); renderFx(); ensureCsvControls(); }
+    function renderAll(){ renderCards('fiis'); renderCards('acoes'); renderOverviewChanges(); renderOverviewTopFive(); renderRecorrentes(); renderMlModelsTables(); renderCharts(); renderFx(); ensureCsvControls(); }
 
     function deltaClass(v, higherIsBetter=true){
       if(v==null || !Number.isFinite(Number(v))) return 'delta-neu';
@@ -2096,9 +2678,25 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       const movers=[...currentMap.keys()].filter(ticker=>previousMap.has(ticker)).map(ticker=>({ticker,delta:previousMap.get(ticker)-currentMap.get(ticker)})).filter(item=>item.delta!==0).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||b.delta-a.delta);
       return {entries,exits,movers};
     }
-    function changeTickerChips(items,tone,emptyText){
-      if(!items.length) return `<span class="overview-empty">${emptyText}</span>`;
-      return items.map(ticker=>`<span class="ticker-chip ${tone}">${escapeAttr(ticker)}</span>`).join('');
+    function changeTickerChips(items,tone,movement){
+      const {current,previous,type,details}=movement;
+      const describe=(rows,ticker,record)=>{
+        const index=rows.findIndex(row=>overviewTicker(row,type)===ticker);
+        const ranking=rows[index];
+        const score=ranking?.score ?? ranking?.Score ?? record?.score;
+        const status=record?.status==='Aprovado (fora do Top N)' ? 'Elegível, fora do Top 20' : record?.status;
+        return [index>=0 ? `#${index+1}` : status || 'Fora do Top 20',finite(score)?`score ${fmtNum(score,1)}`:null].filter(Boolean).join(' · ');
+      };
+      return items.map(ticker=>{
+        const detail=Object.hasOwn(details,ticker)?details[ticker]:null;
+        const before=describe(previous,ticker,detail?.anterior);
+        const after=describe(current,ticker,detail?.atual);
+        const reason=detail?.fatores?.length ? `Maiores mudanças na nota: ${detail.fatores.map(item=>`${item.indicador} ${signed(item.pontos,2)} ponto${Math.abs(item.pontos)===1?'':'s'}`).join(' · ')}`:null;
+        const cutoffs=[previous.at(-1)?.score,current.at(-1)?.score];
+        const cutoff=cutoffs.every(finite) ? `Score da última vaga: ${fmtNum(cutoffs[0],1)} → ${fmtNum(cutoffs[1],1)}` : null;
+        const text=[`${ticker} · ${tone==='entry'?'Entrada':'Saída'}`,`Antes: ${before}`,`Agora: ${after}`,cutoff,reason,!detail?'Motivo detalhado indisponível neste snapshot.':null].filter(Boolean).join('\n');
+        return `<button type="button" class="ticker-chip ${tone}" data-tooltip="${escapeAttr(text)}" aria-label="${escapeAttr(text)}">${escapeAttr(ticker)}</button>`;
+      }).join('');
     }
     function movementPills(items){
       if(!items.length) return '<span class="overview-empty">Sem mudança relevante de posição.</span>';
@@ -2109,8 +2707,8 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       const { entries, exits, movers } = movement;
       const changes = entries.length || exits.length
         ? [
-          entries.length ? `<div class="overview-change-line"><span>${entries.length === 1 ? 'Entrou' : 'Entraram'}</span><div class="ticker-chips">${changeTickerChips(entries, 'entry', '')}</div></div>` : '',
-          exits.length ? `<div class="overview-change-line"><span>${exits.length === 1 ? 'Saiu' : 'Saíram'}</span><div class="ticker-chips">${changeTickerChips(exits, 'exit', '')}</div></div>` : ''
+          entries.length ? `<div class="overview-change-line"><span>${entries.length === 1 ? 'Entrou' : 'Entraram'}</span><div class="ticker-chips">${changeTickerChips(entries, 'entry', movement)}</div></div>` : '',
+          exits.length ? `<div class="overview-change-line"><span>${exits.length === 1 ? 'Saiu' : 'Saíram'}</span><div class="ticker-chips">${changeTickerChips(exits, 'exit', movement)}</div></div>` : ''
         ].join('')
         : '<p class="overview-same-selection">Mesma seleção da semana anterior</p>';
       const positions = movers.length
@@ -2128,8 +2726,15 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       if(!previousDate){ target.innerHTML='<div class="overview-empty">Ainda não existe uma semana anterior para comparar.</div>'; return; }
       const previous=state.snapshotCache[previousDate];
       if(!previous){ target.innerHTML=`<div class="overview-empty">${state.overviewComparisonLoading?'Carregando a semana anterior…':'Comparação semanal temporariamente indisponível.'}</div>`; return; }
-      const acoes=weeklyMovement(state.data.acoes,previous.acoes,'acao');
-      const fiis=weeklyMovement(state.data.fiis,previous.fiis,'fii');
+      const context=state.data.movimentacao_ranking;
+      const movement=(key,type)=>{
+        const current=state.data[key]||[];
+        const prior=previous[key]||[];
+        const details=context?.data_anterior===previousDate ? context[key]||{} : {};
+        return {...weeklyMovement(current,prior,type),current,previous:prior,type,details};
+      };
+      const acoes=movement('acoes','acao');
+      const fiis=movement('fiis','fii');
       target.innerHTML=overviewChangeGroup('Ações','acao',acoes)+overviewChangeGroup('FIIs','fii',fiis);
     }
     function overviewLeaderColumn(title,type,items){
@@ -2146,46 +2751,56 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       target.innerHTML=overviewLeaderColumn('Ações','acao',state.data.acoes)+overviewLeaderColumn('FIIs','fii',state.data.fiis);
     }
 
-    function recurringAssetCell(rec,type){
-      if(!rec) return '<span class="muted-cell">—</span>';
-      const isAcao = type === 'acao';
-      const ticker = rec.ticker || rec.Ticker || '—';
-      const detalhe = isAcao ? (rec.empresa || '') : (rec.setor || '');
-      const ultima = rec.ultima_aparicao ? `Última: ${rec.ultima_aparicao}` : '';
-      const sub = [detalhe, ultima].filter(Boolean).join(' · ');
-      return `<div class="rec-asset"><span class="rec-badge ${isAcao?'acao':'fii'}"></span><span><span class="rec-name">${escapeAttr(ticker)}</span><span class="rec-sub">${escapeAttr(sub)}</span></span></div>`;
+    function recurringCard(rec,rank,type){
+      const isFii=type==='fiis';
+      const ticker=rec.ticker || rec.Ticker || '—';
+      const name=isFii ? rec.setor || 'Setor não informado' : rec.empresa || 'Empresa não informada';
+      const style=isFii ? ` style="--sector-color:${sectorColor(name)}"` : '';
+      const metrics=[['Aparições',fmtNum(rec.aparicoes,0)],['Preço',fmtMoney(rec.preco_atual)],['DY',fmtPct(rec.dy_atual)],
+        [isFii?'P/VP':'P/VPA',fmtNum(rec.multiplo_atual,2)]];
+      const hasDate=Number.isFinite(Date.parse(`${rec.ultima_aparicao}T12:00:00`));
+      const last=hasDate ? `<p class="recurring-last">Última aparição · ${fmtDateShort(rec.ultima_aparicao)}</p>` : '';
+      return `<article class="asset-card recurring-card ${isFii?'fii':'acao'}"${style}>
+        <div class="asset-top"><div><h4 class="ticker">${escapeAttr(ticker)}</h4><div class="name${isFii?' sector-badge':''}">${escapeAttr(name)}</div></div><span class="rank" aria-label="Posição ${rank}">#${rank}</span></div>
+        ${scoreBar(rec.score_medio,'Score médio')}<div class="metrics">${metrics.map(([label,value])=>metric(label,value,'',null)).join('')}</div>${last}
+      </article>`;
     }
-    function recNum(v,dec=2){ return v==null || Number.isNaN(Number(v)) ? '—' : fmtNum(v,dec); }
-    function recPct(v){ return v==null || Number.isNaN(Number(v)) ? '—' : fmtPct(v); }
-    function renderRecorrentesTable(){
-      const body=document.getElementById('recorrentesTableBody');
-      if(!body) return;
-      const rec=state.data.recorrentes||{};
-      const acoes=rec.acoes||[];
-      const fiis=rec.fiis||[];
-      if(!acoes.length && !fiis.length){
-        body.innerHTML='<tr><td colspan="13" class="muted-cell">Ainda não há histórico suficiente de carteiras recorrentes.</td></tr>';
-        return;
+    function recurringCsvRows(acoes,fiis){
+      const fields=['Aparições','Score médio','Preço atual','DY'];
+      const headers=[['Ações BR',['Ação',...fields,'P/VPA']],['FIIs',['FII',...fields,'P/VP']]];
+      const columns=row=>row ? [row.ticker||row.Ticker||'—',row.aparicoes??'—',fmtNum(row.score_medio,1),fmtMoney(row.preco_atual),fmtPct(row.dy_atual),fmtNum(row.multiplo_atual,2)] : Array(6).fill('—');
+      return [['Rank',...headers.flatMap(([group,columns])=>columns.map(label=>`${group} · ${label}`))],
+        ...Array.from({length:Math.max(acoes.length,fiis.length)},(_,i)=>[`#${i+1}`,...columns(acoes[i]),...columns(fiis[i])])];
+    }
+    function syncRecurringScroll(grid,slider){
+      const limit=grid.scrollWidth-grid.clientWidth;
+      slider.hidden=limit<=0;
+      slider.value=limit>0 ? String(Math.round(100*grid.scrollLeft/limit)) : '0';
+    }
+    function renderRecorrentes(){
+      const {acoes=[],fiis=[]}=state.data.recorrentes||{};
+      const normalize=text=>String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      for(const [type,rows] of [['acoes',acoes],['fiis',fiis]]){
+        const input=document.getElementById(`recorrentes-${type}-search`);
+        const grid=document.getElementById(`recorrentes-${type}-grid`);
+        const slider=document.getElementById(`recorrentes-${type}-scroll`);
+        const count=document.getElementById(`recorrentes-${type}-count`);
+        const ranked=rows.map((rec,index)=>({rec,rank:index+1}));
+        const apply=()=>{
+          const search=normalize(input.value.trim());
+          const matches=ranked.filter(({rec})=>[rec.ticker||rec.Ticker,rec.empresa,rec.setor].some(value=>normalize(value).includes(search)));
+          count.textContent=search ? `${matches.length} de ${rows.length} ativos` : `${rows.length} ${rows.length===1?'ativo':'ativos'} no histórico`;
+          const empty=rows.length?'Nenhum ativo encontrado.':'Sem histórico nesta classe.';
+          grid.innerHTML=matches.length ? matches.map(({rec,rank})=>recurringCard(rec,rank,type)).join('') : `<div class="empty">${empty}</div>`;
+          grid.scrollLeft=0;
+          syncRecurringScroll(grid,slider);
+        };
+        input.oninput=apply;
+        apply();
       }
-      const totalRows = Math.max(acoes.length, fiis.length);
-      body.innerHTML = Array.from({length:totalRows},(_,i)=>{
-        const acao=acoes[i], fii=fiis[i];
-        return `<tr>
-          <td>#${i+1}</td>
-          <td>${recurringAssetCell(acao,'acao')}</td>
-          <td class="num">${acao ? acao.aparicoes : '—'}</td>
-          <td class="num">${acao ? fmtNum(acao.score_medio,1) : '—'}</td>
-          <td class="num">${acao ? fmtMoney(acao.preco_atual) : '—'}</td>
-          <td class="num">${acao ? recPct(acao.dy_atual) : '—'}</td>
-          <td class="num">${acao ? recNum(acao.multiplo_atual,2) : '—'}</td>
-          <td>${recurringAssetCell(fii,'fii')}</td>
-          <td class="num">${fii ? fii.aparicoes : '—'}</td>
-          <td class="num">${fii ? fmtNum(fii.score_medio,1) : '—'}</td>
-          <td class="num">${fii ? fmtMoney(fii.preco_atual) : '—'}</td>
-          <td class="num">${fii ? recPct(fii.dy_atual) : '—'}</td>
-          <td class="num">${fii ? recNum(fii.multiplo_atual,2) : '—'}</td>
-        </tr>`;
-      }).join('');
+      const csv=document.getElementById('recorrentesCsv');
+      csv.disabled=!acoes.length&&!fiis.length;
+      csv.onclick=()=>downloadCsv('Ranking histórico de recorrência de ações e FIIs no Top 20',recurringCsvRows(acoes,fiis));
     }
 
 
@@ -2344,7 +2959,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
           },
           scales:{
             x:{title:axisTitle('Data da previsão · resultado 7 dias depois'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
-            y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(238,242,255,.34)':'rgba(148,163,184,.08)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
+            y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
           }
         })
       });
@@ -2368,6 +2983,22 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       if(delta>0) return `<span class="rank-movement up" title="Subiu ${delta} ${delta===1?'posição':'posições'} desde o último processamento">↑${delta}</span>`;
       if(delta<0) return `<span class="rank-movement down" title="Desceu ${Math.abs(delta)} ${Math.abs(delta)===1?'posição':'posições'} desde o último processamento">↓${Math.abs(delta)}</span>`;
       return '<span class="rank-movement same" title="Manteve a posição desde o último processamento">—</span>';
+    }
+    function renderMlChampionPortfolios(portfolios){
+      const target=document.getElementById('mlChampionPortfolios');
+      if(!target) return;
+      const assets=(rows,realized=false)=>`<ol class="ml-champion-assets">${rows.map(row=>`<li><b>${escapeAttr(row.ticker)}</b><small>${realized ? fmtPct(row.retorno) : fmtNum(row.score,1)}</small></li>`).join('')}</ol>`;
+      target.innerHTML=[['acoes','Ações'],['fiis','FIIs']].map(([key,title])=>{
+        const portfolio=portfolios?.[key];
+        if(!portfolio?.realizada) return `<section class="ml-champion-card"><h4>${title}</h4><p class="ml-champion-note">Aguardando histórico comparável para definir o campeão.</p></section>`;
+        const {atual,realizada}=portfolio;
+        const alpha=`${signed(portfolio.alpha_mediano*100,2)} p.p.`;
+        const latestAlpha=`${signed((realizada.retorno-realizada.retorno_score_top)*100,2)} p.p.`;
+        const current=atual
+          ? `<h5>Seleção de ${fmtDateShort(atual.data_previsao)}</h5><p class="ml-champion-note">Resultado em aberto · ${fmtNum(100/atual.ativos.length,1)}% por ativo · score ao lado do código</p>${assets(atual.ativos)}`
+          : '<p class="ml-champion-note">Seleção supervisionada indisponível neste snapshot.</p>';
+        return `<section class="ml-champion-card"><h4>${title} · ${escapeAttr(portfolio.modelo)}</h4><p class="ml-champion-note">${portfolio.janelas_validas} janelas em comum · excesso mediano de ${alpha}</p><div class="ml-champion-result"><strong class="${resultClass(realizada.retorno)}">${fmtPct(realizada.retorno)}</strong> na última janela comparável<br><small>${fmtDateShort(realizada.data_previsao)} → ${fmtDateShort(realizada.data_resultado)} · Score Top ${fmtPct(realizada.retorno_score_top)} · diferença de ${latestAlpha}</small></div>${current}<details class="ml-champion-history"><summary>Ver composição e retornos da janela realizada</summary>${assets(realizada.ativos,true)}</details></section>`;
+      }).join('');
     }
     function renderMlModelsTables(){
       const body=document.getElementById('mlRankingBody');
@@ -2423,11 +3054,12 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
           <td><span class="${mlStatusClass(r.Status_Exibicao||r.Status)}">${r.Status_Exibicao || r.Status || '—'}</span></td>
         </tr>`).join('');
       }
+      renderMlChampionPortfolios(ml.carteiras_campeas);
       renderMlPerformanceChart();
     }
 
     function trendIcon(rec,col){ const t=rec.tendencias?.[col]; if(!t) return ''; const icon=t==='subindo'?'▲':t==='caindo'?'▼':'●'; return `<span class="trend ${t}" title="${t}">${icon}</span>`; }
-    function scoreBar(s){ const w=Math.max(0,Math.min(100,Number(s||0))); return `<div class="score-wrap"><div class="score-line"><span>Score</span><b class="mono">${fmtNum(s,1)}</b></div><div class="bar"><span style="width:${w}%"></span></div></div>`; }
+    function scoreBar(s,label='Score'){ const w=finite(s)?Math.max(0,Math.min(100,Number(s))):0; return `<div class="score-wrap"><div class="score-line"><span>${label}</span><b class="mono">${fmtNum(s,1)}</b></div><div class="bar"><span style="width:${w}%"></span></div></div>`; }
     function relativeTone(base,col,value,higherIsBetter=true){
       if(!finite(value)) return 'neutral';
       const values=(base||[]).map(item=>Number(item[col])).filter(Number.isFinite).sort((a,b)=>a-b);
@@ -2436,7 +3068,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       const quality=higherIsBetter?rank:1-rank+(1/values.length);
       return quality>=.67?'high':quality>=.34?'mid':'low';
     }
-    function metric(label,value,trend='',tone='neutral'){ const toneLabel=tone==='high'?'faixa alta':tone==='mid'?'faixa média':tone==='low'?'faixa baixa':'sem faixa'; return `<div class="metric tone-${tone}"><span>${label}</span><b>${value}${trend}</b><span class="metric-tone-label">${toneLabel}</span></div>`; }
+    function metric(label,value,trend='',tone='neutral'){ const toneLabel=tone==='high'?'faixa alta':tone==='mid'?'faixa média':tone==='low'?'faixa baixa':'sem faixa'; return `<div class="metric tone-${tone??'neutral'}"><span>${label}</span><b>${value}${trend}</b>${tone==null?'':`<span class="metric-tone-label">${toneLabel}</span>`}</div>`; }
     const SECTOR_COLORS=['#a78bfa','#2dd4bf','#fb7185','#f59e0b','#60a5fa','#34d399','#e879f9','#f97316','#22d3ee','#c084fc'];
     function sectorColor(sector){ const text=String(sector||'Indefinido'); let hash=0; for(const ch of text) hash=(hash*31+ch.charCodeAt(0))>>>0; return SECTOR_COLORS[hash%SECTOR_COLORS.length]; }
     function renderFiiSectorLegend(base){
@@ -2457,7 +3089,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
     }
 
     function destroy(id){ if(state.charts[id]){ state.charts[id].destroy(); delete state.charts[id]; } }
-    const chartPalette=['#38BDF8','#D6B46F','#34D399','#A78BFA','#FBBF24','#FB7185','#22C55E','#F97316','#E879F9','#94A3B8'];
+    const chartPalette=['#356589','#B29153','#1E6B57','#6F5C8F','#D09A3E','#A64B45','#2E7B6D','#8D6C42','#8B5D78','#70839A'];
     function datasetColor(label,index=0){
       const l=String(label||'').toLowerCase();
 
@@ -2468,13 +3100,13 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
 
       // Benchmarks precisam ter cores próprias; antes IFIX/IMOB herdavam a cor de FII
       // e IBOV herdava a cor de Ações, deixando várias linhas iguais.
-      if(l.includes('ibov')) return '#38BDF8';
-      if(l.includes('ifix')) return '#F97316';
-      if(l.includes('imob')) return '#A78BFA';
-      if(l.includes('cdi')) return '#34D399';
-      if(l.includes('ipca')) return '#94A3B8';
-      if(l.includes('igp')) return '#FB7185';
-      if(l.includes('selic')) return '#22C55E';
+      if(l.includes('ibov')) return '#356589';
+      if(l.includes('ifix')) return '#B29153';
+      if(l.includes('imob')) return '#6F5C8F';
+      if(l.includes('cdi')) return '#1E6B57';
+      if(l.includes('ipca')) return '#70839A';
+      if(l.includes('igp')) return '#A64B45';
+      if(l.includes('selic')) return '#2E7B6D';
 
       if(l.includes('ação') || l.includes('ações') || l.includes('acoes')) return css('--acao');
       if(l.includes('fii')) return css('--fii');
@@ -2602,8 +3234,8 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
           tooltip:{mode:'index',intersect:false,titleFont:{family:RADAR_FONT_FAMILY},bodyFont:{family:RADAR_FONT_FAMILY}}
         },
         scales:{
-          x:{title:axisTitle('Data'),ticks:{color:css('--muted'),font:{family:RADAR_FONT_FAMILY}},grid:{color:'rgba(148,163,184,.08)'}},
-          y:{title:axisTitle('Valor'),ticks:{color:css('--muted'),font:{family:RADAR_FONT_FAMILY},callback:v=>Number.isFinite(Number(v))?fmtNum(Number(v),1):v},grid:{color:'rgba(148,163,184,.08)'}}
+          x:{title:axisTitle('Data'),ticks:{color:css('--muted'),font:{family:RADAR_FONT_FAMILY}},grid:{color:'rgba(31,53,82,.10)'}},
+          y:{title:axisTitle('Valor'),ticks:{color:css('--muted'),font:{family:RADAR_FONT_FAMILY},callback:v=>Number.isFinite(Number(v))?fmtNum(Number(v),1):v},grid:{color:'rgba(31,53,82,.10)'}}
         }
       };
       return mergeDeep(defaults, extra);
@@ -2841,7 +3473,7 @@ body:has(#overview.active) main>.hero,body:has(#overview.active) main>.signal-st
       makeChart('marketChart',{type:'line',data:{labels,datasets:[
         {label:'IBOV',data:alignedReturnForWindow(ibov,labels),spanGaps:true,tension:.25},
         {label:'IFIX',data:alignedReturnForWindow(ifix,labels),spanGaps:true,tension:.25}
-      ]},options:baseOptions({interaction:{mode:'index',intersect:false},scales:{x:{title:axisTitle('Data')},y:{title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(238,242,255,.38)':'rgba(148,163,184,.08)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
+      ]},options:baseOptions({interaction:{mode:'index',intersect:false},scales:{x:{title:axisTitle('Data')},y:{title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
     }
     function seriesEndDate(records){
       return (records||[]).filter(point=>point?.data&&finite(point.valor)).map(point=>String(point.data)).sort().at(-1)||'';
@@ -3332,23 +3964,36 @@ const CHART_PERIODS = {
         renderHybridPortfolio();
       });
     }
-    function renderHybridDistribution(){
+    function renderHybridDistribution(simulation){
       const blocks=[
-        {key:'acoes_top20',name:'Ações BR',color:'var(--acao)'},
-        {key:'fiis_top20',name:'FIIs',color:'var(--fii)'},
-        {key:'cdi',name:'CDI',color:'var(--good)'},
-        {key:'ivvb11',name:'IVVB11',color:'#f472b6'}
-      ].map(block=>({...block,pct:Math.round(hybridSettings.weights[block.key]*100)}));
+        {key:'acoes_top20',name:'Ações BR',color:'var(--acao)',ink:'var(--psyche-white)'},
+        {key:'fiis_top20',name:'FIIs',color:'var(--fii)',ink:'#08111f'},
+        {key:'cdi',name:'CDI',color:'var(--good)',ink:'var(--psyche-white)'},
+        {key:'ivvb11',name:'IVVB11',color:'#f472b6',ink:'#08111f'}
+      ].map(block=>{
+        const pct=Math.round(hybridSettings.weights[block.key]*100);
+        const group=simulation?.groups.find(item=>item.key===block.key);
+        const lines=[`${block.name} · ${pct}% da carteira`];
+        if(block.key==='cdi') lines.push('Renda fixa referenciada no CDI');
+        else if(block.key==='ivvb11') lines.push('ETF de S&P 500 em reais');
+        else{
+          const tickers=hybridTickers(state.data,block.key);
+          if(tickers.length) lines.push(`${tickers.length} ativos · ${fmtNum(pct/tickers.length,2)}% da carteira por ativo`,tickers.join(', '));
+          else lines.push('Composição indisponível');
+        }
+        if(group) lines.push(`Valor-alvo: ${fmtMoney(group.budgetCents/100)}`,`Aplicado na simulação: ${fmtMoney(group.investedCents/100)}`,`Saldo do bloco: ${fmtMoney((group.budgetCents-group.investedCents)/100)}`);
+        else lines.push('Informe um aporte válido para ver os valores.');
+        return {...block,pct,detail:escapeAttr(lines.join('\n'))};
+      });
       const bar=document.getElementById('hybridDistributionBar');
       bar.setAttribute('aria-label',blocks.map(block=>`${block.name}: ${block.pct}%`).join('; '));
-      bar.innerHTML=blocks.filter(block=>block.pct>0).map(block=>`<span class="${block.pct<=5?'narrow':''}" style="width:${block.pct}%;background:${block.color}" title="${block.name}: ${block.pct}%" aria-hidden="true"><b>${block.pct}%</b></span>`).join('');
-      document.getElementById('hybridDistributionLegend').innerHTML=blocks.map(block=>`<li><i style="background:${block.color}" aria-hidden="true"></i><span>${block.name}</span><b>${block.pct}%</b></li>`).join('');
+      bar.innerHTML=blocks.filter(block=>block.pct>0).map(block=>`<span class="${block.pct<=5?'narrow':''}" style="width:${block.pct}%;background:${block.color};--segment-text:${block.ink}" data-tooltip="${block.detail}" data-tooltip-trigger aria-hidden="true"><b>${block.pct}%</b></span>`).join('');
+      document.getElementById('hybridDistributionLegend').innerHTML=blocks.map(block=>`<li><button type="button" data-tooltip="${block.detail}" data-tooltip-trigger aria-label="${block.detail}"><i style="background:${block.color}" aria-hidden="true"></i><span>${block.name}</span><b>${block.pct}%</b></button></li>`).join('');
     }
     function renderHybridControls(){
       initHybridControls();
       const weights=hybridSettings.weights;
       const valid=validHybridWeights(weights);
-      if(valid) renderHybridDistribution();
       const total=HYBRID_KEYS.reduce((sum,key)=>sum+(Number.isFinite(weights[key])?weights[key]*100:0),0);
       const validFields=HYBRID_KEYS.every(key=>validHybridWeight(weights[key]));
       const status=document.getElementById('hybridWeightStatus');
@@ -3378,10 +4023,9 @@ const CHART_PERIODS = {
       });
       return valid;
     }
-    function renderHybridSimulation(){
+    function renderHybridSimulation(simulation){
       const note=document.getElementById('hybridSimulationNote');
       const summary=document.getElementById('hybridSimulationSummary');
-      const simulation=buildHybridSimulation(state.data,hybridSettings.weights,hybridSettings.amount);
       if(!simulation){
         note.textContent='Informe um aporte de pelo menos R$ 1.000,00 para simular as compras.';
         summary.innerHTML='';
@@ -3444,7 +4088,18 @@ const CHART_PERIODS = {
     function hybridEstimatedCents(contribution,amount=hybridSettings.amount){
       return validHybridAmount(amount) && finite(contribution)?Math.round(amount*Number(contribution)):null;
     }
-    function renderHybridTable(hybrid,componentReturns){
+    function estimateHybridProventos(data,key,amount,weight,days){
+      const fields={acoes_top20:['acoes','Ação','Dividend Yield'],fiis_top20:['fiis','FUNDOS','DY (12M) ACUMULADO']};
+      if(!fields[key] || !validHybridAmount(amount) || !(days>0)) return null;
+      if(weight===0) return 0;
+      const [universe,tickerField,yieldField]=fields[key];
+      const rows=new Map((data?.[universe]||[]).map(row=>[String(row[tickerField]||'').trim().toUpperCase(),row[yieldField]]));
+      const yields=hybridTickers(data,key).map(ticker=>rows.get(ticker));
+      if(!yields.length || !yields.every(value=>finite(value)&&Number(value)>=0)) return null;
+      const mean=yields.reduce((sum,value)=>sum+Number(value),0)/yields.length;
+      return Math.round(amount*100*weight*mean*days/365);
+    }
+    function renderHybridTable(hybrid,componentReturns,periodDays=0){
       const body=document.getElementById('hybridCompositionBody');
       if(!body) return;
       const actionCount=hybridTickers(state.data,'acoes_top20').length;
@@ -3460,10 +4115,13 @@ const CHART_PERIODS = {
         const componentReturn=componentReturns?.[component.chave];
         const weightPct=hybridSettings.weights[component.chave]*100;
         const contribution=weightPct===0?0:componentReturns?.contributions?.[component.chave]??null;
-        return {component,componentReturn,contribution,weightPct,estimatedCents:hybridEstimatedCents(contribution)};
+        const proventos=estimateHybridProventos(state.data,component.chave,hybridSettings.amount,weightPct/100,periodDays);
+        return {component,componentReturn,contribution,weightPct,estimatedCents:hybridEstimatedCents(contribution),proventos};
       });
       const totalContribution=calculated.every(item=>finite(item.contribution))?calculated.reduce((sum,item)=>sum+Number(item.contribution),0):null;
       const totalEstimatedCents=calculated.every(item=>item.estimatedCents!=null)?calculated.reduce((sum,item)=>sum+item.estimatedCents,0):null;
+      const dividendRows=calculated.filter(({component})=>['acoes_top20','fiis_top20'].includes(component.chave));
+      const totalProventos=dividendRows.every(item=>item.proventos!=null)?dividendRows.reduce((sum,item)=>sum+item.proventos,0):null;
       const maxMagnitude=Math.max(.01,...calculated.flatMap(item=>[Math.abs(Number(item.componentReturn)||0),Math.abs(Number(item.contribution)||0)]));
       const resultCell=(value,kind='result',dec=2)=>{
         const reading=!finite(value)?'sem histórico':Math.abs(Number(value))<.005?'estável':kind==='contribution'?(Number(value)>0?'elevou o resultado':'reduziu o resultado'):(Number(value)>0?'valorização no período':'queda no período');
@@ -3475,13 +4133,16 @@ const CHART_PERIODS = {
         const detail=isTotal?`Saldo teórico: ${fmtMoney((Math.round(hybridSettings.amount*100)+cents)/100)}`:cents>0?'ganho no período':cents<0?'perda no período':'sem variação';
         return `<strong class="hybrid-money-result">${cents>0?'+':''}${fmtMoney(cents/100)}</strong><small class="hybrid-money-note">${detail}</small>`;
       };
-      const rows=calculated.map(({component,componentReturn,contribution,weightPct,estimatedCents})=>`<tr><td><span class="component-name">${component.nome}</span><span class="component-note">${notes[component.chave]||''}</span></td><td>${fmtNum(weightPct,2)}%</td><td class="${resultClass(componentReturn)}">${resultCell(componentReturn)}</td><td class="${resultClass(contribution)}">${resultCell(contribution,'contribution',3)}</td><td class="${resultClass(estimatedCents)}">${moneyCell(estimatedCents)}</td></tr>`).join('');
-      body.innerHTML=`${rows}<tr class="total-row"><td>Carteira Híbrida · ${hybridProfileName()}</td><td>100,00%</td><td class="${resultClass(totalContribution)}">${resultCell(totalContribution,'result',3)}</td><td class="${resultClass(totalContribution)}">${resultCell(totalContribution,'contribution',3)}</td><td class="${resultClass(totalEstimatedCents)}">${moneyCell(totalEstimatedCents,true)}</td></tr>`;
+      const proventosCell=(cents,note)=>`<strong class="hybrid-money-result">${cents==null?'—':fmtMoney(cents/100)}</strong><small class="hybrid-money-note">${note}</small>`;
+      const rows=calculated.map(({component,componentReturn,contribution,weightPct,estimatedCents,proventos})=>`<tr><td><span class="component-name">${component.nome}</span><span class="component-note">${notes[component.chave]||''}</span></td><td>${fmtNum(weightPct,2)}%</td><td class="${resultClass(componentReturn)}">${resultCell(componentReturn)}</td><td class="${resultClass(contribution)}">${resultCell(contribution,'contribution',3)}</td><td class="${resultClass(estimatedCents)}">${moneyCell(estimatedCents)}</td><td>${proventosCell(proventos,dividendRows.some(item=>item.component===component)?proventos==null?'indisponível':'valor bruto':'fora da estimativa')}</td></tr>`).join('');
+      body.innerHTML=`${rows}<tr class="total-row"><td>Carteira Híbrida · ${hybridProfileName()}</td><td>100,00%</td><td class="${resultClass(totalContribution)}">${resultCell(totalContribution,'result',3)}</td><td class="${resultClass(totalContribution)}">${resultCell(totalContribution,'contribution',3)}</td><td class="${resultClass(totalEstimatedCents)}">${moneyCell(totalEstimatedCents,true)}</td><td>${proventosCell(totalProventos,'ações e FIIs')}</td></tr>`;
     }
     function renderHybridPortfolio(){
       clearTimeout(hybridSettings.insightTimer);
       if(!renderHybridControls()) return;
-      renderHybridSimulation();
+      const simulation=buildHybridSimulation(state.data,hybridSettings.weights,hybridSettings.amount);
+      renderHybridDistribution(simulation);
+      renderHybridSimulation(simulation);
       const hybrid=state.data?.carteira_vs?.carteira_hibrida||{};
       const note=document.getElementById('hybridPortfolioNote');
       const unavailable=document.getElementById('hybridUnavailable');
@@ -3594,7 +4255,8 @@ const CHART_PERIODS = {
         hybridRange=` A curva e a tabela da Carteira Híbrida cobrem ${dateRange(hybridFirst,hybridLast)}.`;
       }
       if(note) note.textContent=`Janela do gráfico ${dateRange(first,last)} · ${hybridProfileName()} · uma observação por semana.${hybridRange} Pesos-alvo reaplicados a cada nova composição semanal.${hybridCoverageNote(state.data)}`;
-      renderHybridTable(hybrid,componentReturns);
+      const periodDays=hybridFirst&&hybridLast ? (Date.parse(hybridLast)-Date.parse(hybridFirst))/86400000 : 0;
+      renderHybridTable(hybrid,componentReturns,periodDays);
       const totalReturn=lastNumeric(displayedReturn);
       // The longer CDI comparison line can extend beyond the portfolio's calculation.
       const cdiReturn=componentReturns.cdi;
@@ -3602,7 +4264,7 @@ const CHART_PERIODS = {
       const summary=totalReturn==null
         ? 'Histórico ainda insuficiente para calcular o resultado da carteira.'
         : `A Carteira Híbrida · ${hybridProfileName()} acumula ${signedPctPoint(totalReturn)} ${dateRange(hybridFirst,hybridLast)} e ficou ${cdiText}.`;
-      makeChart('hybridPortfolioChart',{type:'line',data:{labels,datasets},options:baseOptions({interaction:{mode:'index',intersect:false},plugins:{valueLabelPlugin:{enabled:true,datasetIndex:0,suffix:'%',maxLabels:6,color:css('--accent')},tooltip:{callbacks:{afterBody:items=>items.map(item=>{const reference=item.dataset.referenceDates?.[item.dataIndex];return reference&&reference!==item.label?`${item.dataset.label} · referência ${fmtDateShort(reference)}`:'';}).filter(Boolean)}}},scales:{x:{title:axisTitle('Data'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('hybridPortfolioChart'),maxRotation:0,minRotation:0}},y:{min:yMin,max:yMax,title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(238,242,255,.38)':'rgba(148,163,184,.08)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
+      makeChart('hybridPortfolioChart',{type:'line',data:{labels,datasets},options:baseOptions({interaction:{mode:'index',intersect:false},plugins:{valueLabelPlugin:{enabled:true,datasetIndex:0,suffix:'%',maxLabels:6,color:css('--accent')},tooltip:{callbacks:{afterBody:items=>items.map(item=>{const reference=item.dataset.referenceDates?.[item.dataIndex];return reference&&reference!==item.label?`${item.dataset.label} · referência ${fmtDateShort(reference)}`:'';}).filter(Boolean)}}},scales:{x:{title:axisTitle('Data'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('hybridPortfolioChart'),maxRotation:0,minRotation:0}},y:{min:yMin,max:yMax,title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
       clearTimeout(hybridSettings.insightTimer);
       hybridSettings.insightTimer=setTimeout(()=>addAiInsight('hybridPortfolioChart',summary),50);
     }
@@ -3685,7 +4347,7 @@ const CHART_PERIODS = {
       const status=comp.fallbackInicial?'Ainda há apenas o ponto inicial da carteira; a linha começa a evoluir quando houver pelo menos dois snapshots reais.':'Séries recalculadas como retorno percentual dentro do período selecionado.';
       if(note) note.textContent=`Retorno de ${first} até ${last} · uma observação por semana. ${status}${extra}`;
       const summary=portfolioSummaryText(comparisonKey,datasets);
-      makeChart(chartId,{type:'line',data:{labels,datasets},options:baseOptions({interaction:{mode:'index',intersect:false},plugins:{valueLabelPlugin:{enabled:true,datasetIndex:0,suffix:'%',maxLabels:6,color:css('--accent')}},scales:{x:{title:axisTitle('Data'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks(chartId),maxRotation:0,minRotation:0}},y:{min:yMin,max:yMax,title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(238,242,255,.38)':'rgba(148,163,184,.08)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
+      makeChart(chartId,{type:'line',data:{labels,datasets},options:baseOptions({interaction:{mode:'index',intersect:false},plugins:{valueLabelPlugin:{enabled:true,datasetIndex:0,suffix:'%',maxLabels:6,color:css('--accent')}},scales:{x:{title:axisTitle('Data'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks(chartId),maxRotation:0,minRotation:0}},y:{min:yMin,max:yMax,title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
       if(summaryId) overviewPerformanceSummary(summaryId,comparisonKey,datasets);
       else setTimeout(()=>addAiInsight(chartId, summary),50);
     }
@@ -3764,22 +4426,18 @@ const CHART_PERIODS = {
       intro.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
         expandIntroTarget(document.getElementById(link.hash.slice(1)));
       }));
-      const revealHash=()=>{
-        const target=document.getElementById(window.location.hash.slice(1));
-        if(!expandIntroTarget(target)) return;
-        if(!intro.classList.contains('active')) activateTab('introducao');
-        requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
-      };
-      window.addEventListener('hashchange',revealHash);
-      revealHash();
     }
-    function activateTab(tabId){
+    function activateTab(tabId,anchor=null){
       if(['acoes','fiis','recorrentes'].includes(tabId)){ activateTop20(tabId); tabId='top20'; }
       const scoreRequested=tabId==='score';
       if(scoreRequested) tabId='introducao';
       const btn=document.querySelector(`.tab[data-tab="${tabId}"]`);
       const section=document.getElementById(tabId);
       if(!btn||!section) return;
+      const previousAnchor=document.getElementById(location.hash.slice(1));
+      if(previousAnchor?.closest('.section')&&!section.contains(previousAnchor)){
+        history.replaceState(history.state,'',location.href.split('#')[0]);
+      }
       document.querySelectorAll('.tab').forEach(item=>{
         const active=item===btn;
         item.classList.toggle('active',active);
@@ -3791,10 +4449,11 @@ const CHART_PERIODS = {
         item.classList.toggle('active',active);
         item.setAttribute('aria-hidden',active?'false':'true');
       });
-      if(scoreRequested) expandIntroTarget(document.getElementById('score'));
-      const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+      const destination=anchor||(scoreRequested?document.getElementById('score'):section);
+      expandIntroTarget(destination);
+      const behavior=anchor?'instant':matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
       btn.scrollIntoView({behavior,block:'nearest',inline:'center'});
-      (scoreRequested?document.getElementById('score'):section).scrollIntoView({behavior,block:'start'});
+      destination.scrollIntoView({behavior,block:'start'});
       setTimeout(()=>Object.values(state.charts).forEach(chart=>chart.resize()),80);
     }
     function activateTop20(type){
@@ -3808,6 +4467,15 @@ const CHART_PERIODS = {
       document.querySelectorAll('.top20-view').forEach(view=>{ view.hidden=view.id!==type; });
     }
     document.querySelectorAll('[data-top20-type]').forEach(button=>button.addEventListener('click',()=>activateTop20(button.dataset.top20Type)));
+    document.querySelectorAll('[data-recurring-scroll]').forEach(slider=>{
+      const grid=document.getElementById(slider.getAttribute('aria-controls'));
+      const sync=()=>syncRecurringScroll(grid,slider);
+      slider.addEventListener('input',()=>{
+        grid.scrollLeft=Number(slider.value)*(grid.scrollWidth-grid.clientWidth)/100;
+      });
+      grid.addEventListener('scroll',sync,{passive:true});
+      new ResizeObserver(sync).observe(grid);
+    });
     document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>activateTab(btn.dataset.tab)));
     document.querySelector('.tabs')?.addEventListener('keydown',event=>{
       if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
@@ -3858,7 +4526,13 @@ const CHART_PERIODS = {
       document.addEventListener('pointerout',event=>{ const target=event.target.closest('[data-tooltip]'); if(target&&!target.contains(event.relatedTarget)) hide(target); });
       document.addEventListener('focusin',event=>{ const target=event.target.closest('[data-tooltip]'); if(target) show(target); });
       document.addEventListener('focusout',event=>{ const target=event.target.closest('[data-tooltip]'); if(target) hide(target); });
-      document.addEventListener('click',event=>{ const target=event.target.closest('[data-tooltip]'); if(target&&matchMedia('(hover: none)').matches){ active===target?hide(target):show(target,event); } else if(!target){ hide(); } });
+      document.addEventListener('click',event=>{
+        const target=event.target.closest('[data-tooltip]');
+        if(target?.matches('.ticker-chip,[data-tooltip-trigger]')) show(target,event.detail===0?undefined:event);
+        else if(target&&matchMedia('(hover: none)').matches) active===target?hide(target):show(target,event);
+        else if(!target) hide();
+      });
+      document.addEventListener('keydown',event=>{ if(event.key==='Escape'&&active) hide(); });
       window.addEventListener('scroll',()=>hide(),{passive:true});
     }
     renderDiversificationChart();
@@ -3875,6 +4549,18 @@ const CHART_PERIODS = {
     window.addEventListener('orientationchange', ()=>setTimeout(syncStickyTabBar,120));
     window.addEventListener('load', syncStickyTabBar);
     syncStickyTabBar();
+    function openSectionAnchor(){
+      const destination=document.getElementById(location.hash.slice(1));
+      const panel=destination?.closest('.section');
+      if(!panel) return;
+      if(!panel.classList.contains('active')){
+        activateTab(panel.id,destination);
+      }else if(expandIntroTarget(destination)){
+        requestAnimationFrame(()=>destination.scrollIntoView({behavior:'instant',block:'start'}));
+      }
+    }
+    window.addEventListener('hashchange',openSectionAnchor);
+    openSectionAnchor();
     ensureCsvControls();
     init();
     setTimeout(syncStickyTabBar,300);
@@ -3883,16 +4569,16 @@ const CHART_PERIODS = {
 (function () {
   function fmtPct(v) {
     const n = Number(v);
-    if (!Number.isFinite(n)) return "—";
-    return `${n.toFixed(1)}%`;
+    if (v == null || !Number.isFinite(n)) return "—";
+    return `${n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}%`;
   }
 
-  function card(label, value, sub) {
+  function card(label, value, sub, featured = false) {
     return `
-      <div style="padding:12px; border:1px solid rgba(148,163,184,.18); border-radius:14px; background:rgba(2,6,23,.28);">
-        <div style="color:#94a3b8; font-size:.82rem; margin-bottom:6px;">${label}</div>
-        <div style="font-size:1.45rem; font-weight:700;">${value}</div>
-        <div style="color:#94a3b8; font-size:.78rem; margin-top:4px;">${sub || ""}</div>
+      <div class="ml-confidence-card${featured ? ' featured' : ''}">
+        <span>${escapeAttr(label)}</span>
+        <strong>${escapeAttr(value)}</strong>
+        <small>${escapeAttr(sub)}</small>
       </div>`;
   }
 
@@ -3928,7 +4614,7 @@ const CHART_PERIODS = {
 
     grid.innerHTML = [
       historyCard,
-      card("Confiabilidade preditiva", hasValidWindow ? fmtPct(conf.confiabilidade_preditiva_pct) : "0,0%", hasValidWindow ? (conf.nivel_confiabilidade || "Inicial") : "ainda não mensurável"),
+      card("Confiabilidade preditiva", hasValidWindow ? fmtPct(conf.confiabilidade_preditiva_pct) : "0,0%", hasValidWindow ? (conf.nivel_confiabilidade || "Inicial") : "ainda não mensurável", true),
       card("Validação 30d", hasValidWindow ? "Ativa" : "Aguardando", targetSub),
       card("Modelo mais confiável", leader && hasValidWindow ? `${leader.Modelo} · ${leader.Tipo}` : "—", leader && hasValidWindow ? fmtPct(leader.Confiabilidade_Pct) : "aguardando validação")
     ].join("");
