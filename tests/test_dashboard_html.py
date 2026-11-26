@@ -5,6 +5,8 @@ HTML = Path("docs/index.html").read_text(encoding="utf-8")
 
 
 def test_dashboard_tabs_e_buscas_tem_rotulos_acessiveis():
+    from bs4 import BeautifulSoup
+
     assert 'role="tablist" aria-label="Seções do site da Psyche"' in HTML
     assert HTML.count('role="tab"') == 7
     assert 'aria-controls="introducao" aria-selected="false"' in HTML
@@ -15,9 +17,16 @@ def test_dashboard_tabs_e_buscas_tem_rotulos_acessiveis():
     assert 'for="searchAcoes">Buscar ação ou empresa</label>' in HTML
     assert "item.setAttribute('aria-selected',active?'true':'false')" in HTML
     assert "item.setAttribute('aria-hidden',active?'false':'true')" in HTML
-    ordem = ["psyche", "introducao", "overview", "hibrida", "modelos", "top20", "indicadores"]
-    posicoes = [HTML.index(f'id="tab-{tab}"') for tab in ordem]
-    assert posicoes == sorted(posicoes)
+    tabs = BeautifulSoup(HTML, "html.parser").select('[role="tablist"] [role="tab"]')
+    assert [(tab["id"], tab.get_text(strip=True)) for tab in tabs] == [
+        ("tab-psyche", "Sobre a Psyche"),
+        ("tab-introducao", "Comece Aqui"),
+        ("tab-overview", "Radar Semanal"),
+        ("tab-hibrida", "Carteira Híbrida"),
+        ("tab-modelos", "Modelos ML"),
+        ("tab-top20", "Top 20"),
+        ("tab-indicadores", "Indicadores"),
+    ]
 
 
 def test_dashboard_graficos_tem_descricao_e_textos_revisados():
@@ -174,7 +183,6 @@ def test_score_fontes_e_histograma_ficam_na_introducao():
     soup = BeautifulSoup(HTML, "html.parser")
     score = soup.find(id="score")
     assert score.find_parent(id="introducao") is not None
-    assert soup.select_one('#tab-introducao').get_text(strip=True) == "Radar Semanal"
     assert soup.select_one('#introducao #radar-semanal .hero-copy h1').get_text(" ", strip=True) == "Radar Semanal"
     assert score.find(id="scoreChart") is not None
     assert "Fontes de dados" in score.get_text()
