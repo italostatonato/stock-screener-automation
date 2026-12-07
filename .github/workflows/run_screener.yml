@@ -11,7 +11,7 @@ on:
       - ".github/workflows/publish_dashboard.yml"
       - "scripts/dashboard_release.py"
   schedule:
-    - cron: "0 13 * * 1" # segunda-feira, 10h de Brasília
+    - cron: "7 13 * * 1" # segunda-feira, 10h07 de Brasília
     - cron: "17 13,14 * * 1" # contingência às 10h17 e às 11h17
   workflow_dispatch:
     inputs:
