@@ -113,8 +113,15 @@ test('ficha do Radar renderiza eixos, corte e margem com seletor de data',async(
   function find(node,pred){return pred(node)?node:node.children.map(child=>find(child,pred)).find(Boolean);}
   assert.match(dialog.allText().join(' '),/Score \(pontos\).*30\/11.*07\/12.*Data da captura/);
   assert.ok(find(dialog,n=>n.attrs.class==='asset-cut-line'));
+  const onChart=find(dialog,n=>n.attrs.class==='asset-value-labels');
+  assert.ok(onChart.children.some(n=>n.attrs.class==='asset-value-label'&&n.textContent==='72,6'));
+  assert.ok(onChart.children.some(n=>n.attrs.class==='asset-value-label'&&n.textContent==='70,3'));
+  const selectedLabels=find(dialog,n=>n.attrs.class==='asset-active-labels');
+  assert.ok(selectedLabels.children.some(n=>n.tag==='text'&&n.textContent==='71,6'));
+
   const reading=find(dialog,n=>n.tag==='output'), picker=find(dialog,n=>n.tag==='select');
   assert.match(reading.textContent,/72,6 · Corte 71,6 · \+1 pts vs. corte · Entrou no Top 20/);
   picker.value=past.data;picker.handlers.change();
+  assert.ok(selectedLabels.children.some(n=>n.tag==='text'&&n.textContent==='71,2'));
   assert.match(reading.textContent,/70,3 · Corte 71,2 · −0,9 pts vs. corte/);
 });

@@ -52,3 +52,11 @@ body:has(.asset-detail-dialog[open]){overflow:hidden}
 .asset-chart-date{font:inherit;background:#fff;color:var(--asset-ink);border:1px solid #9dafbf;border-radius:6px;padding:3px 5px}
 .asset-chart-reading{color:var(--asset-ink);font-weight:650}
 .asset-history-values{grid-template-columns:max-content minmax(0,1fr);column-gap:12px}
+
+.asset-value-label,.asset-active-labels,.asset-value-labels{pointer-events:none}
+.asset-value-label{fill:#234c74;stroke:#fff;stroke-width:4px;paint-order:stroke fill;stroke-linejoin:round;font-weight:710;font-size:17px;font-variant-numeric:tabular-nums}
+.asset-series-preview .asset-value-label{font-size:13px}
+.asset-value-label.asset-value-cut{fill:#825016}
+.asset-value-label.is-active{stroke-width:5px;font-weight:780}
+.asset-value-leader{stroke:#6987a4;stroke-opacity:.75;vector-effect:non-scaling-stroke}
+.asset-value-leader.asset-value-cut{stroke:#98651e}

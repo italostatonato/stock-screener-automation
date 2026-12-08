@@ -179,6 +179,47 @@
         const margin=p.margin==null?'':p.margin===0?' · No corte':(' · '+(p.margin>0?'+':'−')+nf.format(Math.abs(p.margin))+' pts vs. corte');
         return val+(p.cutoff==null?' · Corte não disponível':' · Corte '+nf.format(p.cutoff)+margin)+(status?' · '+status:'');
       }
+      const cursor=svg('line',{y1:top,y2:bottom,class:'asset-chart-cursor'});
+      if(!mini)graph.append(cursor);
+      // Label the observations directly on the SVG, independently of the axes.
+      const valueLabels=svg('g',{class:'asset-value-labels','aria-hidden':'true'});
+      graph.append(valueLabels);
+      const labelFormat=(v,field)=>{
+        if(field==='cutoff'||metric==='score')return nf.format(v);
+        if(cash&&type==='fii'&&metric==='extra')return tickFmt.format(v);
+        return cash?brl.format(v).replace(/^R\$\s*/, ''):format(v,type,metric);
+      };
+      const marked=mini?valid.slice(-1):valid.length<=12?valid:
+        valid.filter((_,i)=>i===valid.length-1||i%Math.ceil(valid.length/9)===0);
+      const occupied=[], font=mini?13:17;
+      function addValueLabel(p,field='value',active=false,target=valueLabels,boxes=occupied){
+        if(p?.[field]==null)return;
+        const x=px(p.date),y=py(p[field]),caption=labelFormat(p[field],field);
+        const width=caption.length*font*.625+5, half=width/2;
+        const clampX=v=>Math.min(w-right+12-half,Math.max(left+half-3,v));
+        const offsets=[-16,18,-35,36,-55,56,-75,76,-95,96];
+        const options=offsets.flatMap(dy=>[0,-24,24,-49,49,-73,73].map(dx=>{
+          const tx=clampX(x+dx),ty=y+dy;
+          return {tx,ty,left:tx-half,right:tx+half,top:ty-font*.59,bottom:ty+font*.59};
+        })).filter(b=>b.top>=top-9&&b.bottom<=bottom+7);
+        const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left)+3)*
+          Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)+2);
+        const box=options.find(b=>!boxes.some(a=>overlap(a,b)))||
+          options.sort((a,b)=>boxes.reduce((d,c)=>d+overlap(a,c)-overlap(b,c),0))[0];
+        if(!box)return;
+        boxes.push(box);
+        const style=field==='cutoff'?' asset-value-cut':'';
+        if(Math.abs(box.tx-x)>8||Math.abs(box.ty-y)>22){
+          target.append(svg('line',{x1:x,y1:y,x2:box.tx,y2:box.ty,class:'asset-value-leader'+style}));
+        }
+        const labelNode=svg('text',{x:box.tx,y:box.ty,'text-anchor':'middle','dominant-baseline':'central',
+          class:'asset-value-label'+style+(active?' is-active':'')});
+        labelNode.textContent=caption;target.append(labelNode);
+      }
+      for(const p of marked)addValueLabel(p);
+      const activeLabels=svg('g',{class:'asset-active-labels','aria-hidden':'true'});
+      graph.append(activeLabels);
+      if(mini&&hasCut)addValueLabel(observations.findLast(p=>p.cutoff!=null),'cutoff',true);
       const shown=observations.filter(p=>p.value!==null||p.cutoff!=null);
       if(mini){
         const p=shown.at(-1);container.append(el('p','asset-history-note',fdate(p.date)+' · '+describe(p)));return;
@@ -188,10 +229,15 @@
       const pickerLabel=el('label','asset-chart-date-label','Data: ');pickerLabel.append(picker);
       const readout=el('output','asset-chart-reading');readout.setAttribute('aria-live','off');
       shown.forEach(p=>{const option=el('option','',fdate(p.date));option.value=p.date;picker.append(option);});
-      const cursor=svg('line',{y1:top,y2:bottom,class:'asset-chart-cursor'});
-      graph.append(cursor);
+      let activeDate;
       function show(p){
+        if(activeDate===p.date)return;
+        activeDate=p.date;
         picker.value=p.date;
+        activeLabels.replaceChildren();
+        const boxes=occupied.slice();
+        if(!marked.includes(p))addValueLabel(p,'value',true,activeLabels,boxes);
+        if(hasCut)addValueLabel(p,'cutoff',true,activeLabels,boxes);
         readout.textContent=describe(p);
         cursor.setAttribute('x1',String(px(p.date)));cursor.setAttribute('x2',String(px(p.date)));
       }
