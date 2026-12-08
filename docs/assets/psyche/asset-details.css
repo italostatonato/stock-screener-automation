@@ -32,3 +32,23 @@ body:has(.asset-detail-dialog[open]){overflow:hidden}
 .asset-series-preview{position:fixed;z-index:2400;width:min(284px,calc(100vw - 20px));padding:10px 12px;border-radius:12px;pointer-events:none;box-sizing:border-box}
 .asset-series-preview p{margin-bottom:0}
 @media(max-width:540px){.asset-detail-dialog{padding:15px;border-radius:15px}.asset-detail-close,.asset-detail-tab,.asset-detail-more{min-height:42px}}
+.asset-axis-grid{stroke:#d9e3ec;vector-effect:non-scaling-stroke}
+.asset-axis-rule{stroke:#8496a8;vector-effect:non-scaling-stroke}
+.asset-axis-tick,.asset-axis-title{fill:#40566e;font-size:17px;font-variant-numeric:tabular-nums}
+.asset-axis-title{font-weight:650}
+.asset-series-preview .asset-axis-tick,.asset-series-preview .asset-axis-title{font-size:12px}
+.asset-main-line,.asset-cut-line{stroke:#315e87;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.asset-cut-line{stroke:#98651e;stroke-dasharray:6 4}
+.asset-main-dot{fill:#315e87}
+.asset-cut-dot{fill:#98651e}
+.asset-transition-dot{fill:#fff;stroke:#315e87;stroke-width:2;vector-effect:non-scaling-stroke}
+.asset-chart-cursor{stroke:#667d92;stroke-dasharray:2 3;pointer-events:none;vector-effect:non-scaling-stroke}
+.asset-chart-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:5px 0 9px;color:#40566e}
+.asset-chart-key span::before{content:'';display:inline-block;width:16px;margin-right:5px;vertical-align:middle;border-top:2px solid #315e87}
+.asset-chart-key .asset-key-cut::before{border-top:2px dashed #98651e}
+.asset-chart-key .asset-key-change::before{width:8px;height:8px;border:2px solid #315e87;border-radius:50%}
+.asset-chart-readout{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#f2f6fa;padding:8px;border-radius:8px;margin:8px 0;font-size:.88rem}
+.asset-chart-date-label{white-space:nowrap}
+.asset-chart-date{font:inherit;background:#fff;color:var(--asset-ink);border:1px solid #9dafbf;border-radius:6px;padding:3px 5px}
+.asset-chart-reading{color:var(--asset-ink);font-weight:650}
+.asset-history-values{grid-template-columns:max-content minmax(0,1fr);column-gap:12px}

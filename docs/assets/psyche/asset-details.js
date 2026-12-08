@@ -9,13 +9,49 @@
   const rowList = (snap, type) => snap?.[type === 'fii' ? 'fiis' : 'acoes'] || [];
   const normalize = v => String(v ?? '').trim().toUpperCase();
   const findRecord = (snap,type,ticker) => rowList(snap,type).find(row=>normalize(row[type==='fii'?'FUNDOS':'Ação'])===normalize(ticker));
-  const number = x => typeof x==='number'&&Number.isFinite(x)?x:null;
+  const number=x=>{
+    if(typeof x==='string'&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(x.trim()))x=Number(x);
+    return typeof x==='number'&&Number.isFinite(x)?x:null;
+  };
+  const rowScore=row=>number(row?.score ?? row?.Score);
+  function scoreCutoff(snap,type){
+    const rows=rowList(snap,type);
+    if(rows.length!==20)return null;
+    const scores=rows.map(rowScore);
+    // Earlier exports sometimes list the selection in a non-score order.
+    return scores.every((value,i)=>value!==null&&(!i||value<=scores[i-1]))?scores[19]:null;
+  }
   function points(snapshots,type,ticker,metric){
-    const key=keys[type]?.[metric];
+    const key=keys[type]?.[metric], symbol=normalize(ticker), group=type==='fii'?'fiis':'acoes';
+    const previous=new Map();
+    if(metric==='score')for(const {snap} of snapshots){
+      const movement=snap?.movimentacao_ranking;
+      const before=movement?.[group]?.[symbol]?.anterior;
+      if(movement?.data_anterior&&before)previous.set(movement.data_anterior,before);
+    }
     return snapshots.map(({date,snap})=>{
       const row=findRecord(snap,type,ticker);
-      return {date,value:number(row?.[key] ?? (metric==='score'?row?.Score:null))};
+      if(metric!=='score')return {date,value:number(row?.[key])};
+      const movement=snap?.movimentacao_ranking?.[group]?.[symbol];
+      const reported=movement?.atual||previous.get(date);
+      const ranking=rowList(snap,type);
+      const cutoff=scoreCutoff(snap,type);
+      const beforeRank=/^Rank #\d+$/i.test(movement?.anterior?.status||'');
+      const afterRank=/^Rank #\d+$/i.test(movement?.atual?.status||'');
+      const value=rowScore(row)??number(reported?.score);
+      return {date,value,cutoff,rank:row&&cutoff!==null?ranking.indexOf(row)+1:null,
+        status:reported?.status??null,
+        change:movement?.anterior?.status&&movement?.atual?.status&&beforeRank!==afterRank?(afterRank?'Entrou no Top 20':'Saiu do Top 20'):null,
+        margin:value!==null&&cutoff!==null?value-cutoff:null};
     });
+  }
+  function tickValues(low,high){
+    const span=high-low||Math.max(Math.abs(low)*.08,.0001);
+    const rough=span/3, scale=10**Math.floor(Math.log10(rough));
+    const step=([1,2,2.5,5,10].find(n=>n*scale>=rough)||10)*scale;
+    let start=Math.floor(low/step+1e-9), end=Math.ceil(high/step-1e-9);
+    if(start===end){start--;end++;}
+    return Array.from({length:end-start+1},(_,i)=>Number(((start+i)*step).toPrecision(12)));
   }
   function latestRecord(snapshots,type,ticker){
     for(let i=snapshots.length-1;i>=0;i--){
@@ -53,7 +89,7 @@
       const end=state.selectedDate||state.data?.data;
       return [...new Set([...(state.allDates||[]),end])].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&(!end||d<=end)).sort().slice(-count);
     }
-    function cloneMinimum(payload){return {acoes:payload.acoes||[],fiis:payload.fiis||[]};}
+    function cloneMinimum(payload){return {acoes:payload.acoes||[],fiis:payload.fiis||[],movimentacao_ranking:payload.movimentacao_ranking};}
     function snapshot(date){
       if(state.snapshotCache?.[date])return Promise.resolve(cloneMinimum(state.snapshotCache[date]));
       if(date===state.data?.data)return Promise.resolve(cloneMinimum(state.data));
@@ -75,35 +111,105 @@
     function chart(container,observations,type,metric,mini=false){
       container.replaceChildren();
       const valid=observations.filter(p=>p.value!==null);
-      if(!valid.length){container.append(el('p','asset-history-note','Sem observações desse indicador nos snapshots consultados.'));return;}
-      const values=valid.map(p=>p.value), low=Math.min(...values), high=Math.max(...values);
+      const hasCut=metric==='score'&&observations.some(p=>p.cutoff!==null);
       const title=keyName(type,metric);
-      if(title)container.append(el(mini?'strong':'h4','asset-chart-title',title));
-      const w=mini?260:670,h=mini?64:166,pad=mini?9:15;
+      container.append(el(mini?'strong':'h4','asset-chart-title',title));
+      if(!valid.length&&!hasCut){container.append(el('p','asset-history-note','Sem observações desse indicador nas capturas consultadas.'));return;}
+      const values=valid.map(p=>p.value).concat(hasCut?observations.map(p=>p.cutoff).filter(v=>v!==null):[]);
+      const ticks=tickValues(Math.min(...values),Math.max(...values));
+      const low=ticks[0],high=ticks.at(-1);
+      const unit=metric==='score'?'Score (pontos)':metric==='price'?'Preço (R$)':metric==='dy'?'Dividend yield (%)':
+        metric==='multiple'?title+' (×)':title+(type==='fii'?' (R$)':' (%)');
+      const percent=metric==='dy'||(metric==='extra'&&type==='acao');
+      const cash=metric==='price'||(metric==='extra'&&type==='fii');
+      const tickFmt=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:cash?4:5,notation:metric==='extra'&&type==='fii'?'compact':'standard'});
+      const w=mini?300:590,h=mini?147:237;
+      const left=mini?58:83,right=mini?23:40,top=mini?23:28,bottom=mini?103:174;
       const graph=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':title+' em '+valid.length+' capturas'});
-      const first=Date.parse(observations[0].date), last=Date.parse(observations.at(-1).date);
-      const xy=(p)=>[last===first?w/2:pad+(Date.parse(p.date)-first)*(w-2*pad)/(last-first),
-        high===low?h/2:h-pad-(p.value-low)*(h-2*pad)/(high-low)];
-      let path='',move=true;
-      for(const p of observations){
-        if(p.value===null){move=true;continue;}
-        const [x,y]=xy(p);path+=(move?'M':'L')+x.toFixed(2)+' '+y.toFixed(2)+' ';move=false;
+      function label(x,y,value,anchor='start',cls='asset-axis-tick'){
+        const n=svg('text',{x,y,'text-anchor':anchor,class:cls});n.textContent=value;graph.append(n);
       }
-      graph.append(svg('path',{d:path,fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linejoin':'round'}));
+      label(left,mini?13:15,unit,'start','asset-axis-title');
+      const first=Date.parse(observations[0].date),last=Date.parse(observations.at(-1).date);
+      const px=date=>last===first?w/2:left+(Date.parse(date)-first)*(w-left-right)/(last-first);
+      const py=value=>bottom-(value-low)*(bottom-top)/(high-low);
+      for(const v of ticks){
+        const y=py(v);graph.append(svg('line',{x1:left,x2:w-right,y1:y,y2:y,class:'asset-axis-grid'}));
+        label(left-(mini?5:9),y+(mini?4:5),tickFmt.format(percent?v*100:v),'end');
+      }
+      graph.append(svg('path',{d:'M'+left+' '+top+' V'+bottom+' H'+(w-right),class:'asset-axis-rule',fill:'none'}));
+      const maxLabels=mini?2:3, used=[];
+      for(const p of [observations[0],observations.at(-1),...(maxLabels>2?[observations[Math.floor((observations.length-1)/2)]]:[])]){
+        const x=px(p.date);if(used.some(other=>Math.abs(other-x)<(mini?52:88)))continue;
+        used.push(x);
+        graph.append(svg('line',{x1:x,x2:x,y1:bottom,y2:bottom+(mini?4:6),class:'asset-axis-rule'}));
+        label(x,bottom+(mini?17:25),p.date.slice(8,10)+'/'+p.date.slice(5,7)+(observations[0].date.slice(0,4)!==observations.at(-1).date.slice(0,4)?'/'+p.date.slice(2,4):''),'middle');
+      }
+      label((left+w-right)/2,h-(mini?4:6),'Data da captura','middle','asset-axis-title');
+      function line(field,cls){
+        let d='',move=true;
+        for(const p of observations){
+          if(p[field]==null){move=true;continue;}
+          d+=(move?'M':'L')+px(p.date).toFixed(2)+' '+py(p[field]).toFixed(2)+' ';move=false;
+        }
+        graph.append(svg('path',{d,fill:'none',class:cls,'stroke-linejoin':'round'}));
+      }
+      if(hasCut){
+        line('cutoff','asset-cut-line');
+        for(const p of observations)if(p.cutoff!==null)graph.append(svg('circle',{cx:px(p.date),cy:py(p.cutoff),r:mini?1.8:2.5,class:'asset-cut-dot'}));
+      }
+      line('value','asset-main-line');
       for(const p of valid){
-        const [x,y]=xy(p),marker=svg('circle',{cx:x,cy:y,r:mini?2:3,fill:'currentColor'});
-        const hint=svg('title',{});hint.textContent=fdate(p.date)+' · '+format(p.value,type,metric);marker.append(hint);graph.append(marker);
+        const marker=svg('circle',{cx:px(p.date),cy:py(p.value),r:p.change?5:mini?2.1:3,class:p.change?'asset-transition-dot':'asset-main-dot'});
+        const hint=svg('title',{});hint.textContent=fdate(p.date)+' · '+format(p.value,type,metric)+(p.change?' · '+p.change:'');
+        marker.append(hint);graph.append(marker);
       }
       container.append(graph);
-      const legend=valid.length===1 ? 'Uma observação · '+fdate(valid[0].date)+' · '+format(valid[0].value,type,metric)
-        : fdate(valid[0].date)+' a '+fdate(valid.at(-1).date)+' · '+valid.length+' capturas · último '+format(valid.at(-1).value,type,metric);
-      container.append(el('p','asset-history-note',legend));
-      if(!mini){
-        const table=el('details','asset-chart-data');table.append(el('summary','','Ver valores por data'));
-        const list=el('dl','asset-history-values');
-        valid.slice().reverse().forEach(p=>list.append(el('dt','',fdate(p.date)),el('dd','',format(p.value,type,metric))));
-        table.append(list);container.append(table);
+      if(metric==='score'){
+        const legend=el('p','asset-chart-key');
+        legend.append(el('span','asset-key-main','Score do ativo'));
+        if(hasCut)legend.append(el('span','asset-key-cut','Corte do Top 20'));
+        if(valid.some(p=>p.change))legend.append(el('span','asset-key-change','Entrada ou saída'));
+        container.append(legend);
       }
+      function describe(p){
+        const val=p.value===null?'Sem valor publicado':format(p.value,type,metric);
+        if(metric!=='score')return val;
+        const status=p.change||(p.rank?'Posição #'+p.rank:p.status);
+        const margin=p.margin==null?'':p.margin===0?' · No corte':(' · '+(p.margin>0?'+':'−')+nf.format(Math.abs(p.margin))+' pts vs. corte');
+        return val+(p.cutoff==null?' · Corte não disponível':' · Corte '+nf.format(p.cutoff)+margin)+(status?' · '+status:'');
+      }
+      const shown=observations.filter(p=>p.value!==null||p.cutoff!=null);
+      if(mini){
+        const p=shown.at(-1);container.append(el('p','asset-history-note',fdate(p.date)+' · '+describe(p)));return;
+      }
+      const panel=el('div','asset-chart-readout');
+      const picker=el('select','asset-chart-date');
+      const pickerLabel=el('label','asset-chart-date-label','Data: ');pickerLabel.append(picker);
+      const readout=el('output','asset-chart-reading');readout.setAttribute('aria-live','off');
+      shown.forEach(p=>{const option=el('option','',fdate(p.date));option.value=p.date;picker.append(option);});
+      const cursor=svg('line',{y1:top,y2:bottom,class:'asset-chart-cursor'});
+      graph.append(cursor);
+      function show(p){
+        picker.value=p.date;
+        readout.textContent=describe(p);
+        cursor.setAttribute('x1',String(px(p.date)));cursor.setAttribute('x2',String(px(p.date)));
+      }
+      function selectPoint(e){
+        const rect=graph.getBoundingClientRect();
+        if(!rect.width)return;
+        const at=(e.clientX-rect.left)*w/rect.width;
+        show(shown.reduce((best,p)=>Math.abs(px(p.date)-at)<Math.abs(px(best.date)-at)?p:best,shown[0]));
+      }
+      graph.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')selectPoint(e);});
+      graph.addEventListener('click',selectPoint);
+      picker.addEventListener('change',()=>{const p=shown.find(p=>p.date===picker.value);if(p)show(p);});
+      panel.append(pickerLabel,readout);container.append(panel);show(shown.at(-1));
+      if(metric==='score')container.append(el('p','asset-history-note','O corte é a nota da 20ª posição de ações ou FIIs. Só aparece quando a edição publicou 20 ativos ordenados por score. Empates podem ter posições diferentes.'));
+      const table=el('details','asset-chart-data');table.append(el('summary','','Ver valores por data'));
+      const list=el('dl','asset-history-values');
+      shown.slice().reverse().forEach(p=>list.append(el('dt','',fdate(p.date)),el('dd','',describe(p))));
+      table.append(list);container.append(table);
     }
     const percentKeys=new Set(['dividend yield','dy (12m) acumulado','roa','rpl','roe','margem líquida']);
     function fieldValue(key,v){
@@ -167,7 +273,7 @@
       const tabs=el('div','asset-detail-tabs');
       const plot=el('div','asset-detail-chart');plot.setAttribute('aria-live','polite');
       const more=el('button','asset-detail-more','Carregar todo o histórico');more.type='button';
-      const message=el('p','asset-history-note','Histórico das capturas do Radar, não de todos os pregões. Lacunas indicam ausência do dado ou do ativo na seleção publicada.');
+      const message=el('p','asset-history-note','Histórico das capturas do Radar, não de todos os pregões. Lacunas indicam que o dado não foi publicado naquela captura.');
       const fullCount=dates(Infinity).length;
       const available=state.data,latest=state.selectedDate||available?.data;
       let selected=keys[type][metric]?metric:'price', rows=[], loadedCount=0, loading=true;
@@ -187,7 +293,7 @@
         loadedCount=count;loading=false;
         facts(description,latestRecord(rows,type,ticker),type,ticker,src,latest);draw();
         more.hidden=loadedCount>=fullCount;more.disabled=false;
-        message.textContent='Histórico das capturas do Radar, não de todos os pregões. Lacunas indicam ausência do dado ou do ativo na seleção publicada.'+(rows.some(r=>!r.snap)?' Algumas capturas não puderam ser carregadas.':'');
+        message.textContent='Histórico das capturas do Radar, não de todos os pregões. Lacunas indicam que o dado não foi publicado naquela captura.'+(rows.some(r=>!r.snap)?' Algumas capturas não puderam ser carregadas.':'');
       }
       facts(description,latestRecord([{date:latest,snap:available}],type,ticker),type,ticker,src,latest);
       panel.replaceChildren(tagline,title,description,tabs,plot,message,more);
@@ -216,7 +322,7 @@
     root.addEventListener('scroll',clearPreview,true);root.addEventListener('resize',clearPreview);
     return {dialog,open};
   }
-  const api={findRecord,latestRecord,points,setup};
+  const api={findRecord,latestRecord,points,scoreCutoff,tickValues,setup};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.PsycheAssetDetails=api;
 })(typeof window!=='undefined'?window:globalThis);
