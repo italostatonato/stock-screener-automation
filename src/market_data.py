@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import logging
+from math import isfinite
 import time
 
 import pandas as pd
@@ -124,17 +125,58 @@ def _fetch_frankfurter_cambio() -> dict:
         payload = resp.json()
         rates = payload.get("rates", {}) if isinstance(payload, dict) else {}
         updated_at = str(payload.get("date") or "") if isinstance(payload, dict) else ""
+        history = {}
+        # A taxa de referência é diária, não uma janela móvel de 24 horas.
+        # Buscar pela data registrada evita incluir uma cotação posterior.
+        if updated_at and rates:
+            try:
+                end = datetime.strptime(updated_at, "%Y-%m-%d").date()
+                start = end - timedelta(days=10)
+                day_before = end - timedelta(days=1)
+                history_resp = requests.get(
+                    f"{FRANKFURTER_LATEST_URL.rsplit('/', 1)[0]}/{start}..{day_before}",
+                    params={"base": "BRL", "symbols": "USD,EUR,GBP"},
+                    timeout=8,
+                    headers={"User-Agent": "Radar-Semanal/1.0"},
+                )
+                history_resp.raise_for_status()
+                payload_history = history_resp.json()
+                observed = payload_history.get("rates") if isinstance(payload_history, dict) else None
+                if isinstance(observed, dict):
+                    history = {
+                        date: values
+                        for date, values in observed.items()
+                        if str(start) <= date <= str(day_before) and isinstance(values, dict)
+                    }
+            except (ValueError, requests.RequestException) as exc:
+                logger.warning("Sem cotação anterior na Frankfurter: %s", exc)
+
+        def positive_rate(raw):
+            try:
+                number = float(raw)
+            except (TypeError, ValueError, OverflowError):
+                return None
+            return number if isfinite(number) and number > 0 else None
+
         cambio = {}
         for currency in ("USD", "EUR", "GBP"):
-            rate = float(rates.get(currency) or 0)
-            if rate <= 0:
+            rate = positive_rate(rates.get(currency))
+            if rate is None:
                 continue
-            cambio[f"{currency}/BRL"] = {
+            pair = {
                 "valor": 1 / rate,
                 "variacao_pct": None,
                 "atualizado_em": updated_at,
                 "fonte": "Frankfurter",
             }
+            for reference_date in sorted(history, reverse=True):
+                previous = positive_rate(history[reference_date].get(currency))
+                if previous is not None:
+                    # Inverte as duas taxas (moeda/BRL -> BRL/moeda).
+                    pair["variacao_pct"] = (previous / rate - 1) * 100
+                    pair["referencia_variacao_em"] = reference_date
+                    break
+            cambio[f"{currency}/BRL"] = pair
         return cambio
     except Exception as exc:
         logger.warning("Falha ao buscar câmbio na Frankfurter: %s", exc)

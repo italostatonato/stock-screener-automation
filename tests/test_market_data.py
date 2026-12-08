@@ -156,3 +156,56 @@ def test_fetch_asset_names_combina_brapi_e_yahoo(monkeypatch):
         "KOPA11": "Kinea Oportunidades Agro I Fiagro",
         "PETR4": "Petróleo Brasileiro S.A. Petrobras",
     }
+
+
+def test_frankfurter_compara_taxas_invertidas_com_referencia_anterior(monkeypatch):
+    calls = []
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return self.payload
+
+    def get(url, **kwargs):
+        calls.append(url)
+        if url.endswith("/latest"):
+            return Response({"date": "2026-08-31", "rates": {"USD": 0.20, "EUR": 0.16, "GBP": 0.14}})
+        # The response need not be in date order. Never use the current date.
+        return Response({"rates": {
+            "2026-08-27": {"USD": 0.21, "EUR": 0.15},
+            "2026-08-31": {"USD": 0.22, "EUR": 0.18},
+            "2026-08-28": {"USD": 0.22, "EUR": 0.16, "GBP": 0.13},
+        }})
+
+    monkeypatch.setattr("src.market_data.requests.get", get)
+    result = _fetch_frankfurter_cambio()
+    assert calls[1].endswith("/2026-08-21..2026-08-30")
+    assert result["USD/BRL"]["variacao_pct"] == pytest.approx(10)
+    assert result["USD/BRL"]["referencia_variacao_em"] == "2026-08-28"
+    assert result["EUR/BRL"]["variacao_pct"] == pytest.approx(0)
+    assert result["GBP/BRL"]["variacao_pct"] == pytest.approx((0.13 / 0.14 - 1) * 100)
+
+
+def test_frankfurter_mantem_cotacao_se_historico_falha(monkeypatch):
+    class Response:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"date": "2026-08-31", "rates": {"USD": 0.20}}
+
+    def get(url, **kwargs):
+        if url.endswith("/latest"):
+            return Response()
+        raise requests.ReadTimeout("sem histórico")
+
+    monkeypatch.setattr("src.market_data.requests.get", get)
+    result = _fetch_frankfurter_cambio()
+    assert result["USD/BRL"]["valor"] == 5.0
+    assert result["USD/BRL"]["variacao_pct"] is None
+    assert "referencia_variacao_em" not in result["USD/BRL"]

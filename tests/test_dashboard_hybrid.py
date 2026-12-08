@@ -6,7 +6,7 @@ import subprocess
 import pytest
 
 
-@pytest.mark.parametrize("test_file", ["hybrid_portfolio.test.cjs", "dashboard_rendering.test.cjs"])
+@pytest.mark.parametrize("test_file", ["hybrid_portfolio.test.cjs", "dashboard_rendering.test.cjs", "asset_details.test.cjs", "fx_variation.test.cjs"])
 def test_dashboard_hybrid_javascript(test_file):
     node = shutil.which("node")
     if node is None:
