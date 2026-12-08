@@ -49,6 +49,9 @@ test('ficha mostra setor, históricos, valores e restaura o foco ao fechar',asyn
   assert.match(text,/Dividend yield/);
   assert.match(text,/4,20%/);
   assert.match(text,/0,00%/);
+  const values=dialog.allText();
+  assert.ok(values.includes('4,2%'));
+  assert.ok(values.includes('0,0%'));
   assert.deepEqual(calls,['data/2026-11-02.json','data/2026-11-09.json']);
   dialog.close();assert.equal(src.focused,true);
 });

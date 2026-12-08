@@ -184,17 +184,18 @@
       // Label the observations directly on the SVG, independently of the axes.
       const valueLabels=svg('g',{class:'asset-value-labels','aria-hidden':'true'});
       graph.append(valueLabels);
-      const labelFormat=(v,field)=>{
-        if(field==='cutoff'||metric==='score')return nf.format(v);
-        if(cash&&type==='fii'&&metric==='extra')return tickFmt.format(v);
-        return cash?brl.format(v).replace(/^R\$\s*/, ''):format(v,type,metric);
-      };
+      const oneDecimal={minimumFractionDigits:1,maximumFractionDigits:1};
+      const labelFormat=new Intl.NumberFormat('pt-BR',{
+        ...oneDecimal,
+        ...(percent?{style:'percent'}:{}),
+        ...(cash&&type==='fii'&&metric==='extra'?{notation:'compact'}:{})
+      });
       const marked=mini?valid.slice(-1):valid.length<=12?valid:
         valid.filter((_,i)=>i===valid.length-1||i%Math.ceil(valid.length/9)===0);
-      const occupied=[], font=mini?13:17;
+      const occupied=[], font=mini?11:14;
       function addValueLabel(p,field='value',active=false,target=valueLabels,boxes=occupied){
         if(p?.[field]==null)return;
-        const x=px(p.date),y=py(p[field]),caption=labelFormat(p[field],field);
+        const x=px(p.date),y=py(p[field]),caption=labelFormat.format(p[field]);
         const width=caption.length*font*.625+5, half=width/2;
         const clampX=v=>Math.min(w-right+12-half,Math.max(left+half-3,v));
         const offsets=[-16,18,-35,36,-55,56,-75,76,-95,96];
