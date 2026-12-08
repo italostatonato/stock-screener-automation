@@ -1380,6 +1380,17 @@
 @container overview-ranking (min-width:18rem){#overviewTopFive .overview-asset-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container overview-ranking (min-width:35.5rem){#overviewTopFive .overview-asset-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container overview-ranking (min-width:48rem){#overviewTopFive .overview-asset-cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Ações: cada coluna é um bloco de cinco posições, sem reordenar o HTML. */
+@container overview-ranking (min-width:18rem){
+  #overviewTopFive .leader-column.acao .overview-asset-cards{grid-auto-flow:row dense}
+  #overviewTopFive .leader-column.acao .overview-asset-card{grid-column:1}
+  #overviewTopFive .leader-column.acao .overview-asset-card:where(:nth-child(n+6):nth-child(-n+10),:nth-child(n+16)){grid-column:2}
+}
+@container overview-ranking (min-width:35.5rem){
+  #overviewTopFive .leader-column.acao .overview-asset-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #overviewTopFive .leader-column.acao .overview-asset-card:where(:nth-child(n+11)){grid-column:3}
+  #overviewTopFive .leader-column.acao .overview-asset-card:where(:nth-child(n+16)){grid-column:4}
+}
 #overviewTopFive .overview-asset-card{display:grid;grid-template-columns:24px minmax(0,1fr) 34px;align-items:center;column-gap:5px;box-sizing:border-box;min-width:0;min-height:32px;padding:6px 8px;border:1px solid rgba(177,195,222,.14);border-radius:8px;background:rgba(4,8,17,.25);font-variant-numeric:tabular-nums;line-height:1.25}
 #overviewTopFive .overview-card-rank{color:var(--muted2);font-size:.75rem;white-space:nowrap}
 #overviewTopFive .overview-card-ticker{min-width:0;color:var(--text);font-size:.875rem;white-space:nowrap}
