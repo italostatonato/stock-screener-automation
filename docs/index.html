@@ -1919,6 +1919,40 @@
       .metric span{font-size:10px}
       .chart-box{height:280px}
     }
+    .psyche-journey{display:grid;gap:14px;margin:0;padding:0;list-style-position:inside;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .psyche-journey li::marker{color:#806537;font-weight:800}
+    .psyche-journey h3{display:inline;margin:0;font-size:16px}
+    #psyche .psyche-journey p{margin:8px 0 0;font-size:15px !important;line-height:1.5}
+    #psyche .psyche-journey a{display:inline-block;margin-top:10px;font-weight:700;color:#365978}
+    @media(max-width:950px){.psyche-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){.psyche-journey{grid-template-columns:1fr}}
+    .quarter-switch,.quarter-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+    .quarter-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d7cbb9;border-radius:14px;padding:8px 14px;color:#1F3552;background:#fcfaf5;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+    .quarter-button:hover{border-color:#806537;background:#f7f3eb}
+    .quarter-button.primary,.quarter-switch [aria-current="true"]{background:#1F3552;color:white;border-color:#1F3552}
+    .quarter-button:focus-visible,.psyche-quarter :is(input,select):focus-visible{outline:2px solid #806537;outline-offset:2px}
+    .psyche-quarter{padding:clamp(16px,3vw,27px);background:#fcfaf5;color:#1F3552;scroll-margin-top:calc(var(--topbar-h,75px) + 12px)}
+    .psyche-quarter h3,.psyche-quarter h4{margin:0 0 8px}
+    .psyche-quarter p{margin:6px 0 12px}
+    .psyche-quarter :is(input,select){width:100%;max-width:100%;box-sizing:border-box;border:1px solid #bcb1a2;border-radius:9px;background:white;color:#1F3552;padding:8px 10px;min-height:42px;font:inherit}
+    .psyche-quarter input[aria-invalid="true"]{border:2px solid #9a2539}
+    .psyche-quarter label{display:grid;gap:4px;font-weight:700;min-width:0}
+    .psyche-quarter fieldset{min-width:0;border:0;padding:0;margin:18px 0}
+    .psyche-quarter legend{font-weight:800;padding:0 0 9px}
+    .quarter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .quarter-profile{max-width:340px}
+    .quarter-card{min-width:0;overflow-wrap:anywhere;padding:12px;border:1px solid #e7decf;border-radius:12px;background:#f7f3eb}
+    .quarter-card label+label{margin-top:8px}
+    .quarter-card strong{display:block}
+    .quarter-card .quarter-value{font-size:clamp(16px,2.1vw,23px)}
+    .quarter-card span{display:block;margin:3px 0}
+    .quarter-help{color:#475970;font-size:.94rem}
+    .quarter-error{color:#8e2635;font-weight:700}
+    .quarter-summary{padding:10px 14px;background:#eaeef3;border-radius:10px}
+    .quarter-output{margin-top:20px;border-top:1px solid #e7decf;padding-top:16px}
+    .quarter-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:900px){.quarter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:430px){.quarter-output .quarter-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -1999,6 +2033,16 @@
             <h3>Aplicação</h3>
             <p>Coloque as mudanças em prática, compare o que aconteceu com o que foi planejado e ajuste a rotina.</p>
           </li>
+        </ol>
+      </section>
+      <section class="psyche-block" id="psyche-jornada" aria-labelledby="psyche-jornada-title">
+        <h2 class="psyche-block-title" id="psyche-jornada-title">Da organização ao investimento</h2>
+        <p class="psyche-block-intro">Comece pelo passo que descreve sua situação hoje. A reserva de emergência fica separada da carteira de investimentos.</p>
+        <ol class="psyche-journey" aria-label="Jornada financeira da Psyche">
+          <li class="panel"><h3>Organize seus gastos</h3><p>Veja pra onde o dinheiro vai, o que dá pra ajustar e quanto pode sobrar nos próximos meses. Separe um valor mensal que caiba no orçamento.</p></li>
+          <li class="panel"><h3>Monte a reserva</h3><p>Use seus custos fixos mensais como base. Multiplique esse valor pelo número de meses que quer cobrir.</p><a href="https://www.instagram.com/p/Df5sPm9jSVi/" target="_blank" rel="noopener noreferrer">Como calcular a sua reserva ↗</a></li>
+          <li class="panel"><h3>Monte a carteira</h3><p>Com a reserva pronta, escolha uma divisão que faça sentido pro seu objetivo, prazo e tolerância a oscilações.</p><a href="#hibrida" data-quarter-route>Simular a divisão da carteira →</a></li>
+          <li class="panel"><h3>Rebalanceie a cada trimestre</h3><p>Some o valor que separou todo mês aos proventos recebidos e use o caixa pra reforçar os blocos abaixo da meta.</p><a href="#rebalanceamento" data-quarter-route>Simular o rebalanceamento →</a></li>
         </ol>
       </section>
       <section class="psyche-block" id="psyche-materiais" aria-labelledby="psyche-materiais-title">
@@ -2342,6 +2386,11 @@
 
     <section id="hibrida" class="section" role="tabpanel" aria-labelledby="tab-hibrida" aria-hidden="true">
       <div class="section-head"><div><h2>Carteira Híbrida <span id="hybridProfileName">· Balanceado</span></h2><p class="desc">Escolha um perfil, ajuste a divisão entre os blocos e simule seu aporte.</p></div></div>
+      <nav class="quarter-switch" aria-label="Simuladores da Carteira Híbrida">
+        <a class="quarter-button" id="hybrid-mode-mount" href="#hibrida" data-quarter-route aria-current="true">Montar minha carteira</a>
+        <a class="quarter-button" href="#rebalanceamento" data-quarter-route>Rebalancear minha carteira</a>
+      </nav>
+      <div id="hybrid-montar">
       <div class="panel hybrid-controls" id="hybridControls">
         <div><span class="hybrid-control-label" id="hybridPresetsLabel">Perfil de alocação</span><div class="hybrid-presets" role="group" aria-labelledby="hybridPresetsLabel">
           <button type="button" data-hybrid-preset="agressivo" aria-pressed="false">Agressivo</button>
@@ -2399,10 +2448,46 @@
         </div>
         <p class="chart-explain"><b>Proventos estimados:</b> aplica o DY dos últimos 12 meses da seleção atual de ações e FIIs ao valor alocado e à duração da janela. É uma estimativa bruta, sem reinvestimento e separada do resultado. Os pagamentos efetivos dependem da data com e da distribuição de cada ativo. CDI e IVVB11 ficam fora desta estimativa.</p>
         <div class="holdings-grid" id="hybridHoldings"></div>
-        <div class="hybrid-method"><span>Rebalanceamento a cada nova composição semanal</span><span>Sem custos e impostos</span><span>Carteiras Top 20 igualmente ponderadas</span><span>Contribuições exibidas com 3 casas decimais</span><span>Proventos não reinvestidos nas séries Top 20</span></div>
+        <div class="hybrid-method"><span>Simulação histórica: pesos reaplicados a cada nova composição semanal</span><span>Sem custos e impostos</span><span>Carteiras Top 20 igualmente ponderadas</span><span>Contribuições exibidas com 3 casas decimais</span><span>Proventos não reinvestidos nas séries Top 20</span></div>
         <div class="chart-explain"><b>Como ler:</b> os percentuais escolhidos são aplicados em cada intervalo de rebalanceamento. A soma das contribuições acumuladas forma o resultado da carteira no período. O resultado em reais multiplica o aporte pela contribuição de cada bloco; é uma simulação do período histórico, sem custos e impostos. O saldo teórico soma o aporte ao resultado. O gráfico e essa estimativa usam os pesos teóricos, sem o arredondamento de quantidades das compras.</div>
       </div>
       </div>
+      </div>
+      <section id="rebalanceamento" class="panel psyche-quarter" aria-labelledby="quarter-heading" hidden>
+        <h3 id="quarter-heading" tabindex="-1">Rebalanceamento trimestral</h3>
+        <p>Junte os três aportes mensais aos proventos que ficaram em caixa. A simulação distribui esse dinheiro entre os quatro blocos, sem vender. Mantenha a reserva de emergência fora da conta.</p>
+        <form id="quarter-form" autocomplete="off" novalidate>
+          <fieldset>
+            <legend>1. Caixa do trimestre</legend>
+            <div class="quarter-grid">
+              <label>Mês 1 · R$<input name="month1" data-quarter-money inputmode="decimal" placeholder="0,00"></label>
+              <label>Mês 2 · R$<input name="month2" data-quarter-money inputmode="decimal" placeholder="0,00"></label>
+              <label>Mês 3 · R$<input name="month3" data-quarter-money inputmode="decimal" placeholder="0,00"></label>
+              <label>Proventos líquidos · R$<input name="proceeds" data-quarter-money inputmode="decimal" placeholder="0,00"></label>
+            </div>
+            <p class="quarter-help">Conte só o dinheiro ainda disponível. Não some de novo o que já está investido.</p>
+          </fieldset>
+          <fieldset>
+            <legend>2. Carteira atual e pesos-alvo</legend>
+            <label class="quarter-profile">Perfil de referência<select id="quarter-profile"></select></label>
+            <p class="quarter-help">Use os saldos na mesma data. Você pode ajustar os pesos, desde que somem 100%.</p>
+            <div class="quarter-grid" id="quarter-blocks"></div>
+          </fieldset>
+          <div class="quarter-actions">
+            <button type="submit" class="quarter-button primary">Calcular rebalanceamento</button>
+            <button type="button" class="quarter-button" id="quarter-example">Carregar exemplo</button>
+            <button type="button" class="quarter-button" id="quarter-clear">Limpar</button>
+          </div>
+          <p class="quarter-help">Cálculo só em reais por bloco, sem estimar compras, custos ou impostos. Os valores ficam nesta página. Nenhuma ordem é enviada.</p>
+          <p class="quarter-error" id="quarter-error" role="alert" hidden></p>
+        </form>
+        <section class="quarter-output" id="quarter-output" aria-labelledby="quarter-result-heading" tabindex="-1" hidden>
+          <h4 id="quarter-result-heading">Onde colocar o caixa do trimestre</h4>
+          <div class="quarter-grid quarter-totals" id="quarter-totals"></div>
+          <p class="quarter-summary" id="quarter-summary"></p>
+          <div class="quarter-grid" id="quarter-result-blocks"></div>
+        </section>
+      </section>
     </section>
 
     <section id="top20" class="section" role="tabpanel" aria-labelledby="tab-top20" aria-hidden="true">
@@ -4503,6 +4588,7 @@ const CHART_PERIODS = {
         item.classList.toggle('active',active);
         item.setAttribute('aria-hidden',active?'false':'true');
       });
+      if(tabId==='hibrida' && !anchor && location.hash!=='#rebalanceamento') selectHybridPlannerMode(false);
       const destination=anchor||(scoreRequested?document.getElementById('score'):section);
       expandIntroTarget(destination);
       const behavior=anchor?'instant':matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
@@ -4604,13 +4690,164 @@ const CHART_PERIODS = {
     window.addEventListener('orientationchange', ()=>setTimeout(syncStickyTabBar,120));
     window.addEventListener('load', syncStickyTabBar);
     syncStickyTabBar();
+    // The quarterly planner is independent of the weekly historical simulation.
+    function calculateQuarterPlan(current, points, cash) {
+      const total=current.reduce((a,b)=>a+b,0);
+      // For the funded blocks, raise balance / weight to a shared level.
+      // Its exact value is the smallest scale over all nonempty positive-weight subsets.
+      let scaleNumerator=Infinity, scaleDenominator=1;
+      for(let mask=1;mask<(1<<points.length);mask++){
+        let numerator=cash, denominator=0, valid=true;
+        for(let i=0;i<points.length;i++) if(mask & (1<<i)){
+          if(!points[i]) { valid=false; break; }
+          numerator+=current[i];
+          denominator+=points[i];
+        }
+        if(valid && numerator*scaleDenominator < scaleNumerator*denominator){
+          scaleNumerator=numerator;
+          scaleDenominator=denominator;
+        }
+      }
+      let cumulative=0, prior=0;
+      // Round the running total like the spreadsheet, preserving every cent of the cash.
+      const purchases=current.map((value,i)=>{
+        cumulative+=Math.max(0,points[i]*scaleNumerator-value*scaleDenominator);
+        const rounded=Math.floor((2*cumulative+scaleDenominator)/(2*scaleDenominator));
+        const amount=rounded-prior;
+        prior=rounded;
+        return amount;
+      });
+      const impossible=current.some((value,i)=>value>0 && points[i]===0);
+      const minimum=impossible?null:Math.max(0,...current.map((value,i)=>points[i]?Math.ceil(100*value/points[i])-total:0));
+      return {total,cash,minimum,purchases,after:current.map((value,i)=>value+purchases[i])};
+    }
+    function setupQuarterPlanner(){
+      const form=document.getElementById('quarter-form');
+      const profile=document.getElementById('quarter-profile');
+      const blockRoot=document.getElementById('quarter-blocks');
+      const output=document.getElementById('quarter-output');
+      const error=document.getElementById('quarter-error');
+      const order=['acoes_top20','fiis_top20','cdi','ivvb11'];
+      const names=['Ações brasileiras','FIIs','Renda fixa · CDI','Exterior · IVVB11'];
+      const presetKeys=['muito_conservador','conservador','balanceado','meio_agressivo','agressivo'];
+      presetKeys.forEach(key=>profile.add(new Option(HYBRID_PRESETS[key].name,key)));
+      profile.add(new Option('Personalizado','custom'));
+      blockRoot.innerHTML=names.map((name,i)=>
+        '<div class="quarter-card"><strong>'+name+'</strong>'+
+        '<label>Saldo atual · R$<input aria-label="Saldo atual: '+name+'" name="balance'+i+'" data-quarter-money inputmode="decimal" placeholder="0,00"></label>'+
+        '<label>Peso-alvo · %<input aria-label="Peso-alvo: '+name+'" name="target'+i+'" data-quarter-weight type="number" min="0" max="100" step="1" required></label></div>').join('');
+      const field=name=>form.elements.namedItem(name);
+      const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+      const number=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const money=cents=>brl.format(cents/100);
+      function preset(key){
+        profile.value=key;
+        if(HYBRID_PRESETS[key]){
+          order.forEach((block,i)=>{field('target'+i).value=Math.round(100*HYBRID_PRESETS[key].weights[block]);});
+        }
+      }
+      function clearResult(){
+        output.hidden=true;
+        error.hidden=true;
+        form.querySelectorAll('[aria-invalid]').forEach(input=>input.removeAttribute('aria-invalid'));
+      }
+      const readMoney=input=>{
+        const raw=input.value.trim();
+        if(!raw) return 0;
+        let value;
+        if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw)) value=Number(raw.replace(/\./g,'').replace(',','.'));
+        else if(/^\d+(?:[,.]\d{1,2})?$/.test(raw)) value=Number(raw.replace(',','.'));
+        else return null;
+        return value<=1e9?Math.round(value*100):null;
+      };
+      function warn(message,inputs=[]){
+        inputs.forEach(input=>input.setAttribute('aria-invalid','true'));
+        error.textContent=message;
+        error.hidden=false;
+        inputs[0]?.focus();
+      }
+      profile.addEventListener('change',()=>{preset(profile.value); clearResult();});
+      form.addEventListener('input',event=>{
+        clearResult();
+        if(event.target.matches('[data-quarter-weight]')) profile.value='custom';
+      });
+      function renderQuarter(){
+        clearResult();
+        const invalid=[...form.querySelectorAll('[data-quarter-money]')].filter(input=>readMoney(input)===null);
+        if(invalid.length) return warn('Digite valores de R$ 0 a R$ 1 bilhão, com até duas casas decimais.',invalid);
+        const targets=[...form.querySelectorAll('[data-quarter-weight]')];
+        const bad=targets.filter(input=>!input.validity.valid);
+        if(bad.length) return warn('Preencha os quatro pesos com números inteiros de 0 a 100.',bad);
+        const points=targets.map(input=>Number(input.value));
+        if(points.reduce((a,b)=>a+b,0)!==100) return warn('Os quatro pesos-alvo precisam somar 100%.',targets);
+        const current=order.map((_,i)=>readMoney(field('balance'+i)));
+        const cash=['month1','month2','month3','proceeds'].reduce((total,key)=>total+readMoney(field(key)),0);
+        const plan=calculateQuarterPlan(current,points,cash);
+        const finalTotal=plan.total+cash;
+        if(!finalTotal) return warn('Informe um saldo ou algum dinheiro disponível pra simular.');
+        document.getElementById('quarter-totals').innerHTML=[
+          ['Carteira atual',money(plan.total)],['Caixa do trimestre',money(cash)],
+          ['Carteira após aporte',money(finalTotal)]
+        ].map(([label,value])=>'<div class="quarter-card"><span>'+label+'</span><strong class="quarter-value">'+value+'</strong></div>').join('');
+        const summary=document.getElementById('quarter-summary');
+        const gap=plan.minimum===null?null:Math.max(0,plan.minimum-cash);
+        summary.textContent=plan.minimum===null
+          ? 'Um bloco com meta de 0% ainda tem saldo. Só com aportes, não dá pra zerar esse bloco.'
+          : gap>0 ? 'O caixa não fecha todos os pesos. O aporte mínimo pra atingir as metas sem vender seria '+money(plan.minimum)+' no total. Faltam '+money(gap)+'.'
+          : 'Os pesos-alvo são atingidos com o caixa disponível, sujeito ao arredondamento de centavos.';
+        if(!cash) summary.textContent='Sem dinheiro novo. Os saldos ficam como estão. '+summary.textContent;
+        document.getElementById('quarter-result-blocks').innerHTML=names.map((name,i)=>{
+          const finalWeight=100*plan.after[i]/finalTotal;
+          const delta=Math.round(100*(finalWeight-points[i]))/100;
+          const previous=plan.total?number.format(100*current[i]/plan.total)+'%':'—';
+          return '<div class="quarter-card"><h4>'+name+'</h4><span>Aporte</span>'+
+            '<strong class="quarter-value">'+money(plan.purchases[i])+'</strong>'+
+            '<span>Saldo final: '+money(plan.after[i])+'</span>'+
+            '<span>Peso: '+previous+' → '+number.format(finalWeight)+'%</span>'+
+            '<span>Meta: '+points[i]+'% · '+(delta>0?'+':'')+number.format(delta)+' p.p.</span></div>';
+        }).join('');
+        output.hidden=false;
+        output.focus();
+      }
+      form.addEventListener('submit',event=>{event.preventDefault();renderQuarter();});
+      document.getElementById('quarter-example').addEventListener('click',()=>{
+        preset('balanceado');
+        Object.entries({month1:'1.500,00',month2:'1.500,00',month3:'1.500,00',proceeds:'500,00',balance0:'18.000,00',balance1:'14.000,00',balance2:'10.000,00',balance3:'8.000,00'}).forEach(([key,value])=>{field(key).value=value;});
+        renderQuarter();
+      });
+      document.getElementById('quarter-clear').addEventListener('click',()=>{
+        form.reset();preset('balanceado');clearResult();field('month1').focus();
+      });
+      preset('balanceado');
+    }
+    function selectHybridPlannerMode(quarter){
+      document.getElementById('hybrid-montar').hidden=quarter;
+      document.getElementById('rebalanceamento').hidden=!quarter;
+      document.querySelectorAll('.quarter-switch a').forEach(link=>{
+        if((link.hash==='#rebalanceamento')===quarter) link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      });
+      if(!quarter) requestAnimationFrame(()=>Object.values(state.charts).forEach(chart=>chart.resize()));
+    }
+    setupQuarterPlanner();
+    document.querySelectorAll('[data-quarter-route]').forEach(link=>link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0) return;
+      event.preventDefault();
+      if(location.hash!==link.hash) history.pushState(history.state,'',link.hash);
+      openSectionAnchor();
+      document.getElementById(link.hash==='#rebalanceamento'?'quarter-heading':'hybrid-mode-mount').focus({preventScroll:true});
+    }));
     function openSectionAnchor(){
       const destination=document.getElementById(location.hash.slice(1));
+      const quarter=destination?.id==='rebalanceamento';
+      if(quarter || !destination || destination?.closest('.section')?.id==='hibrida'){
+        selectHybridPlannerMode(quarter);
+      }
       const panel=destination?.closest('.section');
       if(!panel) return;
       if(!panel.classList.contains('active')){
         activateTab(panel.id,destination);
-      }else if(expandIntroTarget(destination)){
+      }else if(quarter || destination.id==='hibrida' || expandIntroTarget(destination)){
         requestAnimationFrame(()=>destination.scrollIntoView({behavior:'instant',block:'start'}));
       }
     }

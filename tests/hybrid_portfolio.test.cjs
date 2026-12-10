@@ -682,3 +682,43 @@ test('weekly comparisons keep real dates when hybrid and stocks were recorded on
   close(comparison.data.at(-1),20);
   assert.match(elements.hybridPortfolioNote.textContent,/a 27\/08\/2026/);
 });
+
+function quarterPlan(current, weights, cash) {
+  const context=vm.createContext({});
+  vm.runInContext(between('    function calculateQuarterPlan','    function setupQuarterPlanner'),context);
+  return JSON.parse(JSON.stringify(context.calculateQuarterPlan(current,weights,cash)));
+}
+
+test('quarterly plan reproduces the spreadsheet example without selling',()=>{
+  const plan=quarterPlan([1800000,1400000,1000000,800000],[30,30,20,20],500000);
+  assert.deepEqual(plan.purchases,[0,185714,57143,257143]);
+  assert.equal(plan.minimum,1000000);
+  assert.equal(plan.after.reduce((a,b)=>a+b,0),5500000);
+});
+
+test('quarterly plan reaches exact target when cash is sufficient',()=>{
+  const plan=quarterPlan([350000,250000,200000,200000],[30,30,20,20],200000);
+  assert.deepEqual(plan.purchases,[10000,110000,40000,40000]);
+  assert.deepEqual(plan.after,[360000,360000,240000,240000]);
+});
+
+test('quarterly plan preserves cents, skips zero weights and reports unreachable zero targets',()=>{
+  const plan=quarterPlan([10000,0,0,0],[0,34,33,33],1);
+  assert.equal(plan.minimum,null);
+  assert.equal(plan.purchases[0],0);
+  assert.equal(plan.purchases.reduce((a,b)=>a+b,0),1);
+  assert.deepEqual(quarterPlan([0,1,1,3],[50,10,20,20],0).purchases,[0,0,0,0]);
+});
+
+test('quarterly funding always distributes the cash and never requires sales',()=>{
+  const context=vm.createContext({});
+  vm.runInContext(between('    function calculateQuarterPlan','    function setupQuarterPlanner'),context);
+  for(let i=1;i<=240;i++){
+    const a=i%31,b=i%19,c=i%47;
+    const starts=[i*5631,i*17+9,i%13,i%17];
+    const cash=i*331+2;
+    const plan=context.calculateQuarterPlan(starts,[a,b,c,100-a-b-c],cash);
+    assert.equal(plan.purchases.reduce((sum,x)=>sum+x,0),cash);
+    assert.ok(plan.purchases.every(x=>Number.isInteger(x)&&x>=0));
+  }
+});
