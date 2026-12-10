@@ -29,6 +29,7 @@ from src.data_lake import (
     rebuild_legacy_tables_from_lake,
 )
 from src.delivery import deliver_excel
+from src.raw_archive import RawArchive
 
 
 APP_TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -89,18 +90,35 @@ def main():
     os.makedirs(ml_dir, exist_ok=True)
     os.makedirs(backtest_dir, exist_ok=True)
 
+    archive_root = os.getenv("SCREENER_RAW_ARCHIVE_DIR")
+    archive = RawArchive(
+        archive_root, os.getenv("SCREENER_RAW_RECIPIENT", "config-data/raw-archive-recipient.pem"),
+        data_hoje,
+    ) if archive_root else None
+    scrape_config = {**cfg["scraper"], "_capture_raw": archive.capture} if archive else cfg["scraper"]
+
     # ── FIIs ──────────────────────────────────────────────────────────────
 
     local_file = paths["local_input_file"]
 
     if os.path.exists(local_file):
         logger.info(f"Carregando arquivo local: {local_file}")
+        if archive:
+            with open(local_file, "rb") as f:
+                archive.capture("entrada-local-fiis.xlsx", f.read())
         df_raw = pd.read_excel(local_file)
     else:
         logger.info(
             "Arquivo local nao encontrado — coletando FIIs via Selenium."
         )
-        df_raw = scrape_fundsexplorer(cfg["scraper"])
+        df_raw = scrape_fundsexplorer(scrape_config)
+
+    if archive:
+        is_local = os.path.exists(local_file)
+        logger.info("Bruto FIIs guardado: %s", archive.save(
+            "fiis", "excel-local" if is_local else "fundsexplorer", df_raw,
+            required_input="entrada-local-fiis.xlsx" if is_local else "fundsexplorer-tabela.json",
+        ))
 
     df_clean = clean_and_normalize(df_raw, cfg["columns"])
 
@@ -146,7 +164,7 @@ def main():
     # Se o scraping ou o processamento falhar, o workflow deve falhar
     # em vez de publicar uma carteira/dashboard sem ações.
 
-    df_acoes_raw = scrape_acoes(cfg["scraper"])
+    df_acoes_raw = scrape_acoes(scrape_config)
 
     if df_acoes_raw is None or df_acoes_raw.empty:
         raise RuntimeError(
@@ -158,6 +176,13 @@ def main():
         len(df_acoes_raw),
         len(df_acoes_raw.columns),
     )
+
+    if archive:
+        source = str(scrape_config.get("acoes_source", "fundamentus")).strip().lower()
+        expected = {"fundamentus": "fundamentus-original.html", "investsite": "investsite-original.xlsx"}
+        logger.info("Bruto ações guardado: %s", archive.save(
+            "acoes", source, df_acoes_raw, required_input=expected.get(source),
+        ))
 
     logger.info("Calculando scores Ações...")
 

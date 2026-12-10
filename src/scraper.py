@@ -1,3 +1,4 @@
+import json
 import time
 import logging
 import re
@@ -199,6 +200,8 @@ def scrape_acoes_fundamentus(cfg: dict) -> pd.DataFrame:
             frame = build_fundamentus_acoes_frame(table)
             if frame.empty:
                 raise RuntimeError("Fundamentus retornou tabela, mas sem ações válidas.")
+            if capture := cfg.get("_capture_raw"):
+                capture("fundamentus-original.html", response.content)
             logger.info("Ações Fundamentus coletadas: %d linhas x %d colunas", *frame.shape)
             return frame
 
@@ -765,6 +768,11 @@ def scrape_fundsexplorer(cfg: dict) -> pd.DataFrame:
         if not rows:
             raise RuntimeError("Nenhuma linha extraída da tabela.")
 
+        if capture := cfg.get("_capture_raw"):
+            capture("fundsexplorer-tabela.json", json.dumps(
+                {"headers": headers, "rows": rows}, ensure_ascii=False,
+            ).encode("utf-8"))
+
         # garante alinhamento entre headers e colunas
         max_cols = max(len(r) for r in rows)
         if len(headers) < max_cols:
@@ -916,6 +924,9 @@ def scrape_acoes_investsite(cfg: dict) -> pd.DataFrame:
         )
         logger.info(f"Arquivo baixado: {latest}")
 
+        if capture := cfg.get("_capture_raw"):
+            with open(latest, "rb") as f:
+                capture("investsite-original.xlsx", f.read())
         df = pd.read_excel(latest, sheet_name=0, header=2)
         logger.info(f"Ações brutas: {df.shape[0]} linhas x {df.shape[1]} colunas")
         df = clean_acoes_raw(df)
