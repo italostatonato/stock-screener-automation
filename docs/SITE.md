@@ -1,6 +1,6 @@
 # Site no Sites e contador de visitantes
 
-Informações verificadas em **05/10/2026** no site público, na API de versão e nos scripts servidos pela publicação atual.
+Arquitetura da réplica verificada em 05/10/2026. Em 10/12/2026, a página de histórico recalculado respondeu também no endereço Sites. O contador não integra o Pages.
 
 ## Endereços e acesso
 
@@ -9,16 +9,15 @@ Informações verificadas em **05/10/2026** no site público, na API de versão 
 - **[Repositório](https://github.com/italostatonato/stock-screener-automation)** e **[wiki](https://github.com/italostatonato/stock-screener-automation/wiki)**: código do screener e documentação.
 
 O site foi criado em 29/09/2026 como réplica da página publicada no GitHub Pages.
-Preserva a identidade visual e as seis abas principais: Introdução, Visão geral, Carteira
-Híbrida, Modelos ML, Top 20 e Indicadores e metodologia.
-Inclui rankings, gráficos, guia para iniciantes e simulador de aporte.
+Preserva a identidade visual e as sete abas principais da Psyche: Sobre a Psyche, Comece Aqui, Radar Semanal, Carteira Híbrida, Modelos ML, Top 20 e Indicadores.
+Inclui rankings, fichas, gráficos, guia para iniciantes e simuladores de aporte e rebalanceamento. A [página de recálculo](https://radar-semanal-italo.italo-st.chatgpt.site/historico-recalculado.html) é separada do ranking observado.
 As premissas de cálculos e simulações estão no
 [guia do dashboard](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/DASHBOARD.md).
 
 ## Atualização dos dados
 
 A coleta continua no pipeline Python e no GitHub Actions deste repositório:
-**segunda-feira às 10h de Brasília** (`America/Sao_Paulo`), ou por execução manual.
+**segunda-feira às 10h07 de Brasília** (`America/Sao_Paulo`), ou por execução manual.
 O site no Sites não mantém outra rotina de coleta nem recalcula o ranking.
 
 1. A cada acesso, o servidor do Sites busca o HTML, os dados e os recursos na

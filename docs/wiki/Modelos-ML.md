@@ -1,7 +1,12 @@
-# Modelos ML
+# Pipeline de Machine Learning
 
-Revisado em 15/09/2026 contra `main.py`, `src/dataset_builder.py`,
+[Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
+
+Revisado em 10/12/2026 contra `main.py`, `src/dataset_builder.py`,
 `src/ml_models.py` e `src/exporter.py`.
+
+
+O ML permanece em modo sombra. A série recalculada de ações não alimenta o treino nem o baseline de produção.
 
 ## Entradas e modo sombra
 
@@ -117,7 +122,7 @@ A confiabilidade começa em uma janela válida, com meta de cobertura de cinco.
 A projeção de retorno só é exibida com três janelas do mesmo modelo, classe e
 horizonte e valor finito dentro de ±50%. O ranking experimental pode permanecer
 visível enquanto a projeção está oculta. Fórmula e limites estão em
-[Confiabilidade ML](https://github.com/italostatonato/stock-screener-automation/wiki/Confiabilidade-ML).
+[Confiabilidade ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_CONFIDENCE.md).
 
 ## Evoluções pendentes
 

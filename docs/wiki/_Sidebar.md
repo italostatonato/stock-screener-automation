@@ -12,3 +12,6 @@
 - [Como rodar localmente](https://github.com/italostatonato/stock-screener-automation/wiki/Como-Rodar-Localmente)
 - [Troubleshooting](https://github.com/italostatonato/stock-screener-automation/wiki/Troubleshooting)
 - [Manutenção da documentação](https://github.com/italostatonato/stock-screener-automation/wiki/Manutencao-da-Documentacao)
+
+- [Arquivo bruto e recuperação](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md)
+- [Auditoria de 10/12/2026](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/AUDITORIA.md)

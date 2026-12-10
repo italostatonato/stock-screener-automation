@@ -1,6 +1,6 @@
 # Operação e troubleshooting
 
-Revisado em 05/10/2026.
+Revisado em 10/12/2026.
 
 ## Preparar e executar
 
@@ -49,6 +49,10 @@ coleta dados, treina modelos e pode entregar Excel. Revise e adicione ao Git
 somente os arquivos relacionados à mudança; preserve trabalhos locais de
 outras tarefas.
 
+## Recuperação do arquivo bruto
+
+Cada coleta bem-sucedida na nuvem usa OpenSSL e grava dois arquivos criptografados. Veja [Arquivo bruto](../RAW_ARCHIVE.md) para localizar os arquivos, conferir o manifesto e restaurar uma coleta sem consultar as fontes. Se houve falha após capturar uma classe, procure o artefato criptografado da tentativa no Actions (90 dias). Esse arquivo não sai no GitHub Pages nem nos Excels. A chave privada nunca fica no repositório.
+
 ## Healthcheck
 
 ```powershell
@@ -78,7 +82,7 @@ python -m pytest tests/ -v --basetemp=$TestRunDir -o cache_dir=.test-tmp/pytest-
 ## Workflow e publicação
 
 [Weekly FII Screener](../.github/workflows/run_screener.yml) começa a coleta
-na segunda às **10h de São Paulo**. Há tentativas às **10h17 e 11h17**. Se já
+na segunda às **10h07 de São Paulo**. Há tentativas às **10h17 e 11h17**. Se já
 existe um snapshot válido da semana, a tentativa aproveita os dados salvos.
 O GitHub pode atrasar o início dos agendamentos.
 
@@ -94,15 +98,14 @@ publicação. O job usa `pages: write` e `id-token: write`. Confere o
 identificador da revisão, o índice e o conteúdo do snapshot no Pages e no Sites.
 Uma revisão já confirmada nos dois endereços dispensa novo envio.
 
-Pushes de interface, dados ou configuração de publicação na `main`
+Pushes que atendem aos filtros do workflow na `main`
 acionam os testes e a publicação dos dados salvos. Para recuperar uma
 publicação manualmente, abra **Actions → Weekly FII Screener → Run workflow**
 na `main` e marque **Republicar a última coleta salva**. Para uma nova coleta,
 deixe a opção desmarcada. O workflow `tests.yml` verifica também os pushes de
 código e pull requests.
 
-A revisão documental semanal é separada, **segunda-feira às 12h de São Paulo**,
-e é administrada no Codex. Veja [Manutenção da documentação](DOCUMENTATION.md).
+A revisão documental é separada da coleta. Consulte o [guia de manutenção](DOCUMENTATION.md).
 
 ## Site no Sites
 
@@ -158,7 +161,7 @@ por 30 dias. A coleta de FIIs depende de Chrome e do HTML do Fundsexplorer.
 Não existe fallback de quartis. Se a seleção ficar vazia, confira colunas,
 unidades percentuais e pisos em `config.yaml`. O pipeline interrompe a
 geração de um novo snapshot quando a coleta/seleção obrigatória falha.
-Os dois rankings são validados antes da primeira escrita dos históricos.
+Os dois rankings são validados antes da primeira escrita no lake observado. As entradas criptografadas são gravadas antes da pontuação e podem existir em uma tentativa que falhou.
 As escritas posteriores ainda não formam uma transação única entre arquivos.
 
 Falhas no lake, na reconstrução ou na exportação, e qualidade com `error`,

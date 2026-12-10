@@ -1,35 +1,12 @@
 # Manutenção da documentação e da wiki
 
-Revisão documental: **05/10/2026**. O registro de validação de 15/09/2026 está preservado abaixo.
-
-## Estado da revisão de 15/09/2026
-
-Esta entrega reúne as correções do código e os guias correspondentes:
-
-- pipeline principal e rebuild com treinamento em 7d, previsões separadas
-  por horizonte e targets realizados até a data da previsão;
-- healthcheck com `--read-only`, sem escrita em manifesto, índice ou relatório;
-- testes Python e JavaScript em pushes de código/documentação e pull requests;
-- validação das etapas obrigatórias, persistência de números e datas,
-  exportação JSON estrita e escape de metadados na renderização do dashboard;
-- diagnóstico de falhas do Fundamentus, intervalos de retry de 15s/30s
-  e preservação dos logs de coleta no GitHub Actions.
-
-A validação local concluiu 176 testes Python, incluindo os wrappers dos
-46 testes JavaScript, e uma execução integrada offline em cópia dos dados.
-O healthcheck apontou apenas os snapshots incompletos já conhecidos de
-21, 24 e 25/08/2026. Os dados históricos originais foram preservados.
+Revisão editorial: **10/12/2026**. Estado do código e evidências: [Auditoria](AUDITORIA.md).
 
 ## Agendamento e publicação atuais
 
-A coleta continua semanal, segunda-feira às 10h de Brasília, ou manual.
-Desde 03/10/2026, pushes na `main` que alterem `docs/index.html`,
-`docs/assets/**` ou `.github/workflows/run_screener.yml` também acionam o
-workflow de publicação: executam `test` e `deploy`, ignorando `screener`.
-O workflow separado `tests.yml` valida pushes e pull requests sem publicar.
-A wiki é sincronizada separadamente do projeto. O site no Sites espelha o
-GitHub Pages; suas adaptações próprias têm publicação separada, conforme
-[o guia do site](SITE.md).
+O Radar coleta às segundas às 10h07 de Brasília, com contingências às 10h17 e 11h17. A manutenção dos guias é independente do cron. Consulte os filtros no workflow Weekly e as condições de deploy em [Operação](OPERATIONS.md). Alterar somente Markdown não refaz a coleta nem o histórico.
+
+Os guias em docs são a referência junto ao código. A wiki do GitHub mantém um repositório separado. A réplica Sites acompanha o Pages pela origem, mas não compartilha o código do seu contador.
 
 ## Escopo e fontes de verdade
 
@@ -65,13 +42,13 @@ Pesquisar `diário`, `diária`, `diariamente`, `daily`, `todos os dias` e
 expressões semelhantes em Markdown, HTML, Python, YAML e strings de JSON.
 Interpretar cada ocorrência antes de alterar:
 
-- coleta e ranking: semanais, segunda-feira às 10h de Brasília, ou manuais;
+- coleta e ranking: semanais, segunda-feira às 10h07 de Brasília, ou manuais;
 - históricos: por data de execução, sem pressupor um registro por dia;
 - tendências dos cards: entre coletas disponíveis; a Visão geral busca
   uma referência de pelo menos sete dias antes;
 - indicadores de mercado: a frequência da métrica permanece a da fonte;
 - horizontes ML: dias corridos de retorno futuro, não agenda de execução;
-- revisão documental: segunda-feira às 12h, separada da coleta.
+- revisão documental: atividade separada da coleta, não agendada pelo Git deste projeto.
 
 Neste check recorrente, preservar os dados e as evidências históricas.
 Rótulos antigos nos JSONs devem ser identificados como metadados de época,
@@ -79,39 +56,16 @@ não como descrição da rotina atual; eventual correção desses arquivos exige
 trabalho separado. Conferir o gerador para que a descrição correta seja usada
 nas próximas exportações.
 
-## Revisão semanal
+## Como auditar
 
-Cadência solicitada: **toda segunda-feira, 12h, America/Sao_Paulo**.
-O agendador é uma automação do Codex associada à tarefa de revisão; seu estado
-ativo é mantido no aplicativo, fora deste repositório.
+1. Compare primeiro a branch remota, o commit servido e o estado da wiki. Preserve alterações locais que não façam parte da revisão.
+2. Confira registro de execução, fontes, modos de acionamento e proteção de dados. Diferencie recursos configurados dos confirmados em uma coleta real.
+3. Cruze parâmetros, nomes de abas, resultados, comandos e formatos com o código e a publicação. Anote lacunas e funções experimentais.
+4. Atualize links e exemplos sem reescrever snapshots, relatórios históricos ou QA de entregas antigas.
+5. Rode a suíte de testes e, se necessário, o healthcheck em modo de leitura. Não execute o screener só para validar documentação.
+6. Revise o diff e confira a wiki remota depois da sincronização. Se a cópia não foi publicada, registre a diferença.
 
-Como a tarefa acessa arquivos locais, o computador precisa estar ligado e o
-aplicativo em execução no horário agendado, conforme a
-[documentação de tarefas agendadas](https://learn.chatgpt.com/docs/automations?surface=app).
-
-O screener mantém seu cron próprio, **segunda-feira às 10h de São Paulo**
-(`0 13 * * 1`). A revisão documental não altera o cron de coleta.
-
-Procedimento:
-
-1. Conferir alterações locais e consultar a versão atual da branch padrão.
-2. Ler os commits desde a revisão anterior e conferir as páginas da wiki.
-3. Comparar fontes, regras, parâmetros, comandos, arquivos, telas, ML e
-   backtests; aplicar a revisão de frequência e distinguir alterações locais
-   do comportamento disponível na branch remota e na wiki publicada.
-   Guias publicados devem orientar um clone da versão remota; registrar
-   implementações ainda locais como pendências até a entrega do código.
-4. Corrigir divergências comprovadas; separar limitações e planos futuros
-   das funcionalidades já implementadas.
-5. Validar caminhos, links e coerência numérica.
-6. Preparar um diff somente documental e resumir o que exige atenção.
-7. Na revisão recorrente, notificar divergências, correções ou impedimentos;
-   permanecer silencioso quando não houver novidade acionável.
-
-Não é necessário executar o screener, refazer o histórico, treinar modelos
-ou entregar Excel para conferir documentação. Se um healthcheck for
-necessário neste check recorrente, use
-`python scripts/healthcheck_data.py --read-only` para inspecionar sem escrita.
+Uma cadência documental de segunda às 12h de Brasília foi registrada em revisões antigas. Este repositório não controla nem confirma o estado do agendador externo. Para revisões em nuvem, use um clone remoto, independente do computador pessoal.
 
 ## Cópia versionada da wiki
 

@@ -1,6 +1,11 @@
 # Confiabilidade dos modelos ML
 
-Revisado em 15/09/2026 contra `src/ml_confidence.py` e `src/exporter.py`.
+[Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_CONFIDENCE.md).
+
+Revisado em 10/12/2026 contra `src/ml_confidence.py` e `src/exporter.py`.
+
+
+O ML permanece em modo sombra. A série recalculada de ações não alimenta o treino nem o baseline de produção.
 
 ## Três medidas distintas
 
@@ -47,7 +52,7 @@ O treino operacional e o exporter usam 7d. `build_ml_confidence_summary()`
 filtra os candidatos ao resumo global por `horizon_days`, incluindo o líder
 e a contagem de janelas. `por_modelo` conserva todas as linhas com seu próprio
 `Horizonte`. Métricas de 30d não elevam a confiabilidade global de 7d.
-Detalhes em [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/wiki/Modelos-ML).
+Detalhes em [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
 
 O bloqueio de projeções é definido em `src/exporter.py` por
 `ML_MIN_VALID_WINDOWS = 3` e `ML_MAX_ABS_EXPECTED_RETURN = 0.50`. O valor bruto

@@ -6,13 +6,13 @@
 
 Boletim quantitativo semanal de **FIIs** e **ações brasileiras**, com coleta de dados públicos, score multifatorial, histórico, backtest e dashboard web no Sites e no GitHub Pages.
 
-**[Site Radar Semanal](https://radar-semanal-italo.italo-st.chatgpt.site/)** · **[GitHub Pages](https://italostatonato.github.io/stock-screener-automation/)** · **[Wiki](https://github.com/italostatonato/stock-screener-automation/wiki)**
+**[Psyche e Radar Semanal](https://italostatonato.github.io/stock-screener-automation/)** · **[Histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html)** · **[Guias](docs/DOCUMENTATION.md)**
 
 O site no Sites está público e inclui contador de visitantes únicos por navegador.
 Veja [acesso, atualização dos dados e funcionamento do contador](docs/SITE.md)
 (informações do site verificadas em **05/10/2026**).
 
-Documentação revisada em **12/10/2026** contra o código e a configuração da `main` (`99f34f9`). Veja o [procedimento de revisão](docs/DOCUMENTATION.md).
+Documentação auditada em **10/12/2026**. Veja o [registro da auditoria](docs/AUDITORIA.md) e o [procedimento de revisão](docs/DOCUMENTATION.md).
 
 > Projeto educacional e analítico. Não constitui recomendação de investimento.
 
@@ -20,11 +20,11 @@ Documentação revisada em **12/10/2026** contra o código e a configuração da
 
 ## Visão geral
 
-A coleta é agendada **uma vez por semana, toda segunda-feira às 10h de Brasília** (`America/Sao_Paulo`, cron `0 13 * * 1`). O novo ranking fica disponível após o processamento e a publicação. O pipeline também aceita execução manual.
+A coleta é agendada **uma vez por semana, toda segunda-feira às 10h07 de Brasília** (`America/Sao_Paulo`, cron `7 13 * * 1`). Há tentativas de contingência às **10h17 e 11h17**, que não duplicam uma coleta válida da semana. O ranking fica disponível após o processamento e a publicação. O pipeline também aceita execução manual.
 
 Os históricos são registrados por **data de execução**; arquivos `YYYY-MM-DD` não implicam coleta diária. Liquidez diária, CDI diário e variações em 24h são métricas das fontes. Os horizontes de ML de 7, 30, 60 e 90 dias são prazos de retorno futuro, não agendamentos.
 
-A revisão de documentação e wiki é uma tarefa separada, **segunda-feira às 12h de Brasília**.
+A revisão de documentação e wiki é uma tarefa separada da coleta.
 
 O fluxo atual combina:
 
@@ -37,6 +37,7 @@ O fluxo atual combina:
 - Excel semanal formatado;
 - dashboard web com rankings, recorrência, indicadores, backtests, carteira híbrida e modelos ML;
 - histórico consolidado em Parquet;
+- arquivo bruto criptografado por coleta para recalcular regras no futuro;
 - camada incremental em `data/lake/snapshots/YYYY-MM-DD/`;
 - datasets derivados para Machine Learning;
 - modelos ML em modo sombra para comparação contra o score atual;
@@ -120,8 +121,8 @@ tests/                          Testes automatizados
 ## Pipeline semanal
 
 1. Carrega `config.yaml` e configura logs.
-2. Coleta e normaliza FIIs; calcula score, aplica elegibilidade e valida o Top N.
-3. Coleta ações; calcula score, aplica elegibilidade e valida o Top N.
+2. Coleta FIIs. Na nuvem, guarda a entrada bruta antes da limpeza e do score. Calcula o Top N.
+3. Coleta ações. Na nuvem, guarda a resposta original e a entrada do ranking antes do score. Calcula o Top N.
 4. Após validar os dois rankings, atualiza históricos Excel e universos ML.
 5. Coleta indicadores e benchmarks e calcula o backtest legado de FIIs.
 6. Atualiza a carteira histórica e salva o snapshot incremental no lake.
@@ -174,41 +175,19 @@ Detalhes e manutenção em [Site no Sites e contador de visitantes](docs/SITE.md
 
 ## Dashboard
 
-O dashboard web é publicado via GitHub Pages, abre na aba **Introdução** e carrega sempre o snapshot mais recente listado em `docs/data/index.json`. O guia inicial é estático e pode ser lido mesmo quando os dados do mercado não carregam. As datas das séries podem anteceder a coleta: o painel informa o intervalo comum da híbrida, a referência dos indicadores mensais e a distinção entre previsão e resultado no ML.
+O [site da Psyche](https://italostatonato.github.io/stock-screener-automation/) abre em **Sobre a Psyche** e tem sete abas:
 
-As seis abas principais são:
+- **Sobre a Psyche:** método, materiais e jornada de organização, reserva pelo custo fixo, investimento e rebalanceamento.
+- **Comece Aqui:** conceitos, score, diversificação e fontes.
+- **Radar Semanal:** entradas, saídas, mudanças de posição, seleção atual e desempenho.
+- **Carteira Híbrida:** quatro blocos (Ações BR, FIIs, CDI e IVVB11), cinco perfis e dois simuladores separados: aporte inicial e rebalanceamento trimestral sem vendas.
+- **Modelos ML:** rankings e métricas em modo sombra. Não escolhem o Top 20 oficial.
+- **Top 20:** ações, FIIs e recorrentes, com fichas por ativo quando há dados publicados.
+- **Indicadores:** macroeconomia, câmbio, cripto e benchmarks. A Frankfurter compara o câmbio com a referência anterior, com data, não com uma janela deslizante de 24h.
 
-- **Introdução** (tela inicial): conceitos de ações, FIIs, cotas, ETFs, renda fixa e proventos; exemplo de preço versus rendimento; referências como CDI, Selic, IPCA e índices da bolsa; glossário expansível e roteiro com atalhos para as demais abas. Inclui fontes educacionais oficiais, a explicação do score com lista ordenada de DYs e conversão de posição em pontos, exemplo numérico, pesos, filtros de seleção, histograma e informações do projeto. Os sete tópicos começam recolhidos e podem ser expandidos pelo título ou pela seta; os atalhos abrem o destino. A justificativa dos até 20 ativos cita Tang (2004) e Rabelo et al. (2007), com as hipóteses dos estudos e a distinção da aplicação a FIIs. A curva teórica `100/n` permite comparar 1–100 ativos e exportar os pontos em CSV.
-- **Visão geral**: entradas, saídas e mudanças de posição contra o snapshot mais recente de pelo menos sete dias antes, seleções de até 20 ações e 20 FIIs em cartões de uma linha com posição, ticker e score, sem preço, e desempenho das carteiras em gráfico de linhas com escolha entre Ações, FIIs e Ações + FIIs (50/50), comparadas a CDI, IFIX e IBOV. A janela pode superar uma semana quando há lacunas.
-- **Carteira Híbrida**: percentuais editáveis de 1% em 1% para Top 20 Ações BR, Top 20 FIIs, CDI e IVVB11. Ao aumentar um bloco, cada ponto sai do maior dos outros blocos; ao reduzir, a diferença vai para o maior dos demais. Empates seguem a ordem dos blocos na tela. O total permanece em 100%. Cinco perfis de simulação (na mesma ordem dos blocos): Agressivo 45/20/5/30, Meio-Agressivo 40/25/10/25, Balanceado 30/30/20/20, Conservador 15/20/55/10 e Muito conservador 5/10/80/5. O Balanceado preserva a configuração original. Gráfico, contribuições e pesos por ativo acompanham a seleção, com rebalanceamento a cada nova composição semanal. O simulador inicia com R$ 10.000,00 e exibe as compras em listas abertas abaixo do card de cada bloco, na mesma coluna. Usa os preços do snapshot selecionado e o último fechamento disponível de IVVB11 até essa data, calcula unidades inteiras, destino ao CDI, percentuais efetivos e saldo não aplicado, sem redistribuir sobras. O desempenho histórico continua teórico, sem arredondamento de quantidades. Valores sem cotação ou composição ficam no saldo.
-- **Modelos ML**: comparação entre score atual e modelos preditivos em modo sombra.
-- **Top 20**: seletor entre Ações, FIIs e Recorrentes, com rankings, preços, scores, indicadores e frequência histórica de presença no Top 20.
-- **Indicadores**: mercado, macro, câmbio, cripto e benchmarks. A explicação do score, fontes e informações do projeto fica na Introdução.
+O Radar usa os snapshots observados. Gráficos de desempenho mostram pontos semanais dentro do intervalo disponível, sem reinvestir proventos. IFIX usa XFIX11 como proxy. As fichas mostram capturas do ativo, não todos os pregões. Consulte [interface, premissas e CSV](docs/DASHBOARD.md).
 
-Os gráficos com eixo de tempo abrem em **3M**, com opções **1M, 3M, 6M, 12M, 18M, 24M e Tudo**, limitadas ao histórico disponível. A exibição usa a última observação de cada semana; a carteira híbrida conserva os intervalos intermediários no cálculo. Na Carteira Híbrida, o aporte mínimo é **R$ 1.000,00**; uma barra colorida representa os quatro blocos, as compras usam linhas compactas com detalhes ao passar o mouse ou focar pelo teclado, e a tabela mostra o ganho/perda estimado em reais a partir do aporte e das contribuições históricas, além do saldo teórico total.
-
-O botão **Baixar CSV** está nas tabelas, nos gráficos e na distribuição da carteira
-híbrida. A distribuição exporta perfil, componente e alocação; as tabelas mantêm
-os valores principais formatados; os gráficos exportam os valores do período e
-universo selecionados, sem arredondamento adicional. Os arquivos usam UTF-8 e
-ponto e vírgula como separador. Detalhes no [guia do dashboard](docs/DASHBOARD.md).
-
-O campo de aporte usa a máscara numérica [IMask](https://imask.js.org/guide.html#masked-number) 7.6.1, distribuída localmente em `docs/assets/vendor/` com licença MIT. Os separadores de milhar se ajustam durante a edição, preservando o cursor; os centavos são completados ao sair do campo. A validação do mínimo é separada da máscara para permitir apagar e redigitar o valor.
-
-As séries Top 20 da carteira híbrida usam preços dos snapshots, sem reinvestimento
-de proventos, custos ou impostos. O benchmark rotulado IFIX usa o ETF **XFIX11**
-como proxy. Essas curvas têm premissas diferentes dos scripts de backtest com
-preços ajustados e custos. Consulte o [guia do dashboard](docs/DASHBOARD.md).
-
-Cores principais:
-
-- Ações: `#54C7FF`
-- FIIs: `#B6C0D2`
-- Positivo: verde
-- Negativo: vermelho
-- Fundo: escuro neutro
-
----
+O [histórico recalculado de ações](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) é uma consulta separada: 64 datas em 26 semanas, de 21/06 a 07/12/2026, com seletor de data e CSV. As dez lacunas não têm ranking. O recálculo não substitui o histórico observado, não altera as curvas e não constitui um backfill desde janeiro de 2025.
 
 ## Camada de dados
 
@@ -256,11 +235,11 @@ docs/data/index.json
 docs/data/YYYY-MM-DD.json
 ```
 
-O dashboard deve receber dados agregados e prontos para tela. Histórico bruto deve ficar no lake e nos Parquets.
+Os JSONs são uma saída de apresentação. O lake conserva o universo normalizado observado, não todas as respostas brutas dos provedores. O [arquivo bruto criptografado](RAW_ARCHIVE.md) guarda as entradas das novas coletas, fora do site.
 
 ### 4. Histórico retroativo e backtests auditáveis
 
-O projeto mantém duas naturezas de dado sem misturá-las:
+O motor de backtest distingue duas naturezas sem misturá-las. A página de recálculo de ações é uma terceira consulta, separada dessas saídas:
 
 - `OBSERVADO`: carteira que foi efetivamente publicada na data registrada;
 - `SIMULADO_POINT_IN_TIME`: ranking reconstruído depois, usando apenas informação que já estava pública na data do sinal.
@@ -332,13 +311,12 @@ Detalhes em [Pipeline ML](docs/ML_PIPELINE.md) e
 ## Automação
 
 O [Weekly FII Screener](.github/workflows/run_screener.yml) testa e coleta
-às segundas-feiras a partir das **10h de Brasília**, com tentativas às
+às segundas-feiras a partir das **10h07 de Brasília**, com tentativas às
 **10h17 e 11h17**. Se já existe um snapshot válido da semana, usa os dados
 salvos. Quando coleta, valida o snapshot e commita `docs/data/`,
 `data/lake/`, `data/ml/`, `data/backtest/` e `data/delivery/`.
 
-O [Publish Radar Dashboard](.github/workflows/publish_dashboard.yml) é
-disparado após o sucesso do screener. Publica a revisão correspondente
+O [Publish Radar Dashboard](.github/workflows/publish_dashboard.yml) exige que o workflow Weekly conclua com sucesso. Publica a revisão correspondente
 no GitHub Pages e verifica o índice e o conteúdo do snapshot no Pages e no Sites.
 Pushes relevantes na `main` também acionam esse caminho após os testes.
 
@@ -346,9 +324,7 @@ A execução manual oferece a opção **Republicar a última coleta salva**.
 Consulte os procedimentos e a retenção de artefatos em
 [Operação do Radar](docs/OPERATIONS.md).
 
-A revisão semanal de documentação é uma tarefa separada, solicitada para
-**segunda-feira às 12h, America/Sao_Paulo**. Seu procedimento está em
-[Manutenção da documentação](docs/DOCUMENTATION.md).
+A revisão documental não altera horários ou agenda. Veja [Manutenção da documentação](docs/DOCUMENTATION.md).
 
 ---
 

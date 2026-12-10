@@ -1,15 +1,15 @@
 # Dashboard e carteira híbrida
 
-Revisado em 12/10/2026 contra `docs/index.html` e `src/exporter.py` da `main` (`99f34f9`).
+Revisado em 10/12/2026 contra a versão publicada e seu código.
 
 O [dashboard público](https://italostatonato.github.io/stock-screener-automation/)
-é servido pelo GitHub Pages. Ele abre na aba **Introdução** e carrega o snapshot
+é servido pelo GitHub Pages. Ele abre em **Sobre a Psyche** e carrega o snapshot
 mais recente de `docs/data/index.json`. Os nomes dos arquivos usam a data da execução em
 `America/Sao_Paulo`; o snapshot não é uma cotação em tempo real.
 
 ## Versão no Sites
 
-O [site Radar Semanal](https://radar-semanal-italo.italo-st.chatgpt.site/) está público e replica as seis abas principais
+O [site Radar Semanal](https://radar-semanal-italo.italo-st.chatgpt.site/) está público e espelha as sete abas principais
 do dashboard. O servidor espelha o HTML, os dados e os recursos do GitHub Pages
 a cada acesso. Enquanto visível, a aba verifica a versão a cada 60 segundos e
 recarrega quando há mudança, aguardando a edição de campos. Em caso de falha,
@@ -25,24 +25,24 @@ detecção de mudanças. Informações verificadas em **05/10/2026**.
 
 ## Frequência de atualização
 
-A coleta é agendada para **toda segunda-feira, 10h de Brasília**. O novo
+A coleta é agendada para **toda segunda-feira, 10h07 de Brasília**. O novo
 snapshot fica disponível após processamento e publicação. Uma execução manual
 pode gerar outra data ou substituir o snapshot daquele dia. As tendências nos
 cards comparam a coleta selecionada com a anterior disponível, sem pressupor
 um intervalo de um dia.
 
-A Visão geral compara com o snapshot mais recente cuja data seja igual ou
+O Radar Semanal compara com o snapshot mais recente cuja data seja igual ou
 anterior a sete dias antes do atual. Se houver lacunas, a comparação cobre mais
 de uma semana. Sem essa base, o painel informa que não há comparação disponível.
 
-Liquidez diária, CDI diário e variações de câmbio/cripto em 24h são métricas
-dos provedores. Quando faltam cotações de câmbio ou cripto, o navegador tenta
+Liquidez diária e CDI diário são métricas das fontes. O câmbio via Frankfurter compara com a cotação de referência anterior (com data), não com uma janela deslizante de 24h. A variação de cripto segue a métrica de 24h da fonte quando disponível. Quando faltam cotações de câmbio ou cripto, o navegador tenta
 uma consulta pontual às APIs públicas; isso não recalcula o ranking semanal,
 os scores, as carteiras ou os modelos ML.
 
 ## Navegação
 
-- **Introdução** (padrão ao abrir): guia para iniciantes sobre ações, FIIs,
+- **Sobre a Psyche** (padrão ao abrir): método, materiais e jornada de organização, reserva pelo custo fixo, carteira e rebalanceamento trimestral.
+- **Comece Aqui**: guia para iniciantes sobre ações, FIIs,
   cotas, ETFs, renda fixa, proventos, CDI, juros, inflação e índices da bolsa.
   Inclui exemplo fictício de preço versus rendimento, glossário expansível,
   fontes educacionais e atalhos para as outras abas. Reúne também score, pesos,
@@ -60,22 +60,25 @@ os scores, as carteiras ou os modelos ML.
   Ela normaliza a parcela diversificável da variância e funciona sem snapshots.
   A explicação é estática e
   permanece legível mesmo sem carregar dados. Navegação reorganizada em 07/10/2026.
-- **Visão geral:** entradas, saídas e mudanças de posição na comparação
+- **Radar Semanal:** entradas, saídas e mudanças de posição na comparação
   semanal descrita acima em resumos compactos, seleções de até 20 ativos por
   classe em cartões alinhados de uma linha com posição, ticker e score (sem
   preço), e desempenho em gráfico de linhas com escolha entre Ações, FIIs e
   Ações + FIIs (50/50), comparadas a CDI, IFIX e IBOV.
-  A grade adapta as colunas à largura disponível e empilha as classes no celular.
+  A grade adapta as colunas à largura disponível e empilha as classes no celular. Em desktop, Ações BR são lidas por coluna: 1–5, 6–10, 11–15 e 16–20.
 - **Carteira Híbrida:** alocação entre quatro blocos, perfis, simulação de aporte,
-  curva comparativa, contribuições e pesos por ativo.
+  curva comparativa, contribuições, pesos por ativo e simulador trimestral separado.
 - **Modelos ML:** rankings sombra, performance, confiabilidade e evolução
   de janelas realizadas.
 - **Top 20:** seletor entre Ações, FIIs e Recorrentes, com rankings, preços, scores, indicadores e frequência histórica.
 - **Indicadores:** macroeconomia, câmbio, cripto e benchmarks. O atalho `score`
-  abre a Introdução, expande o tópico e rola até a explicação da pontuação.
+  abre Comece Aqui, expande o tópico e rola até a explicação da pontuação.
 
-O cabeçalho contém um link externo para a apresentação de leitura do projeto;
-a disponibilidade desse recurso depende das permissões no Google.
+## Fichas e histórico recalculado
+
+Os ativos selecionáveis abrem fichas com nome, setor e indicadores quando disponíveis. Os gráficos de preço, score e dividend yield usam as capturas publicadas do ativo, não todos os pregões. Os rótulos usam uma casa decimal e o gráfico de score mostra a linha de corte do Top 20 nas datas em que o corte está disponível.
+
+No Radar Semanal, [Histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) permite selecionar uma das 64 datas entre 21/06 e 07/12/2026 e baixar o CSV. A série não substitui as curvas, a seleção atual nem o histórico da ficha. Dez datas incompletas aparecem como lacunas, sem ranking estimado.
 
 ## Períodos dos gráficos
 
@@ -163,6 +166,10 @@ As listas aparecem abaixo de cada bloco, com quantidades, valores, pesos
 efetivos e detalhes por foco do teclado ou passagem do mouse. O CDI é uma
 parcela teórica de renda fixa; o site não escolhe um produto nem envia ordens.
 
+## Rebalanceamento trimestral
+
+Em [Rebalancear minha carteira](https://italostatonato.github.io/stock-screener-automation/#rebalanceamento), informe o saldo dos quatro blocos, os pesos-alvo e o caixa do trimestre, composto pelos valores reservados e pelos proventos já recebidos. O simulador prioriza os blocos abaixo do alvo sem vender posições. Se o caixa não bastar, mostra a diferença. Isso não muda o simulador de aporte inicial nem transforma a curva histórica semanal em uma simulação trimestral.
+
 ## Como interpretar as curvas
 
 A carteira histórica teórica é rebalanceada a cada nova composição semanal.
@@ -179,7 +186,7 @@ O desempenho da híbrida exige séries reais de todos os quatro blocos.
 Se uma delas estiver ausente, o painel exibe o motivo e deixa o gráfico sem
 observações, sem transformar a base 100 em um retorno de 100%.
 
-Na Visão geral, **Ações + FIIs (50/50)** combina os retornos das duas classes
+No Radar Semanal, **Ações + FIIs (50/50)** combina os retornos das duas classes
 com metade do peso em cada uma a cada observação semanal. Usa apenas o intervalo
 comum às duas séries; sem histórico comum, o painel aguarda dados. A curva é
 teórica e não inclui custos, impostos nem reinvestimento de proventos.
@@ -197,5 +204,4 @@ O treino principal usa 7d. Previsões antigas de 30d não são convertidas para
 [Confiabilidade ML](ML_CONFIDENCE.md).
 
 Quando uma fonte obrigatória falha, o pipeline interrompe a geração do novo
-snapshot. O deploy ainda pode publicar a versão disponível da aplicação se
-os testes passaram. Um deploy bem-sucedido não comprova uma nova coleta.
+snapshot. Um push ou uma republicação manual pode publicar dados já salvos. Passar no deploy não comprova uma nova coleta. Uma coleta malsucedida não atende à condição do workflow de publicação.

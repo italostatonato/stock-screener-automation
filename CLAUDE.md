@@ -1,6 +1,6 @@
 # Radar Semanal — Contexto para assistentes de IA
 
-Revisado em 12/10/2026 contra a implementação da `main` (`99f34f9`).
+Revisado em 10/12/2026 contra a implementação da main.
 Consulte [o procedimento de revisão](docs/DOCUMENTATION.md).
 
 ## Projeto e documentação
@@ -8,8 +8,7 @@ Consulte [o procedimento de revisão](docs/DOCUMENTATION.md).
 Screener semanal de FIIs e ações brasileiras com score, Top 20, Excel,
 dashboard, lake incremental, backtests e ML em modo sombra.
 
-Coleta agendada: segunda-feira, 10h de Brasília. Revisão documental: segunda,
-12h, em tarefa separada. Snapshots são por data de execução, inclusive manual.
+Coleta agendada: segunda-feira, 10h07 de Brasília. A revisão documental é separada. Snapshots são por data de execução, inclusive manual.
 Liquidez diária, CDI diário, variações em 24h e horizontes ML em dias não
 significam que os rankings sejam atualizados diariamente. Revise também textos
 da interface, docstrings e descrições exportadas ao conferir a cadência.
@@ -26,7 +25,7 @@ O [README](README.md) orienta o setup. Consulte os guias de
 [confiabilidade](docs/ML_CONFIDENCE.md), [backtests](docs/BACKTEST_RETROATIVO.md)
 e [operação](docs/OPERATIONS.md). A wiki também tem cópia em `docs/wiki/`.
 
-O [site no Sites](docs/SITE.md), verificado em 05/10/2026, é uma publicação
+O [site no Sites](docs/SITE.md) é uma publicação
 separada e pública cujo servidor espelha o HTML, os dados e os recursos do
 GitHub Pages, com cópia incluída para contingência. A aba visível verifica a
 versão a cada 60 segundos e pode recarregar, aguardando a edição de campos.
@@ -79,17 +78,16 @@ Sem histórico dos quatro componentes, a híbrida informa a indisponibilidade
 e não plota um retorno fictício. Reparos de benchmark preservam os rankings
 e os demais campos do snapshot, com backup anterior fora do Git.
 
-O dashboard tem seis abas principais: Introdução, Visão geral, Carteira Híbrida,
-Modelos ML, Top 20 e Indicadores. A aba Top 20 reúne Ações, FIIs e
-Recorrentes num seletor. Ele abre em Introdução, com conteúdo estático para
-iniciantes, exemplos fictícios, glossário expansível e atalhos para as demais abas.
-A Introdução também reúne score, fontes e informações do projeto, com exemplo
+O dashboard tem sete abas: Sobre a Psyche (a inicial), Comece Aqui, Radar
+Semanal, Carteira Híbrida, Modelos ML, Top 20 e Indicadores. O Top 20 reúne
+Ações, FIIs e Recorrentes. Comece Aqui tem conceitos, glossário, fontes, dados
+do projeto e a explicação do score, com exemplo
 numérico dos sete percentis e a média final, além de elegibilidade e histograma.
 A tabela de DY mostra 10 valores ordenados: DY de 9% na 8ª posição vale 80;
 em outro grupo, o mesmo DY na 5ª posição vale 50. Sem empates, o menor DY
 recebe 100/N pontos e o maior recebe 100; os pesos e o algoritmo são preservados.
 A explicação não depende dos snapshots; o histograma usa os dados carregados.
-Os sete tópicos principais da Introdução começam recolhidos em `details/summary`,
+Os sete tópicos principais de Comece Aqui começam recolhidos em `details/summary`,
 com seta, teclado e abertura automática por atalhos ou links diretos. Ao abrir,
 o histograma é redimensionado. A escolha dos até 20 ativos é contextualizada por
 Tang (2004) e Rabelo et al. (2007), sem um corte universal em 17 nem promessa de
@@ -162,7 +160,10 @@ três janelas do mesmo modelo/classe/horizonte e magnitude de até 50%.
 
 ## Workflow e manutenção
 
-`Weekly FII Screener` roda às segundas-feiras, às 10h de Brasília, com
+Não publique a chave privada nem o bruto em claro. O workflow arquiva ações e FIIs antes dos filtros e do score em dois envelopes criptografados. O [arquivo bruto](RAW_ARCHIVE.md), o lake observado e o histórico recalculado não são substitutos entre si. O histórico recalculado de ações é somente uma página de consulta com CSV, não fonte de treino ou coleção publicada no passado.
+
+
+`Weekly FII Screener` roda às segundas-feiras, às 10h07 de Brasília, com
 tentativas às 10h17 e 11h17. A coleta automática reaproveita um snapshot válido
 da mesma semana. Pushes relevantes na `main` e a opção manual de republicação
 executam os testes e usam os dados salvos. A coleta commita os dados e retém
@@ -173,12 +174,11 @@ da execução de publicação. O job compara o identificador da revisão, o índ
 o hash do snapshot no Pages e no Sites. O workflow `tests.yml` valida pushes de
 código e pull requests. Os testes usam Python 3.11 e Node 24.
 
-A Visão geral mostra até 20 ativos por classe em cartões uniformes com posição,
+O Radar Semanal mostra até 20 ativos por classe em cartões uniformes com posição,
 ticker e score, sem preço. O gráfico de desempenho permite Ações, FIIs ou
 Ações + FIIs (50/50), com CDI, IFIX e IBOV como referências.
 
-A revisão documental é uma automação separada do Codex, solicitada para
-segunda-feira às 12h em São Paulo. Procedimento em
+A revisão documental não depende de executar a coleta. Procedimento em
 [Manutenção da documentação](docs/DOCUMENTATION.md).
 
 Ao alterar comportamento, atualize README, este contexto, guias e wiki.

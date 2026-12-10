@@ -1,6 +1,9 @@
 # Confiabilidade dos modelos ML
 
-Revisado em 15/09/2026 contra `src/ml_confidence.py` e `src/exporter.py`.
+Revisado em 10/12/2026 contra `src/ml_confidence.py` e `src/exporter.py`.
+
+
+O ML permanece em modo sombra. A série recalculada de ações não alimenta o treino nem o baseline de produção.
 
 ## Três medidas distintas
 

@@ -1,6 +1,6 @@
 # Como Rodar Localmente
 
-Revisado em 15/09/2026. Use Git, Python 3.11 ou superior e Chrome para coletar
+Revisado em 10/12/2026. Use Git, Python 3.11 ou superior e Chrome para coletar
 FIIs. Node.js 24 permite executar os testes JavaScript do simulador e da renderização.
 
 ```bash
@@ -23,7 +23,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-A coleta automática inicia segunda-feira às **10h de Brasília**. Os
+A coleta automática inicia segunda-feira às **10h07 de Brasília**. Os
 comandos abaixo permitem execução manual; datas nos arquivos não representam
 um agendamento diário. A revisão documental ocorre separadamente, segunda
 às **12h de Brasília**.
@@ -51,3 +51,5 @@ defina `SCREENER_EXCEL_OUTPUT_DIR` na máquina local antes da execução.
 `python scripts/healthcheck_data.py --read-only` para inspecionar sem escrita.
 Antes de reprocessar, siga as instruções de backup e reconstrução em
 [Operação e troubleshooting](https://github.com/italostatonato/stock-screener-automation/wiki/Troubleshooting).
+
+Para uma revisão sem coleta, veja [Operação](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/OPERATIONS.md). O comando healthcheck tem modo somente leitura, indicado para auditorias.

@@ -1,11 +1,13 @@
 # Metodologia de Filtros
 
-Revisado em 15/09/2026 contra `config.yaml`, `src/scorer.py`,
+Revisado em 10/12/2026 contra `config.yaml`, `src/scorer.py`,
 `src/filters.py`, `src/scraper.py`, `src/market_data.py` e `src/benchmark.py`.
+
+[Guia canônico de metodologia](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/METHODOLOGY.md).
 
 ## Explicação no painel
 
-A aba Introdução reúne a explicação do score e as informações do projeto.
+A aba Comece Aqui reúne a explicação do score e as informações do projeto.
 A tabela didática ordena os DYs 2%, 3%, 4%, 5%, 6%, 7%, 8%, 9%, 10% e 12%.
 O Ativo H tem DY de 9%, fica na 8ª posição entre 10 valores conhecidos e recebe
 8 / 10 × 100 = 80 pontos. A nota de cada linha confere com o scorer.
@@ -21,7 +23,7 @@ Uma nota de 70 não representa retorno, chance de lucro ou percentil final 70.
 ## Frequência e indicadores
 
 O screener coleta semanalmente, com início agendado para segunda-feira às
-10h de Brasília, e permite acionamento manual. As datas dos snapshots registram
+10h07 de Brasília, e permite acionamento manual. As datas dos snapshots registram
 as execuções. Liquidez diária, CDI diário e variações em 24h mantêm a frequência
 da métrica de origem; não indicam atualização diária dos rankings.
 

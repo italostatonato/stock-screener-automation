@@ -1,9 +1,11 @@
-# Como Funciona
+# Arquitetura técnica
 
-Revisado em 05/10/2026. O Radar Semanal executa uma coleta semanal de FIIs e
+[Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ARCHITECTURE.md).
+
+Revisado em 10/12/2026. O Radar Semanal executa uma coleta semanal de FIIs e
 ações, gera rankings e derivados e publica um dashboard estático. A coleta
-tem início agendado para segunda-feira às 10h de Brasília e também pode ser
-acionada manualmente; a revisão documental das 12h é uma tarefa separada.
+tem início agendado para segunda-feira às 10h07 de Brasília e também pode ser
+acionada manualmente. A revisão documental não executa coletas.
 
 ## Ingestão e seleção
 
@@ -25,6 +27,8 @@ ações ocorre antes de escrever os históricos de qualquer classe. As escritas
 posteriores ainda não são uma transação única entre todos os arquivos.
 
 ## Persistência
+
+Há três camadas: [arquivo bruto criptografado](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md), lake observado e histórico recalculado para consulta. Na rotina semanal, o bruto é gravado antes do score de cada classe, em partições por data, ID e tentativa. O lake usa apenas a data. Uma falha antes do commit do lake pode deixar a cópia criptografada no artefato de contingência, sem criar um novo ranking.
 
 - `src/storage.py`: Excels históricos em `data/old/` e Excel final em
   `data/output/`, ignorados pelo Git.
@@ -62,9 +66,11 @@ para reconstruir os históricos de `data/ml/` e a carteira de `data/backtest/`.
 `src/ml_confidence.py` resume maturidade e desempenho validado.
 Treino e previsão ainda acontecem juntos, em 7d no pipeline e no rebuild.
 Previsões são identificadas por horizonte e o treino exige targets realizados
-até a data prevista. Leia [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/wiki/Modelos-ML).
+até a data prevista. Leia [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
 
-O histórico retroativo é separado da execução semanal:
+O histórico retroativo é separado da execução semanal. A página de **histórico recalculado de Ações BR** publica uma série estática construída com a regra de dezembro e as entradas arquivadas de 64 datas. Ela não alimenta o lake, as curvas ou o ML.
+
+Outros caminhos de pesquisa:
 
 - `src/observed_history.py`: consolida carteiras realmente publicadas.
 - `src/point_in_time.py`: reconstrói sinais mensais de FIIs com dados CVM/B3.
@@ -73,7 +79,7 @@ O histórico retroativo é separado da execução semanal:
 - `data/point_in_time/`: snapshots sintéticos e resultados isolados do lake.
 
 Esses scripts não são chamados pelo workflow semanal. Suas premissas diferem
-das curvas de preço do dashboard. Veja [Backtests](https://github.com/italostatonato/stock-screener-automation/wiki/Backtests).
+das curvas de preço do dashboard. Veja [Backtests](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/BACKTEST_RETROATIVO.md).
 
 ## Exportação e interface
 
@@ -109,17 +115,11 @@ de recuperação, não a fonte primária da coleta.
 
 ## Orquestração e limites
 
-O workflow [run_screener.yml](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/run_screener.yml) roda às
-segundas, 10h de São Paulo, ou por acionamento manual; nesses eventos, `test`
-precede `screener`. Pushes na `main` que alterem `docs/index.html`,
-`docs/assets/**` ou `.github/workflows/run_screener.yml` também acionam o
-workflow, mas ignoram `screener`: executam testes e publicação, sem coleta.
-O job `deploy` consulta a `main` atual e roda quando os testes passam, mesmo
-se `screener` falhar ou for ignorado. A etapa independente de healthcheck bloqueia o commit
-automático em caso de `error`. O próprio `main.py` interrompe em falhas de lake,
-reconstrução, exportação ou qualidade. Indicadores, ML e entrega opcional
-podem falhar com registro em log. `tests.yml` valida pushes e pull requests
-sem executar coleta ou publicação.
+[Weekly FII Screener](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/run_screener.yml) roda às segundas às 10h07, com contingências às 10h17 e 11h17 (Brasília). Agendamentos com um snapshot válido da semana não coletam novamente. No disparo manual, **Republicar a última coleta salva** testa e republica os dados existentes sem consultar as fontes. Pushes que atendem aos filtros do workflow testam, mas não coletam.
+
+[Publish Radar Dashboard](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/publish_dashboard.yml) é separado e exige conclusão bem-sucedida do workflow Weekly. Verifica a revisão testada e publica só o diretório docs. Confere revisão, data e hash no Pages e na réplica Sites. O workflow Tests testa pushes relevantes e pull requests, sem publicar.
+
+O healthcheck bloqueia o commit em caso de erro. A coleta na nuvem exige os dois rankings não vazios e os dois arquivos brutos criptografados para efetivar o commit. Indicadores, ML e entrega opcional podem falhar com registro no log.
 
 Os principais limites são dependência de fontes públicas, crescimento de
 binários no Git, cobertura de preços históricos e maturidade estatística.

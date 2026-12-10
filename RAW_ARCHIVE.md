@@ -1,6 +1,6 @@
 # Arquivo para recalcular regras antigas
 
-A coleta de produção arquiva as entradas sem filtros nem score em `data/raw-archive/AAAA-MM-DD/<run_id>-<tentativa>/`, fora do site. Cada coleta bem-sucedida requer dois ZIPs criptografados em formato CMS (AES-256-GCM): ações e FIIs. O acervo permanece no Git, sem a expiração da cópia de contingência do Actions, que fica disponível por 90 dias. Uma falha posterior à captura pode deixar um ou ambos os envelopes no artefato da execução, sem commit.
+O workflow de produção foi configurado em 10/12/2026 para arquivar as entradas sem filtros nem score em `data/raw-archive/AAAA-MM-DD/<run_id>-<tentativa>/`, fora do site. Cada coleta bem-sucedida requer dois ZIPs criptografados em formato CMS (AES-256-GCM): ações e FIIs. O acervo permanece no Git, sem a expiração da cópia de contingência do Actions, que fica disponível por 90 dias. Uma falha posterior à captura pode deixar um ou ambos os envelopes no artefato da execução, sem commit.
 
 - Fundamentus: corpo HTML original da resposta usada e tabela de entrada do ranking.
 - FundsExplorer: cabeçalhos e células do ranking exibido no provedor, antes da limpeza. A entrada Excel local, se usada, é preservada por inteiro.
@@ -16,3 +16,5 @@ unzip -l acoes.zip
 
 A série de pesquisa pode reaplicar filtros e pontuação à tabela de entrada ou reprocessar a captura original. O arquivo não retroage a coletas antigas e não contém indicadores que as fontes não divulgaram ou que o coletor não extraiu.
 
+
+Na revisão de 10/12/2026, o teste de criptografia e recuperação passou com entradas sintéticas. A primeira gravação real pela rotina de segunda ainda será conferida. A existência da configuração não implica cobertura retroativa.

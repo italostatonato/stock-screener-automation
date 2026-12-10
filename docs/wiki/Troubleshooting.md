@@ -1,6 +1,8 @@
-# Troubleshooting
+# Operação e troubleshooting
 
-Revisado em 05/10/2026.
+[Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/OPERATIONS.md).
+
+Revisado em 10/12/2026.
 
 ## Preparar e executar
 
@@ -49,6 +51,10 @@ coleta dados, treina modelos e pode entregar Excel. Revise e adicione ao Git
 somente os arquivos relacionados à mudança; preserve trabalhos locais de
 outras tarefas.
 
+## Recuperação do arquivo bruto
+
+Cada coleta bem-sucedida na nuvem usa OpenSSL e grava dois arquivos criptografados. Veja [Arquivo bruto](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md) para localizar os arquivos, conferir o manifesto e restaurar uma coleta sem consultar as fontes. Se houve falha após capturar uma classe, procure o artefato criptografado da tentativa no Actions (90 dias). Esse arquivo não sai no GitHub Pages nem nos Excels. A chave privada nunca fica no repositório.
+
 ## Healthcheck
 
 ```powershell
@@ -77,39 +83,31 @@ python -m pytest tests/ -v --basetemp=$TestRunDir -o cache_dir=.test-tmp/pytest-
 
 ## Workflow e publicação
 
-[Weekly FII Screener](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/run_screener.yml) roda toda segunda,
-**10h de São Paulo** (`0 13 * * 1`), ou por **Actions → Weekly FII Screener →
-Run workflow**. Também publica ajustes por push, conforme os caminhos abaixo.
-O horário das 10h é o início
-agendado da coleta; a publicação depende da conclusão dos jobs. Arquivos
-particionados por data não significam que a execução automática seja diária.
+[Weekly FII Screener](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/run_screener.yml) começa a coleta
+na segunda às **10h07 de São Paulo**. Há tentativas às **10h17 e 11h17**. Se já
+existe um snapshot válido da semana, a tentativa aproveita os dados salvos.
+O GitHub pode atrasar o início dos agendamentos.
 
-- `test`: Python 3.11, Node 24, instalação com cache pip e `pytest tests/ -v`.
-- `screener`: depende dos testes e só roda no cron ou acionamento manual;
-  prepara Chrome, sincroniza a `main`,
-  executa pipeline e healthcheck, salva artefatos de saída por 90 dias e commita
-  `docs/data/`, `data/lake/`, `data/ml/`, `data/backtest/` e `data/delivery/`.
-- `deploy`: usa a `main` atual e publica `docs/` no GitHub Pages quando
-  testes e screener passam. Em pushes de interface, publica após os testes,
-  com screener ignorado. Uma coleta que falha não republica os dados antigos.
+O job `test` valida Python e JavaScript. O job `screener` coleta os dados,
+executa o healthcheck, verifica a data do snapshot, salva os artefatos e envia
+o commit para a `main`. Os artefatos de saída ficam por 90 dias e os logs de
+falha por 30. O job de coleta usa `contents: write` e mantém a notificação
+opcional por Telegram quando os secrets estão configurados.
 
-Os timeouts são 25 minutos para testes e 60 para coleta. A concorrência é
-controlada por branch e não cancela a execução já em andamento.
-A etapa opcional de notificação de falha do screener usa
-`TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` nos Secrets.
+[Publish Radar Dashboard](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/publish_dashboard.yml) começa
+após o sucesso do screener e empacota `docs/` da revisão que acionou a
+publicação. O job usa `pages: write` e `id-token: write`. Confere o
+identificador da revisão, o índice e o conteúdo do snapshot no Pages e no Sites.
+Uma revisão já confirmada nos dois endereços dispensa novo envio.
 
-Para problemas de push, confira remote, credenciais e permissão de escrita.
-O workflow já declara `contents: write`; a publicação usa
-`pages: write` e `id-token: write` no job de deploy.
-O workflow `tests.yml` roda a suíte em pushes de código/documentação e pull
-requests, com permissão de leitura. Esse workflow não inicia coleta nem deploy.
-Alterações de `docs/index.html`, `docs/assets/` ou de `run_screener.yml` na
-`main` também acionam a publicação pelo `run_screener.yml`: executam `test`
-e `deploy`, ignorando `screener`. Isso publica ajustes da interface sem
-aguardar a próxima segunda-feira nem gerar um novo snapshot.
+Pushes que atendem aos filtros do workflow na `main`
+acionam os testes e a publicação dos dados salvos. Para recuperar uma
+publicação manualmente, abra **Actions → Weekly FII Screener → Run workflow**
+na `main` e marque **Republicar a última coleta salva**. Para uma nova coleta,
+deixe a opção desmarcada. O workflow `tests.yml` verifica também os pushes de
+código e pull requests.
 
-A revisão documental semanal é separada, **segunda-feira às 12h de São Paulo**,
-e é administrada no Codex. Veja [Manutenção da documentação](https://github.com/italostatonato/stock-screener-automation/wiki/Manutencao-da-Documentacao).
+A revisão documental é separada da coleta. Consulte o [guia de manutenção](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/DOCUMENTATION.md).
 
 ## Site no Sites
 
@@ -129,7 +127,7 @@ Se aparecer o aviso de última cópia disponível, confira a data exibida e a
 publicação dos dados no GitHub Pages. Se o contador mostrar **Indisponível**,
 verifique a API e o banco do projeto no Sites; a falha não representa total zero.
 O contador é exclusivo do endereço no Sites e persiste no banco D1.
-Veja [Site no Sites e contador de visitantes](https://github.com/italostatonato/stock-screener-automation/wiki/Site) para diagnóstico e
+Veja [Site no Sites e contador de visitantes](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/SITE.md) para diagnóstico e
 responsabilidades de publicação, verificados em **05/10/2026**.
 
 ## Fonte indisponível ou seleção vazia
@@ -139,7 +137,11 @@ snapshot publicado e os logs da coleta BCB. O SGS usa timeout de 15s e até
 três tentativas para timeout, erro de conexão, HTTP 408/429 ou 5xx, com pausas
 de 1s e 2s. Isso também vale para IPCA, Selic e IGP-M na aba Indicadores.
 Outros erros HTTP encerram a consulta. Uma falha persistente
-continua explícita; não se inventa rentabilidade. Para reparar um snapshot,
+continua explícita; não se inventa rentabilidade. Se existe histórico de CDI,
+mas falta a observação de segunda-feira, a híbrida mantém o último acumulado
+disponível até a composição, sem projetar juros. A data original acompanha
+os pontos do CDI no JSON e é exibida na nota, tooltip e CSV. Ações, FIIs e
+IVVB11 continuam limitando o fim da curva. Para reparar um snapshot,
 faça backup, recupere a série oficial e recalcule apenas o benchmark e seus
 comparativos e a híbrida, preservando rankings, preços e modelos ML.
 
@@ -161,7 +163,7 @@ por 30 dias. A coleta de FIIs depende de Chrome e do HTML do Fundsexplorer.
 Não existe fallback de quartis. Se a seleção ficar vazia, confira colunas,
 unidades percentuais e pisos em `config.yaml`. O pipeline interrompe a
 geração de um novo snapshot quando a coleta/seleção obrigatória falha.
-Os dois rankings são validados antes da primeira escrita dos históricos.
+Os dois rankings são validados antes da primeira escrita no lake observado. As entradas criptografadas são gravadas antes da pontuação e podem existir em uma tentativa que falhou.
 As escritas posteriores ainda não formam uma transação única entre arquivos.
 
 Falhas no lake, na reconstrução ou na exportação, e qualidade com `error`,
@@ -190,7 +192,7 @@ python scripts/run_point_in_time_backtest.py
 
 `--offline` está disponível em `build_point_in_time_history.py`,
 `run_observed_backtest.py` e `run_point_in_time_backtest.py`; exige caches já
-preenchidos. Leia [Backtests](https://github.com/italostatonato/stock-screener-automation/wiki/Backtests) antes de reprocessar.
+preenchidos. Leia [Backtests](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/BACKTEST_RETROATIVO.md) antes de reprocessar.
 Não copie snapshots sintéticos para o lake observado.
 
 `scripts/refresh_ml_7d_primary_from_docs.py` encaminha ao rebuild do lake,

@@ -1,11 +1,11 @@
 # Fontes de Dados
 
-Revisado em 15/09/2026.
+Revisado em 10/12/2026.
 
 ## Frequência e indicadores
 
 O screener coleta semanalmente, com início agendado para segunda-feira às
-10h de Brasília, e permite acionamento manual. As datas dos snapshots registram
+10h07 de Brasília, e permite acionamento manual. As datas dos snapshots registram
 as execuções. Liquidez diária, CDI diário e variações em 24h mantêm a frequência
 da métrica de origem; não indicam atualização diária dos rankings.
 
@@ -35,7 +35,7 @@ Pro. A listagem pública brapi e a busca do Yahoo podem ser consultadas
 separadamente para enriquecer nomes de ativos.
 
 **Indicadores:** SGS/BCB para IPCA, Selic e IGP-M; câmbio de AwesomeAPI com
-fallback Frankfurter; cinco maiores criptomoedas por valor de mercado via
+fallback Frankfurter, que compara à cotação anterior e exibe a data de referência; cinco maiores criptomoedas por valor de mercado via
 CoinGecko, em BRL.
 
 **Benchmarks:** Yahoo/yfinance para IBOV (`^BVSP`), IMOB (`IMOB.SA`) e
@@ -56,3 +56,5 @@ ficam no código ou no YAML do workflow.
 O score é relativo ao universo coletado naquela data. Uma nota alta não é
 uma probabilidade de ganho nem garante retorno ou segurança. A disponibilidade
 das fontes e os dados ausentes afetam o resultado.
+
+O [arquivo bruto criptografado](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md) guarda as entradas de coletas novas antes dos filtros e do score. Ele é distinto do lake normalizado e da série de recálculo.

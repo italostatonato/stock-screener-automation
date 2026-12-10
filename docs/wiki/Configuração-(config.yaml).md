@@ -1,6 +1,6 @@
 # Configuração (config.yaml)
 
-Revisado em 15/09/2026 contra
+Revisado em 10/12/2026 contra
 [config.yaml](https://github.com/italostatonato/stock-screener-automation/blob/main/config.yaml).
 
 ## Seções
@@ -22,10 +22,10 @@ perfis híbridos e cron ficam no código ou no workflow.
 
 ## Cadência
 
-A coleta é agendada para segunda-feira às 10h de Brasília no workflow;
+A coleta é agendada para segunda-feira às 10h07 de Brasília no workflow;
 `config.yaml` não agenda a execução. Cotações da alternativa brapi são
 consultadas a cada execução, enquanto seus fundamentos usam cache de 30 dias.
-A revisão documental de segunda-feira às 12h é uma automação separada.
+As contingências da coleta são às 10h17 e 11h17 de Brasília. A revisão documental é independente.
 
 ## Pisos atuais
 
@@ -56,3 +56,5 @@ para um arquivo local existente.
 
 Veja [Metodologia de Filtros](https://github.com/italostatonato/stock-screener-automation/wiki/Metodologia-de-Filtros)
 para fatores, critérios e interpretação do score.
+
+O arquivamento bruto na nuvem é ativado pelo workflow com as variáveis descritas no [guia de operação](https://github.com/italostatonato/stock-screener-automation/blob/main/RAW_ARCHIVE.md). Nenhuma chave privada é configurada no runner.

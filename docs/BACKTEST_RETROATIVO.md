@@ -1,6 +1,6 @@
 # Histórico retroativo e backtest
 
-Revisado em 15/09/2026. Os comandos deste guia são executados separadamente;
+Revisado em 10/12/2026. Os comandos deste guia são executados separadamente;
 não integram o workflow semanal de coleta. Faça backup de `data/` antes de
 reprocessar. As curvas teóricas do dashboard têm premissas próprias, descritas
 no [guia do dashboard](DASHBOARD.md).
@@ -16,6 +16,14 @@ gravados no mesmo lake como se fossem equivalentes.
 
 Essa distinção evita transformar um backfill em evidência de uma decisão que não
 foi realmente tomada no passado.
+
+Além desses conjuntos, o **histórico recalculado com a regra de 07/12/2026** aplica a regra dessa revisão às coletas arquivadas. Não é um histórico de decisões nem um backtest de retorno.
+
+## Histórico recalculado de ações
+
+A [série pública](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) reúne 64 de 74 datas auditadas, de 21/06 a 07/12/2026, com pelo menos uma data em cada uma de 26 semanas. Em 20 datas a ordem coincidiu com a publicada. Em 44, mudou. Dez lacunas não têm ranking. Preços sem ajuste e liquidez da B3, além de estimativas parciais de dividend yield das lacunas, são complementos de pesquisa, não entradas da série pública. Não houve backfill homologado desde janeiro de 2025.
+
+A origem das coletas mudou no período. A série indica a fonte de cada data. As coletas futuras têm [arquivo bruto criptografado](../RAW_ARCHIVE.md). Não extrapole desempenho a partir da quantidade de datas: o motor de retorno exige preços e premissas próprios.
 
 ## Frequência dos registros
 
