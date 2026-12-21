@@ -17,4 +17,4 @@ unzip -l acoes.zip
 A série de pesquisa pode reaplicar filtros e pontuação à tabela de entrada ou reprocessar a captura original. O arquivo não retroage a coletas antigas e não contém indicadores que as fontes não divulgaram ou que o coletor não extraiu.
 
 
-Na revisão de 10/12/2026, o teste de criptografia e recuperação passou com entradas sintéticas. A primeira gravação real pela rotina de segunda ainda será conferida. A existência da configuração não implica cobertura retroativa.
+Na revisão de 10/12/2026, o teste de criptografia e recuperação passou com entradas sintéticas. Em 14/12/2026, a [execução manual bem-sucedida #179](https://github.com/italostatonato/stock-screener-automation/actions/runs/49330211587) gerou o artefato de recuperação e registrou os envelopes de ações e FIIs em [`data/raw-archive/2026-12-14/49330211587-1/`](data/raw-archive/2026-12-14/49330211587-1/) na branch `main`. A presença dos dois arquivos confirma a gravação nessa execução, não a recuperação do conteúdo, a cobertura retroativa ou o funcionamento do gatilho agendado.
