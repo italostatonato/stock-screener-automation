@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T16:09:26",
+  "generated_at": "2026-12-21T16:52:59",
   "status": "warn",
   "checks": [
     {
       "name": "lake_snapshots",
       "status": "ok",
-      "detail": "63 snapshots encontrados"
+      "detail": "64 snapshots encontrados"
     },
     {
       "name": "known_incomplete_snapshots",
@@ -15,12 +15,7 @@
     {
       "name": "lake_manifest",
       "status": "ok",
-      "detail": "latest=2026-12-14"
-    },
-    {
-      "name": "snapshot_2026-11-16_files",
-      "status": "ok",
-      "detail": "ok"
+      "detail": "latest=2026-12-21"
     },
     {
       "name": "snapshot_2026-11-23_files",
@@ -43,39 +38,44 @@
       "detail": "ok"
     },
     {
+      "name": "snapshot_2026-12-21_files",
+      "status": "ok",
+      "detail": "ok"
+    },
+    {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/historico_fiis.parquet",
       "status": "ok",
-      "detail": "34351 linhas"
+      "detail": "34908 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/historico_acoes.parquet",
       "status": "ok",
-      "detail": "33824 linhas"
+      "detail": "34782 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/backtest/carteiras_historicas.parquet",
       "status": "ok",
-      "detail": "2460 linhas"
+      "detail": "2500 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/dataset_fiis.parquet",
       "status": "ok",
-      "detail": "32013 linhas"
+      "detail": "32533 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/dataset_acoes.parquet",
       "status": "ok",
-      "detail": "33824 linhas"
+      "detail": "34782 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/model_predictions_fiis.parquet",
       "status": "ok",
-      "detail": "22427 linhas"
+      "detail": "22947 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/model_predictions_acoes.parquet",
       "status": "ok",
-      "detail": "28752 linhas"
+      "detail": "29710 linhas"
     },
     {
       "name": "/home/runner/work/stock-screener-automation/stock-screener-automation/data/ml/model_performance.parquet",
@@ -130,7 +130,12 @@
     {
       "name": "dashboard_index",
       "status": "ok",
-      "detail": "75 datas no index.json"
+      "detail": "76 datas no index.json"
+    },
+    {
+      "name": "dashboard_json_2026-12-21",
+      "status": "ok",
+      "detail": "JSON e rankings válidos"
     },
     {
       "name": "dashboard_json_2026-12-14",
@@ -510,7 +515,7 @@
     {
       "name": "dashboard_latest_vs_lake",
       "status": "ok",
-      "detail": "dashboard_latest=2026-12-14, lake_latest=2026-12-14"
+      "detail": "dashboard_latest=2026-12-21, lake_latest=2026-12-21"
     }
   ]
 }
