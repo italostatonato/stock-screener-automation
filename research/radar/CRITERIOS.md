@@ -1,6 +1,6 @@
 # Protocolo de aceitação definido antes do confronto
 
-Base de comparação em `ea33cfd`. Congelar também hash de código, configuração e entradas. A unidade de comparação é a execução de cada classe. Todos os requisitos abaixo são cumulativos para substituir a fonte.
+Base de comparação em `ea33cfd`. Congelar também hash de código, configuração e entradas. A unidade de comparação é a execução de cada classe. Todos os requisitos abaixo são cumulativos para declarar equivalência com a coleta original. Para uma série recalculada com resultados diferentes, a [revisão de disponibilidade](INDICADORES.md) dispensa identidade de universo, notas e posições com a série anterior.
 
 1. Permissão documentada para coletar, manter versões e oferecer os derivados pretendidos no site. Coleta sem contornar controles, com falha explícita e contingência.
 2. Identidade e composição de **100%** das linhas do universo pré-filtros, inclusive inativas, duplicadas, anônimas e descartadas, vinculadas à data. Valores e ausência dos sete fatores e demais entradas obrigatórias iguais na precisão da origem. Um conceito desconhecido, uma janela aproximada ou um campo totalmente ausente bloqueiam equivalência. Para o diagnóstico numérico comparar com tolerância absoluta de 1e-8, sem tolerância relativa. Identidade apenas por ticker só serve para medir divergências.
