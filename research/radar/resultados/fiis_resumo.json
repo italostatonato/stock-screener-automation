@@ -1,0 +1,58 @@
+{
+  "cadastro": {
+    "cnpj_mensais": 1789,
+    "cancelados_fii": 723,
+    "nos_mensais": 341,
+    "no_painel": 88,
+    "apenas_cancelados_no_painel": 87,
+    "isin_mes_varios_cnpj": 535,
+    "maximo_cnpj_isin_mes": 7,
+    "taxa_adm": {
+      "cnpjs": 43111,
+      "nos_mensais": 13,
+      "com_valor": 11
+    },
+    "taxa_perfm": {
+      "cnpjs": 37369,
+      "nos_mensais": 12,
+      "com_valor": 12
+    }
+  },
+  "marcos": {
+    "PL_VPA_1": {
+      "sinal": "2016-11-10",
+      "pregao": "2016-11-09",
+      "linhas": 3
+    },
+    "PL_VPA_20": {
+      "sinal": "2016-11-17",
+      "pregao": "2016-11-16",
+      "linhas": 27
+    },
+    "DY_12_contiguos_1": {
+      "sinal": "2017-10-09",
+      "pregao": "2017-10-06",
+      "linhas": 1
+    },
+    "DY_12_contiguos_20": {
+      "sinal": "2017-10-17",
+      "pregao": "2017-10-16",
+      "linhas": 22
+    },
+    "DY_12_preco_1": {
+      "sinal": "2017-11-10",
+      "pregao": "2017-11-09",
+      "linhas": 3
+    },
+    "DY_12_preco_20": {
+      "sinal": "2018-01-16",
+      "pregao": "2018-01-15",
+      "linhas": 20
+    }
+  },
+  "diagnostico_pl": {
+    "divergentes": 6575,
+    "coincidencias_anteriores": 4475,
+    "defasagem_3_meses_ou_mais": 562
+  }
+}

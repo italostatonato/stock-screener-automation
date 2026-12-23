@@ -1,0 +1,20 @@
+{
+  "inicio": "2021-01-04",
+  "fim": "2026-08-27",
+  "linhas_antigas": 1784703,
+  "linhas_novas": 1784703,
+  "sha256": "c5f3a74bb4a1a51e9279ea46217ed1e60875c8ea498210670eea2f2b2a0db555",
+  "apenas_novas": 0,
+  "apenas_antigas": 0,
+  "fator_nao_unitario": 3518,
+  "preco_invalido": 1,
+  "preco_bruto_diverge": 0,
+  "divergencias": {
+    "ISIN": 0,
+    "NOMRES": 23,
+    "ESPECI": 0,
+    "QUATOT": 0,
+    "Volume_Financeiro": 0,
+    "PREÇO ATUAL (R$)": 3519
+  }
+}

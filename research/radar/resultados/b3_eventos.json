@@ -1,0 +1,39 @@
+{
+  "eventos": [
+    {
+      "ticker": "ITSA4",
+      "data": "2024-02-23",
+      "tipo": "dividendo",
+      "retorno_preco_pct": -4.0,
+      "retorno_evento_pct": -1.20465
+    },
+    {
+      "ticker": "ITSA4",
+      "data": "2024-06-21",
+      "tipo": "JCP bruto",
+      "retorno_preco_pct": -1.22449,
+      "retorno_evento_pct": -0.25918
+    },
+    {
+      "ticker": "ITSA4",
+      "data": "2024-12-03",
+      "tipo": "bonificação",
+      "retorno_preco_pct": -4.16667,
+      "retorno_evento_pct": 0.625
+    },
+    {
+      "ticker": "MGLU3",
+      "data": "2024-05-27",
+      "tipo": "grupamento",
+      "retorno_preco_pct": 896.21212,
+      "retorno_evento_pct": -0.37879
+    },
+    {
+      "ticker": "ALZR11",
+      "data": "2025-05-06",
+      "tipo": "desdobramento",
+      "retorno_preco_pct": -90.03816,
+      "retorno_evento_pct": -0.3816
+    }
+  ]
+}

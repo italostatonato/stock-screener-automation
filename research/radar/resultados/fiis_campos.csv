@@ -1,0 +1,526 @@
+arquivo,campo,n,nulos,pct_nulos,zeros,negativos
+inf_mensal_fii_2016.zip,CNPJ,368,0,0.0,0,
+inf_mensal_fii_2016.zip,ISIN,368,157,42.663,0,
+inf_mensal_fii_2016.zip,Versao,368,0,0.0,0,0
+inf_mensal_fii_2016.zip,Data_Entrega,368,0,0.0,0,
+inf_mensal_fii_2016.zip,PATRIMÔNIO LÍQUIDO,368,0,0.0,0,7
+inf_mensal_fii_2016.zip,VPA,368,0,0.0,0,7
+inf_mensal_fii_2016.zip,NUM. COTISTAS,368,0,0.0,0,0
+inf_mensal_fii_2016.zip,DY_CVM,368,77,20.924,108,0
+inf_mensal_fii_2016.zip,RENTAB. PERÍODO,368,0,0.0,2,113
+inf_mensal_fii_2016.zip,despesa_adm,368,0,0.0,11,0
+inf_mensal_fii_2016.zip,Cotas_Emitidas,368,0,0.0,0,0
+inf_mensal_fii_2016.zip,Percentual_Amortizacao_Cotas_Mes,368,100,27.174,260,0
+inf_trimestral_fii_2016.zip,CNPJ,293,0,0.0,0,
+inf_trimestral_fii_2016.zip,ISIN,293,114,38.908,0,
+inf_trimestral_fii_2016.zip,Versao,293,0,0.0,0,0
+inf_trimestral_fii_2016.zip,Data_Entrega,293,0,0.0,0,
+inf_trimestral_fii_2016.zip,Taxa_Administracao_Contabil,293,22,7.509,12,259
+inf_trimestral_fii_2016.zip,Taxa_Desempenho_Contabil,293,199,67.918,79,15
+inf_trimestral_fii_2016.zip,Rendimentos_Declarados,293,0,0.0,87,2
+inf_anual_fii_2016.zip,CNPJ,260,0,0.0,0,
+inf_anual_fii_2016.zip,ISIN,260,94,36.154,0,
+inf_anual_fii_2016.zip,Versao,260,0,0.0,0,0
+inf_anual_fii_2016.zip,Data_Entrega,260,0,0.0,0,
+inf_anual_fii_2016.zip,texto,260,0,0.0,3,0
+inf_anual_fii_2016.zip,performance,260,0,0.0,249,0
+inf_anual_fii_2016.zip,multiplas_taxas,260,0,0.0,204,0
+inf_anual_fii_2016.zip,adm_texto,260,102,39.231,0,0
+inf_mensal_fii_2017.zip,CNPJ,3716,0,0.0,0,
+inf_mensal_fii_2017.zip,ISIN,3716,1424,38.321,0,
+inf_mensal_fii_2017.zip,Versao,3716,0,0.0,0,0
+inf_mensal_fii_2017.zip,Data_Entrega,3716,0,0.0,0,
+inf_mensal_fii_2017.zip,PATRIMÔNIO LÍQUIDO,3716,0,0.0,68,90
+inf_mensal_fii_2017.zip,VPA,3716,0,0.0,68,90
+inf_mensal_fii_2017.zip,NUM. COTISTAS,3716,4,0.108,71,0
+inf_mensal_fii_2017.zip,DY_CVM,3716,859,23.116,1120,69
+inf_mensal_fii_2017.zip,RENTAB. PERÍODO,3716,0,0.0,102,974
+inf_mensal_fii_2017.zip,despesa_adm,3716,0,0.0,281,14
+inf_mensal_fii_2017.zip,Cotas_Emitidas,3716,0,0.0,33,0
+inf_mensal_fii_2017.zip,Percentual_Amortizacao_Cotas_Mes,3716,1128,30.355,2528,7
+inf_trimestral_fii_2017.zip,CNPJ,1245,0,0.0,0,
+inf_trimestral_fii_2017.zip,ISIN,1245,477,38.313,0,
+inf_trimestral_fii_2017.zip,Versao,1245,0,0.0,0,0
+inf_trimestral_fii_2017.zip,Data_Entrega,1245,0,0.0,0,
+inf_trimestral_fii_2017.zip,Taxa_Administracao_Contabil,1245,106,8.514,50,1089
+inf_trimestral_fii_2017.zip,Taxa_Desempenho_Contabil,1245,761,61.124,435,49
+inf_trimestral_fii_2017.zip,Rendimentos_Declarados,1245,0,0.0,415,9
+inf_anual_fii_2017.zip,CNPJ,322,0,0.0,0,
+inf_anual_fii_2017.zip,ISIN,322,116,36.025,0,
+inf_anual_fii_2017.zip,Versao,322,0,0.0,0,0
+inf_anual_fii_2017.zip,Data_Entrega,322,0,0.0,0,
+inf_anual_fii_2017.zip,texto,322,0,0.0,0,0
+inf_anual_fii_2017.zip,performance,322,0,0.0,305,0
+inf_anual_fii_2017.zip,multiplas_taxas,322,0,0.0,214,0
+inf_anual_fii_2017.zip,adm_texto,322,155,48.137,0,0
+inf_mensal_fii_2018.zip,CNPJ,4287,0,0.0,0,
+inf_mensal_fii_2018.zip,ISIN,4287,1712,39.935,0,
+inf_mensal_fii_2018.zip,Versao,4287,0,0.0,0,0
+inf_mensal_fii_2018.zip,Data_Entrega,4287,0,0.0,0,
+inf_mensal_fii_2018.zip,PATRIMÔNIO LÍQUIDO,4287,2,0.047,63,98
+inf_mensal_fii_2018.zip,VPA,4287,2,0.047,63,98
+inf_mensal_fii_2018.zip,NUM. COTISTAS,4287,14,0.327,62,0
+inf_mensal_fii_2018.zip,DY_CVM,4287,886,20.667,1448,91
+inf_mensal_fii_2018.zip,RENTAB. PERÍODO,4287,2,0.047,116,1308
+inf_mensal_fii_2018.zip,despesa_adm,4287,3,0.07,350,63
+inf_mensal_fii_2018.zip,Cotas_Emitidas,4287,2,0.047,9,0
+inf_mensal_fii_2018.zip,Percentual_Amortizacao_Cotas_Mes,4287,1168,27.245,3011,32
+inf_trimestral_fii_2018.zip,CNPJ,1442,0,0.0,0,
+inf_trimestral_fii_2018.zip,ISIN,1442,566,39.251,0,
+inf_trimestral_fii_2018.zip,Versao,1442,0,0.0,0,0
+inf_trimestral_fii_2018.zip,Data_Entrega,1442,0,0.0,0,
+inf_trimestral_fii_2018.zip,Taxa_Administracao_Contabil,1442,141,9.778,65,1236
+inf_trimestral_fii_2018.zip,Taxa_Desempenho_Contabil,1442,995,69.001,406,41
+inf_trimestral_fii_2018.zip,Rendimentos_Declarados,1442,1,0.069,483,8
+inf_anual_fii_2018.zip,CNPJ,373,0,0.0,0,
+inf_anual_fii_2018.zip,ISIN,373,131,35.121,0,
+inf_anual_fii_2018.zip,Versao,373,0,0.0,0,0
+inf_anual_fii_2018.zip,Data_Entrega,373,0,0.0,0,
+inf_anual_fii_2018.zip,texto,373,0,0.0,5,0
+inf_anual_fii_2018.zip,performance,373,0,0.0,356,0
+inf_anual_fii_2018.zip,multiplas_taxas,373,0,0.0,247,0
+inf_anual_fii_2018.zip,adm_texto,373,173,46.381,0,0
+inf_mensal_fii_2019.zip,CNPJ,4958,0,0.0,0,
+inf_mensal_fii_2019.zip,ISIN,4958,1908,38.483,0,
+inf_mensal_fii_2019.zip,Versao,4958,0,0.0,0,0
+inf_mensal_fii_2019.zip,Data_Entrega,4958,0,0.0,0,
+inf_mensal_fii_2019.zip,PATRIMÔNIO LÍQUIDO,4958,0,0.0,29,71
+inf_mensal_fii_2019.zip,VPA,4958,0,0.0,29,71
+inf_mensal_fii_2019.zip,NUM. COTISTAS,4958,10,0.202,36,0
+inf_mensal_fii_2019.zip,DY_CVM,4958,957,19.302,1792,144
+inf_mensal_fii_2019.zip,RENTAB. PERÍODO,4958,0,0.0,103,1602
+inf_mensal_fii_2019.zip,despesa_adm,4958,2,0.04,333,17
+inf_mensal_fii_2019.zip,Cotas_Emitidas,4958,0,0.0,0,0
+inf_mensal_fii_2019.zip,Percentual_Amortizacao_Cotas_Mes,4958,1205,24.304,3645,13
+inf_trimestral_fii_2019.zip,CNPJ,1685,0,0.0,0,
+inf_trimestral_fii_2019.zip,ISIN,1685,614,36.439,0,
+inf_trimestral_fii_2019.zip,Versao,1685,0,0.0,0,0
+inf_trimestral_fii_2019.zip,Data_Entrega,1685,0,0.0,0,
+inf_trimestral_fii_2019.zip,Taxa_Administracao_Contabil,1685,77,4.57,37,1571
+inf_trimestral_fii_2019.zip,Taxa_Desempenho_Contabil,1685,1202,71.335,407,76
+inf_trimestral_fii_2019.zip,Rendimentos_Declarados,1685,0,0.0,630,8
+inf_anual_fii_2019.zip,CNPJ,451,0,0.0,0,
+inf_anual_fii_2019.zip,ISIN,451,123,27.273,0,
+inf_anual_fii_2019.zip,Versao,451,0,0.0,0,0
+inf_anual_fii_2019.zip,Data_Entrega,451,0,0.0,0,
+inf_anual_fii_2019.zip,texto,451,0,0.0,1,0
+inf_anual_fii_2019.zip,performance,451,0,0.0,426,0
+inf_anual_fii_2019.zip,multiplas_taxas,451,0,0.0,293,0
+inf_anual_fii_2019.zip,adm_texto,451,219,48.559,0,0
+inf_mensal_fii_2020.zip,CNPJ,6079,0,0.0,0,
+inf_mensal_fii_2020.zip,ISIN,6079,2072,34.085,0,
+inf_mensal_fii_2020.zip,Versao,6079,0,0.0,0,0
+inf_mensal_fii_2020.zip,Data_Entrega,6079,0,0.0,0,
+inf_mensal_fii_2020.zip,PATRIMÔNIO LÍQUIDO,6079,0,0.0,6,80
+inf_mensal_fii_2020.zip,VPA,6079,0,0.0,6,79
+inf_mensal_fii_2020.zip,NUM. COTISTAS,6079,4,0.066,19,0
+inf_mensal_fii_2020.zip,DY_CVM,6079,1104,18.161,2204,208
+inf_mensal_fii_2020.zip,RENTAB. PERÍODO,6079,0,0.0,76,2380
+inf_mensal_fii_2020.zip,despesa_adm,6079,0,0.0,202,4
+inf_mensal_fii_2020.zip,Cotas_Emitidas,6079,0,0.0,4,0
+inf_mensal_fii_2020.zip,Percentual_Amortizacao_Cotas_Mes,6079,1535,25.251,4431,17
+inf_trimestral_fii_2020.zip,CNPJ,2023,0,0.0,0,
+inf_trimestral_fii_2020.zip,ISIN,2023,612,30.252,0,
+inf_trimestral_fii_2020.zip,Versao,2023,0,0.0,0,0
+inf_trimestral_fii_2020.zip,Data_Entrega,2023,0,0.0,0,
+inf_trimestral_fii_2020.zip,Taxa_Administracao_Contabil,2023,109,5.388,17,1884
+inf_trimestral_fii_2020.zip,Taxa_Desempenho_Contabil,2023,1527,75.482,359,119
+inf_trimestral_fii_2020.zip,Rendimentos_Declarados,2023,3,0.148,682,25
+inf_anual_fii_2020.zip,CNPJ,531,0,0.0,0,
+inf_anual_fii_2020.zip,ISIN,531,152,28.625,0,
+inf_anual_fii_2020.zip,Versao,531,0,0.0,0,0
+inf_anual_fii_2020.zip,Data_Entrega,531,0,0.0,0,
+inf_anual_fii_2020.zip,texto,531,0,0.0,0,0
+inf_anual_fii_2020.zip,performance,531,0,0.0,505,0
+inf_anual_fii_2020.zip,multiplas_taxas,531,0,0.0,330,0
+inf_anual_fii_2020.zip,adm_texto,531,273,51.412,0,0
+inf_mensal_fii_2021.zip,CNPJ,7568,0,0.0,0,
+inf_mensal_fii_2021.zip,ISIN,7568,2534,33.483,0,
+inf_mensal_fii_2021.zip,Versao,7568,0,0.0,0,0
+inf_mensal_fii_2021.zip,Data_Entrega,7568,0,0.0,0,
+inf_mensal_fii_2021.zip,PATRIMÔNIO LÍQUIDO,7568,0,0.0,4,70
+inf_mensal_fii_2021.zip,VPA,7568,0,0.0,4,70
+inf_mensal_fii_2021.zip,NUM. COTISTAS,7568,10,0.132,10,0
+inf_mensal_fii_2021.zip,DY_CVM,7568,1299,17.164,2690,244
+inf_mensal_fii_2021.zip,RENTAB. PERÍODO,7568,0,0.0,110,3115
+inf_mensal_fii_2021.zip,despesa_adm,7568,0,0.0,226,1
+inf_mensal_fii_2021.zip,Cotas_Emitidas,7568,0,0.0,3,0
+inf_mensal_fii_2021.zip,Percentual_Amortizacao_Cotas_Mes,7568,1999,26.414,5433,24
+inf_trimestral_fii_2021.zip,CNPJ,2566,0,0.0,0,
+inf_trimestral_fii_2021.zip,ISIN,2566,800,31.177,0,
+inf_trimestral_fii_2021.zip,Versao,2566,0,0.0,0,0
+inf_trimestral_fii_2021.zip,Data_Entrega,2566,0,0.0,0,
+inf_trimestral_fii_2021.zip,Taxa_Administracao_Contabil,2566,71,2.767,24,2455
+inf_trimestral_fii_2021.zip,Taxa_Desempenho_Contabil,2566,1596,62.198,815,141
+inf_trimestral_fii_2021.zip,Rendimentos_Declarados,2566,0,0.0,933,48
+inf_anual_fii_2021.zip,CNPJ,660,0,0.0,0,
+inf_anual_fii_2021.zip,ISIN,660,203,30.758,0,
+inf_anual_fii_2021.zip,Versao,660,0,0.0,0,0
+inf_anual_fii_2021.zip,Data_Entrega,660,0,0.0,0,
+inf_anual_fii_2021.zip,texto,660,0,0.0,2,0
+inf_anual_fii_2021.zip,performance,660,0,0.0,632,0
+inf_anual_fii_2021.zip,multiplas_taxas,660,0,0.0,404,0
+inf_anual_fii_2021.zip,adm_texto,660,363,55.0,0,0
+inf_mensal_fii_2022.zip,CNPJ,8981,0,0.0,0,
+inf_mensal_fii_2022.zip,ISIN,8981,3029,33.727,0,
+inf_mensal_fii_2022.zip,Versao,8981,0,0.0,0,0
+inf_mensal_fii_2022.zip,Data_Entrega,8981,0,0.0,0,
+inf_mensal_fii_2022.zip,PATRIMÔNIO LÍQUIDO,8981,0,0.0,5,110
+inf_mensal_fii_2022.zip,VPA,8981,0,0.0,4,110
+inf_mensal_fii_2022.zip,NUM. COTISTAS,8981,4,0.045,3,0
+inf_mensal_fii_2022.zip,DY_CVM,8981,1614,17.971,3032,266
+inf_mensal_fii_2022.zip,RENTAB. PERÍODO,8981,0,0.0,135,3372
+inf_mensal_fii_2022.zip,despesa_adm,8981,0,0.0,310,26
+inf_mensal_fii_2022.zip,Cotas_Emitidas,8981,0,0.0,3,0
+inf_mensal_fii_2022.zip,Percentual_Amortizacao_Cotas_Mes,8981,2531,28.182,6253,45
+inf_trimestral_fii_2022.zip,CNPJ,3033,0,0.0,0,
+inf_trimestral_fii_2022.zip,ISIN,3033,962,31.718,0,
+inf_trimestral_fii_2022.zip,Versao,3033,0,0.0,0,0
+inf_trimestral_fii_2022.zip,Data_Entrega,3033,0,0.0,0,
+inf_trimestral_fii_2022.zip,Taxa_Administracao_Contabil,3033,100,3.297,31,2888
+inf_trimestral_fii_2022.zip,Taxa_Desempenho_Contabil,3033,1639,54.039,1157,210
+inf_trimestral_fii_2022.zip,Rendimentos_Declarados,3033,0,0.0,1043,80
+inf_anual_fii_2022.zip,CNPJ,780,0,0.0,0,
+inf_anual_fii_2022.zip,ISIN,780,217,27.821,0,
+inf_anual_fii_2022.zip,Versao,780,0,0.0,0,0
+inf_anual_fii_2022.zip,Data_Entrega,780,0,0.0,0,
+inf_anual_fii_2022.zip,texto,780,0,0.0,1,0
+inf_anual_fii_2022.zip,performance,780,0,0.0,749,0
+inf_anual_fii_2022.zip,multiplas_taxas,780,0,0.0,498,0
+inf_anual_fii_2022.zip,adm_texto,780,406,52.051,0,0
+inf_mensal_fii_2023.zip,CNPJ,10256,0,0.0,0,
+inf_mensal_fii_2023.zip,ISIN,10256,3251,31.699,0,
+inf_mensal_fii_2023.zip,Versao,10256,0,0.0,0,0
+inf_mensal_fii_2023.zip,Data_Entrega,10256,0,0.0,0,
+inf_mensal_fii_2023.zip,PATRIMÔNIO LÍQUIDO,10256,0,0.0,35,138
+inf_mensal_fii_2023.zip,VPA,10256,0,0.0,34,138
+inf_mensal_fii_2023.zip,NUM. COTISTAS,10256,10,0.098,22,0
+inf_mensal_fii_2023.zip,DY_CVM,10256,1160,11.31,4282,320
+inf_mensal_fii_2023.zip,RENTAB. PERÍODO,10256,0,0.0,221,3748
+inf_mensal_fii_2023.zip,despesa_adm,10256,0,0.0,540,31
+inf_mensal_fii_2023.zip,Cotas_Emitidas,10256,0,0.0,22,0
+inf_mensal_fii_2023.zip,Percentual_Amortizacao_Cotas_Mes,10256,3117,30.392,6930,36
+inf_trimestral_fii_2023.zip,CNPJ,3480,0,0.0,0,
+inf_trimestral_fii_2023.zip,ISIN,3480,1053,30.259,0,
+inf_trimestral_fii_2023.zip,Versao,3480,0,0.0,0,0
+inf_trimestral_fii_2023.zip,Data_Entrega,3480,0,0.0,0,
+inf_trimestral_fii_2023.zip,Taxa_Administracao_Contabil,3480,119,3.42,34,3308
+inf_trimestral_fii_2023.zip,Taxa_Desempenho_Contabil,3480,1792,51.494,1394,265
+inf_trimestral_fii_2023.zip,Rendimentos_Declarados,3480,0,0.0,1258,128
+inf_anual_fii_2023.zip,CNPJ,889,0,0.0,0,
+inf_anual_fii_2023.zip,ISIN,889,260,29.246,0,
+inf_anual_fii_2023.zip,Versao,889,0,0.0,0,0
+inf_anual_fii_2023.zip,Data_Entrega,889,0,0.0,0,
+inf_anual_fii_2023.zip,texto,889,0,0.0,2,0
+inf_anual_fii_2023.zip,performance,889,0,0.0,850,0
+inf_anual_fii_2023.zip,multiplas_taxas,889,0,0.0,574,0
+inf_anual_fii_2023.zip,adm_texto,889,481,54.106,0,0
+inf_mensal_fii_2024.zip,CNPJ,11978,0,0.0,0,
+inf_mensal_fii_2024.zip,ISIN,11978,3489,29.128,0,
+inf_mensal_fii_2024.zip,Versao,11978,0,0.0,0,0
+inf_mensal_fii_2024.zip,Data_Entrega,11978,0,0.0,0,
+inf_mensal_fii_2024.zip,PATRIMÔNIO LÍQUIDO,11978,0,0.0,62,189
+inf_mensal_fii_2024.zip,VPA,11978,0,0.0,57,186
+inf_mensal_fii_2024.zip,NUM. COTISTAS,11978,23,0.192,61,0
+inf_mensal_fii_2024.zip,DY_CVM,11978,1063,8.875,5553,448
+inf_mensal_fii_2024.zip,RENTAB. PERÍODO,11978,0,0.0,288,5005
+inf_mensal_fii_2024.zip,despesa_adm,11978,0,0.0,563,65
+inf_mensal_fii_2024.zip,Cotas_Emitidas,11978,0,0.0,46,0
+inf_mensal_fii_2024.zip,Percentual_Amortizacao_Cotas_Mes,11978,3270,27.3,8513,27
+inf_trimestral_fii_2024.zip,CNPJ,4048,0,0.0,0,
+inf_trimestral_fii_2024.zip,ISIN,4048,1224,30.237,0,
+inf_trimestral_fii_2024.zip,Versao,4048,0,0.0,0,0
+inf_trimestral_fii_2024.zip,Data_Entrega,4048,0,0.0,0,
+inf_trimestral_fii_2024.zip,Taxa_Administracao_Contabil,4048,137,3.384,40,3847
+inf_trimestral_fii_2024.zip,Taxa_Desempenho_Contabil,4048,2192,54.15,1583,240
+inf_trimestral_fii_2024.zip,Rendimentos_Declarados,4048,0,0.0,1537,142
+inf_anual_fii_2024.zip,CNPJ,1033,0,0.0,0,
+inf_anual_fii_2024.zip,ISIN,1033,278,26.912,0,
+inf_anual_fii_2024.zip,Versao,1033,0,0.0,0,0
+inf_anual_fii_2024.zip,Data_Entrega,1033,0,0.0,0,
+inf_anual_fii_2024.zip,texto,1033,0,0.0,4,0
+inf_anual_fii_2024.zip,performance,1033,0,0.0,982,0
+inf_anual_fii_2024.zip,multiplas_taxas,1033,0,0.0,667,0
+inf_anual_fii_2024.zip,adm_texto,1033,564,54.598,0,0
+inf_mensal_fii_2025.zip,CNPJ,13692,0,0.0,0,
+inf_mensal_fii_2025.zip,ISIN,13692,3450,25.197,0,
+inf_mensal_fii_2025.zip,Versao,13692,0,0.0,0,0
+inf_mensal_fii_2025.zip,Data_Entrega,13692,0,0.0,0,
+inf_mensal_fii_2025.zip,PATRIMÔNIO LÍQUIDO,13692,28,0.204,63,188
+inf_mensal_fii_2025.zip,VPA,13692,28,0.204,64,188
+inf_mensal_fii_2025.zip,NUM. COTISTAS,13692,33,0.241,57,0
+inf_mensal_fii_2025.zip,DY_CVM,13692,806,5.887,7267,426
+inf_mensal_fii_2025.zip,RENTAB. PERÍODO,13692,28,0.204,846,4940
+inf_mensal_fii_2025.zip,despesa_adm,13692,28,0.204,650,103
+inf_mensal_fii_2025.zip,Cotas_Emitidas,13692,28,0.204,60,0
+inf_mensal_fii_2025.zip,Percentual_Amortizacao_Cotas_Mes,13692,2776,20.275,10673,34
+inf_trimestral_fii_2025.zip,CNPJ,4583,0,0.0,0,
+inf_trimestral_fii_2025.zip,ISIN,4583,1219,26.598,0,
+inf_trimestral_fii_2025.zip,Versao,4583,0,0.0,0,0
+inf_trimestral_fii_2025.zip,Data_Entrega,4583,0,0.0,0,
+inf_trimestral_fii_2025.zip,Taxa_Administracao_Contabil,4583,147,3.208,39,4382
+inf_trimestral_fii_2025.zip,Taxa_Desempenho_Contabil,4583,2302,50.229,2048,203
+inf_trimestral_fii_2025.zip,Rendimentos_Declarados,4583,1,0.022,1810,167
+inf_anual_fii_2025.zip,CNPJ,1168,0,0.0,0,
+inf_anual_fii_2025.zip,ISIN,1168,251,21.49,0,
+inf_anual_fii_2025.zip,Versao,1168,0,0.0,0,0
+inf_anual_fii_2025.zip,Data_Entrega,1168,0,0.0,0,
+inf_anual_fii_2025.zip,texto,1168,0,0.0,1,0
+inf_anual_fii_2025.zip,performance,1168,0,0.0,1089,0
+inf_anual_fii_2025.zip,multiplas_taxas,1168,0,0.0,752,0
+inf_anual_fii_2025.zip,adm_texto,1168,683,58.476,0,0
+inf_mensal_fii_2026.zip,CNPJ,14562,0,0.0,0,
+inf_mensal_fii_2026.zip,ISIN,14562,2951,20.265,0,
+inf_mensal_fii_2026.zip,Versao,14562,0,0.0,0,0
+inf_mensal_fii_2026.zip,Data_Entrega,14562,0,0.0,0,
+inf_mensal_fii_2026.zip,PATRIMÔNIO LÍQUIDO,14562,3,0.021,84,190
+inf_mensal_fii_2026.zip,VPA,14562,3,0.021,100,188
+inf_mensal_fii_2026.zip,NUM. COTISTAS,14562,26,0.179,61,0
+inf_mensal_fii_2026.zip,DY_CVM,14562,888,6.098,7923,764
+inf_mensal_fii_2026.zip,RENTAB. PERÍODO,14562,3,0.021,1387,5854
+inf_mensal_fii_2026.zip,despesa_adm,14562,4,0.027,774,118
+inf_mensal_fii_2026.zip,Cotas_Emitidas,14562,3,0.021,83,0
+inf_mensal_fii_2026.zip,Percentual_Amortizacao_Cotas_Mes,14562,1582,10.864,12700,32
+inf_trimestral_fii_2026.zip,CNPJ,3944,0,0.0,0,
+inf_trimestral_fii_2026.zip,ISIN,3944,829,21.019,0,
+inf_trimestral_fii_2026.zip,Versao,3944,0,0.0,0,0
+inf_trimestral_fii_2026.zip,Data_Entrega,3944,0,0.0,0,
+inf_trimestral_fii_2026.zip,Taxa_Administracao_Contabil,3944,104,2.637,65,3748
+inf_trimestral_fii_2026.zip,Taxa_Desempenho_Contabil,3944,1555,39.427,2175,172
+inf_trimestral_fii_2026.zip,Rendimentos_Declarados,3944,0,0.0,1466,146
+inf_anual_fii_2026.zip,CNPJ,416,0,0.0,0,
+inf_anual_fii_2026.zip,ISIN,416,68,16.346,0,
+inf_anual_fii_2026.zip,Versao,416,0,0.0,0,0
+inf_anual_fii_2026.zip,Data_Entrega,416,0,0.0,0,
+inf_anual_fii_2026.zip,texto,416,0,0.0,3,0
+inf_anual_fii_2026.zip,performance,416,0,0.0,404,0
+inf_anual_fii_2026.zip,multiplas_taxas,416,0,0.0,250,0
+inf_anual_fii_2026.zip,adm_texto,416,252,60.577,0,0
+inf_mensal_fiagro_202505.zip,CNPJ,3,0,0.0,0,
+inf_mensal_fiagro_202505.zip,ISIN,3,2,66.667,0,
+inf_mensal_fiagro_202505.zip,Versao,3,0,0.0,0,0
+inf_mensal_fiagro_202505.zip,Data_Entrega,3,0,0.0,0,
+inf_mensal_fiagro_202505.zip,PATRIMÔNIO LÍQUIDO,3,0,0.0,0,0
+inf_mensal_fiagro_202505.zip,VPA,3,0,0.0,0,0
+inf_mensal_fiagro_202505.zip,NUM. COTISTAS,3,0,0.0,0,0
+inf_mensal_fiagro_202505.zip,DY_CVM,3,0,0.0,3,0
+inf_mensal_fiagro_202505.zip,RENTAB. PERÍODO,3,0,0.0,1,1
+inf_mensal_fiagro_202505.zip,despesa_adm,3,0,0.0,2,0
+inf_mensal_fiagro_202505.zip,Cotas_Emitidas,3,0,0.0,0,0
+inf_mensal_fiagro_202505.zip,Percentual_Amortizacao_Cotas_Mes,3,0,0.0,3,0
+inf_mensal_fiagro_202506.zip,CNPJ,18,0,0.0,0,
+inf_mensal_fiagro_202506.zip,ISIN,18,7,38.889,0,
+inf_mensal_fiagro_202506.zip,Versao,18,0,0.0,0,0
+inf_mensal_fiagro_202506.zip,Data_Entrega,18,0,0.0,0,
+inf_mensal_fiagro_202506.zip,PATRIMÔNIO LÍQUIDO,18,0,0.0,1,0
+inf_mensal_fiagro_202506.zip,VPA,18,0,0.0,1,0
+inf_mensal_fiagro_202506.zip,NUM. COTISTAS,18,0,0.0,0,0
+inf_mensal_fiagro_202506.zip,DY_CVM,18,0,0.0,12,0
+inf_mensal_fiagro_202506.zip,RENTAB. PERÍODO,18,0,0.0,7,4
+inf_mensal_fiagro_202506.zip,despesa_adm,18,0,0.0,13,0
+inf_mensal_fiagro_202506.zip,Cotas_Emitidas,18,0,0.0,1,0
+inf_mensal_fiagro_202506.zip,Percentual_Amortizacao_Cotas_Mes,18,0,0.0,17,1
+inf_mensal_fiagro_202507.zip,CNPJ,26,0,0.0,0,
+inf_mensal_fiagro_202507.zip,ISIN,26,12,46.154,0,
+inf_mensal_fiagro_202507.zip,Versao,26,0,0.0,0,0
+inf_mensal_fiagro_202507.zip,Data_Entrega,26,0,0.0,0,
+inf_mensal_fiagro_202507.zip,PATRIMÔNIO LÍQUIDO,26,0,0.0,3,0
+inf_mensal_fiagro_202507.zip,VPA,26,0,0.0,3,0
+inf_mensal_fiagro_202507.zip,NUM. COTISTAS,26,0,0.0,0,0
+inf_mensal_fiagro_202507.zip,DY_CVM,26,0,0.0,19,0
+inf_mensal_fiagro_202507.zip,RENTAB. PERÍODO,26,0,0.0,9,6
+inf_mensal_fiagro_202507.zip,despesa_adm,26,0,0.0,19,0
+inf_mensal_fiagro_202507.zip,Cotas_Emitidas,26,0,0.0,3,0
+inf_mensal_fiagro_202507.zip,Percentual_Amortizacao_Cotas_Mes,26,0,0.0,22,1
+inf_mensal_fiagro_202508.zip,CNPJ,32,0,0.0,0,
+inf_mensal_fiagro_202508.zip,ISIN,32,14,43.75,0,
+inf_mensal_fiagro_202508.zip,Versao,32,0,0.0,0,0
+inf_mensal_fiagro_202508.zip,Data_Entrega,32,0,0.0,0,
+inf_mensal_fiagro_202508.zip,PATRIMÔNIO LÍQUIDO,32,0,0.0,0,0
+inf_mensal_fiagro_202508.zip,VPA,32,0,0.0,0,0
+inf_mensal_fiagro_202508.zip,NUM. COTISTAS,32,0,0.0,0,0
+inf_mensal_fiagro_202508.zip,DY_CVM,32,0,0.0,24,0
+inf_mensal_fiagro_202508.zip,RENTAB. PERÍODO,32,0,0.0,9,6
+inf_mensal_fiagro_202508.zip,despesa_adm,32,0,0.0,14,0
+inf_mensal_fiagro_202508.zip,Cotas_Emitidas,32,0,0.0,0,0
+inf_mensal_fiagro_202508.zip,Percentual_Amortizacao_Cotas_Mes,32,0,0.0,30,0
+inf_mensal_fiagro_202509.zip,CNPJ,125,0,0.0,0,
+inf_mensal_fiagro_202509.zip,ISIN,125,50,40.0,0,
+inf_mensal_fiagro_202509.zip,Versao,125,0,0.0,0,0
+inf_mensal_fiagro_202509.zip,Data_Entrega,125,0,0.0,0,
+inf_mensal_fiagro_202509.zip,PATRIMÔNIO LÍQUIDO,125,0,0.0,0,0
+inf_mensal_fiagro_202509.zip,VPA,125,0,0.0,0,0
+inf_mensal_fiagro_202509.zip,NUM. COTISTAS,125,0,0.0,1,0
+inf_mensal_fiagro_202509.zip,DY_CVM,125,0,0.0,104,0
+inf_mensal_fiagro_202509.zip,RENTAB. PERÍODO,125,0,0.0,31,37
+inf_mensal_fiagro_202509.zip,despesa_adm,125,0,0.0,33,0
+inf_mensal_fiagro_202509.zip,Cotas_Emitidas,125,0,0.0,0,0
+inf_mensal_fiagro_202509.zip,Percentual_Amortizacao_Cotas_Mes,125,0,0.0,119,0
+inf_mensal_fiagro_202510.zip,CNPJ,165,0,0.0,0,
+inf_mensal_fiagro_202510.zip,ISIN,165,74,44.848,0,
+inf_mensal_fiagro_202510.zip,Versao,165,0,0.0,0,0
+inf_mensal_fiagro_202510.zip,Data_Entrega,165,0,0.0,0,
+inf_mensal_fiagro_202510.zip,PATRIMÔNIO LÍQUIDO,165,8,4.848,0,2
+inf_mensal_fiagro_202510.zip,VPA,165,8,4.848,2,2
+inf_mensal_fiagro_202510.zip,NUM. COTISTAS,165,8,4.848,0,0
+inf_mensal_fiagro_202510.zip,DY_CVM,165,8,4.848,138,0
+inf_mensal_fiagro_202510.zip,RENTAB. PERÍODO,165,8,4.848,28,48
+inf_mensal_fiagro_202510.zip,despesa_adm,165,8,4.848,46,0
+inf_mensal_fiagro_202510.zip,Cotas_Emitidas,165,8,4.848,1,0
+inf_mensal_fiagro_202510.zip,Percentual_Amortizacao_Cotas_Mes,165,8,4.848,148,0
+inf_mensal_fiagro_202511.zip,CNPJ,181,0,0.0,0,
+inf_mensal_fiagro_202511.zip,ISIN,181,84,46.409,0,
+inf_mensal_fiagro_202511.zip,Versao,181,0,0.0,0,0
+inf_mensal_fiagro_202511.zip,Data_Entrega,181,0,0.0,0,
+inf_mensal_fiagro_202511.zip,PATRIMÔNIO LÍQUIDO,181,14,7.735,2,1
+inf_mensal_fiagro_202511.zip,VPA,181,14,7.735,4,1
+inf_mensal_fiagro_202511.zip,NUM. COTISTAS,181,14,7.735,0,0
+inf_mensal_fiagro_202511.zip,DY_CVM,181,14,7.735,145,0
+inf_mensal_fiagro_202511.zip,RENTAB. PERÍODO,181,14,7.735,36,48
+inf_mensal_fiagro_202511.zip,despesa_adm,181,14,7.735,51,0
+inf_mensal_fiagro_202511.zip,Cotas_Emitidas,181,14,7.735,3,0
+inf_mensal_fiagro_202511.zip,Percentual_Amortizacao_Cotas_Mes,181,14,7.735,159,0
+inf_mensal_fiagro_202512.zip,CNPJ,204,0,0.0,0,
+inf_mensal_fiagro_202512.zip,ISIN,204,91,44.608,0,
+inf_mensal_fiagro_202512.zip,Versao,204,0,0.0,0,0
+inf_mensal_fiagro_202512.zip,Data_Entrega,204,0,0.0,0,
+inf_mensal_fiagro_202512.zip,PATRIMÔNIO LÍQUIDO,204,2,0.98,2,1
+inf_mensal_fiagro_202512.zip,VPA,204,2,0.98,4,1
+inf_mensal_fiagro_202512.zip,NUM. COTISTAS,204,2,0.98,1,0
+inf_mensal_fiagro_202512.zip,DY_CVM,204,2,0.98,179,1
+inf_mensal_fiagro_202512.zip,RENTAB. PERÍODO,204,2,0.98,42,67
+inf_mensal_fiagro_202512.zip,despesa_adm,204,2,0.98,69,0
+inf_mensal_fiagro_202512.zip,Cotas_Emitidas,204,2,0.98,3,0
+inf_mensal_fiagro_202512.zip,Percentual_Amortizacao_Cotas_Mes,204,2,0.98,194,4
+inf_mensal_fiagro_202601.zip,CNPJ,211,0,0.0,0,
+inf_mensal_fiagro_202601.zip,ISIN,211,92,43.602,0,
+inf_mensal_fiagro_202601.zip,Versao,211,0,0.0,0,0
+inf_mensal_fiagro_202601.zip,Data_Entrega,211,0,0.0,0,
+inf_mensal_fiagro_202601.zip,PATRIMÔNIO LÍQUIDO,211,2,0.948,2,2
+inf_mensal_fiagro_202601.zip,VPA,211,2,0.948,4,2
+inf_mensal_fiagro_202601.zip,NUM. COTISTAS,211,2,0.948,1,0
+inf_mensal_fiagro_202601.zip,DY_CVM,211,2,0.948,182,0
+inf_mensal_fiagro_202601.zip,RENTAB. PERÍODO,211,2,0.948,44,68
+inf_mensal_fiagro_202601.zip,despesa_adm,211,2,0.948,71,2
+inf_mensal_fiagro_202601.zip,Cotas_Emitidas,211,2,0.948,2,0
+inf_mensal_fiagro_202601.zip,Percentual_Amortizacao_Cotas_Mes,211,2,0.948,203,5
+inf_mensal_fiagro_202602.zip,CNPJ,226,0,0.0,0,
+inf_mensal_fiagro_202602.zip,ISIN,226,104,46.018,0,
+inf_mensal_fiagro_202602.zip,Versao,226,0,0.0,0,0
+inf_mensal_fiagro_202602.zip,Data_Entrega,226,0,0.0,0,
+inf_mensal_fiagro_202602.zip,PATRIMÔNIO LÍQUIDO,226,0,0.0,2,2
+inf_mensal_fiagro_202602.zip,VPA,226,0,0.0,4,2
+inf_mensal_fiagro_202602.zip,NUM. COTISTAS,226,0,0.0,1,0
+inf_mensal_fiagro_202602.zip,DY_CVM,226,0,0.0,192,0
+inf_mensal_fiagro_202602.zip,RENTAB. PERÍODO,226,0,0.0,75,54
+inf_mensal_fiagro_202602.zip,despesa_adm,226,0,0.0,72,2
+inf_mensal_fiagro_202602.zip,Cotas_Emitidas,226,0,0.0,2,0
+inf_mensal_fiagro_202602.zip,Percentual_Amortizacao_Cotas_Mes,226,0,0.0,217,3
+inf_mensal_fiagro_202603.zip,CNPJ,241,0,0.0,0,
+inf_mensal_fiagro_202603.zip,ISIN,241,112,46.473,0,
+inf_mensal_fiagro_202603.zip,Versao,241,0,0.0,0,0
+inf_mensal_fiagro_202603.zip,Data_Entrega,241,0,0.0,0,
+inf_mensal_fiagro_202603.zip,PATRIMÔNIO LÍQUIDO,241,2,0.83,2,3
+inf_mensal_fiagro_202603.zip,VPA,241,2,0.83,4,3
+inf_mensal_fiagro_202603.zip,NUM. COTISTAS,241,2,0.83,1,0
+inf_mensal_fiagro_202603.zip,DY_CVM,241,2,0.83,197,0
+inf_mensal_fiagro_202603.zip,RENTAB. PERÍODO,241,2,0.83,65,51
+inf_mensal_fiagro_202603.zip,despesa_adm,241,2,0.83,75,3
+inf_mensal_fiagro_202603.zip,Cotas_Emitidas,241,2,0.83,2,0
+inf_mensal_fiagro_202603.zip,Percentual_Amortizacao_Cotas_Mes,241,2,0.83,227,7
+inf_mensal_fiagro_202604.zip,CNPJ,249,0,0.0,0,
+inf_mensal_fiagro_202604.zip,ISIN,249,118,47.39,0,
+inf_mensal_fiagro_202604.zip,Versao,249,0,0.0,0,0
+inf_mensal_fiagro_202604.zip,Data_Entrega,249,0,0.0,0,
+inf_mensal_fiagro_202604.zip,PATRIMÔNIO LÍQUIDO,249,2,0.803,2,3
+inf_mensal_fiagro_202604.zip,VPA,249,2,0.803,3,3
+inf_mensal_fiagro_202604.zip,NUM. COTISTAS,249,2,0.803,1,0
+inf_mensal_fiagro_202604.zip,DY_CVM,249,2,0.803,212,0
+inf_mensal_fiagro_202604.zip,RENTAB. PERÍODO,249,2,0.803,56,76
+inf_mensal_fiagro_202604.zip,despesa_adm,249,2,0.803,81,3
+inf_mensal_fiagro_202604.zip,Cotas_Emitidas,249,2,0.803,2,0
+inf_mensal_fiagro_202604.zip,Percentual_Amortizacao_Cotas_Mes,249,2,0.803,234,8
+inf_mensal_fiagro_202605.zip,CNPJ,262,0,0.0,0,
+inf_mensal_fiagro_202605.zip,ISIN,262,108,41.221,0,
+inf_mensal_fiagro_202605.zip,Versao,262,0,0.0,0,0
+inf_mensal_fiagro_202605.zip,Data_Entrega,262,0,0.0,0,
+inf_mensal_fiagro_202605.zip,PATRIMÔNIO LÍQUIDO,262,2,0.763,1,3
+inf_mensal_fiagro_202605.zip,VPA,262,2,0.763,3,3
+inf_mensal_fiagro_202605.zip,NUM. COTISTAS,262,2,0.763,1,0
+inf_mensal_fiagro_202605.zip,DY_CVM,262,2,0.763,215,0
+inf_mensal_fiagro_202605.zip,RENTAB. PERÍODO,262,2,0.763,18,82
+inf_mensal_fiagro_202605.zip,despesa_adm,262,2,0.763,94,3
+inf_mensal_fiagro_202605.zip,Cotas_Emitidas,262,2,0.763,2,0
+inf_mensal_fiagro_202605.zip,Percentual_Amortizacao_Cotas_Mes,262,2,0.763,242,15
+inf_mensal_fiagro_202606.zip,CNPJ,285,0,0.0,0,
+inf_mensal_fiagro_202606.zip,ISIN,285,117,41.053,0,
+inf_mensal_fiagro_202606.zip,Versao,285,0,0.0,0,0
+inf_mensal_fiagro_202606.zip,Data_Entrega,285,0,0.0,0,
+inf_mensal_fiagro_202606.zip,PATRIMÔNIO LÍQUIDO,285,4,1.404,1,3
+inf_mensal_fiagro_202606.zip,VPA,285,4,1.404,3,3
+inf_mensal_fiagro_202606.zip,NUM. COTISTAS,285,4,1.404,0,0
+inf_mensal_fiagro_202606.zip,DY_CVM,285,4,1.404,240,0
+inf_mensal_fiagro_202606.zip,RENTAB. PERÍODO,285,4,1.404,26,91
+inf_mensal_fiagro_202606.zip,despesa_adm,285,4,1.404,108,3
+inf_mensal_fiagro_202606.zip,Cotas_Emitidas,285,4,1.404,2,0
+inf_mensal_fiagro_202606.zip,Percentual_Amortizacao_Cotas_Mes,285,4,1.404,250,24
+inf_mensal_fiagro_202607.zip,CNPJ,292,0,0.0,0,
+inf_mensal_fiagro_202607.zip,ISIN,292,125,42.808,0,
+inf_mensal_fiagro_202607.zip,Versao,292,0,0.0,0,0
+inf_mensal_fiagro_202607.zip,Data_Entrega,292,0,0.0,0,
+inf_mensal_fiagro_202607.zip,PATRIMÔNIO LÍQUIDO,292,2,0.685,2,3
+inf_mensal_fiagro_202607.zip,VPA,292,2,0.685,5,2
+inf_mensal_fiagro_202607.zip,NUM. COTISTAS,292,2,0.685,2,0
+inf_mensal_fiagro_202607.zip,DY_CVM,292,2,0.685,246,0
+inf_mensal_fiagro_202607.zip,RENTAB. PERÍODO,292,2,0.685,12,105
+inf_mensal_fiagro_202607.zip,despesa_adm,292,2,0.685,109,2
+inf_mensal_fiagro_202607.zip,Cotas_Emitidas,292,2,0.685,4,0
+inf_mensal_fiagro_202607.zip,Percentual_Amortizacao_Cotas_Mes,292,2,0.685,266,20
+inf_mensal_fiagro_202608.zip,CNPJ,302,0,0.0,0,
+inf_mensal_fiagro_202608.zip,ISIN,302,129,42.715,0,
+inf_mensal_fiagro_202608.zip,Versao,302,0,0.0,0,0
+inf_mensal_fiagro_202608.zip,Data_Entrega,302,0,0.0,0,
+inf_mensal_fiagro_202608.zip,PATRIMÔNIO LÍQUIDO,302,2,0.662,3,2
+inf_mensal_fiagro_202608.zip,VPA,302,2,0.662,6,2
+inf_mensal_fiagro_202608.zip,NUM. COTISTAS,302,2,0.662,2,0
+inf_mensal_fiagro_202608.zip,DY_CVM,302,2,0.662,254,0
+inf_mensal_fiagro_202608.zip,RENTAB. PERÍODO,302,2,0.662,26,99
+inf_mensal_fiagro_202608.zip,despesa_adm,302,2,0.662,115,2
+inf_mensal_fiagro_202608.zip,Cotas_Emitidas,302,2,0.662,5,0
+inf_mensal_fiagro_202608.zip,Percentual_Amortizacao_Cotas_Mes,302,2,0.662,275,21
+inf_mensal_fiagro_202609.zip,CNPJ,312,0,0.0,0,
+inf_mensal_fiagro_202609.zip,ISIN,312,121,38.782,0,
+inf_mensal_fiagro_202609.zip,Versao,312,0,0.0,0,0
+inf_mensal_fiagro_202609.zip,Data_Entrega,312,0,0.0,0,
+inf_mensal_fiagro_202609.zip,PATRIMÔNIO LÍQUIDO,312,4,1.282,6,3
+inf_mensal_fiagro_202609.zip,VPA,312,4,1.282,12,2
+inf_mensal_fiagro_202609.zip,NUM. COTISTAS,312,4,1.282,5,0
+inf_mensal_fiagro_202609.zip,DY_CVM,312,4,1.282,260,0
+inf_mensal_fiagro_202609.zip,RENTAB. PERÍODO,312,4,1.282,24,101
+inf_mensal_fiagro_202609.zip,despesa_adm,312,4,1.282,120,2
+inf_mensal_fiagro_202609.zip,Cotas_Emitidas,312,4,1.282,11,0
+inf_mensal_fiagro_202609.zip,Percentual_Amortizacao_Cotas_Mes,312,4,1.282,284,19
+inf_mensal_fiagro_202610.zip,CNPJ,320,0,0.0,0,
+inf_mensal_fiagro_202610.zip,ISIN,320,123,38.438,0,
+inf_mensal_fiagro_202610.zip,Versao,320,0,0.0,0,0
+inf_mensal_fiagro_202610.zip,Data_Entrega,320,0,0.0,0,
+inf_mensal_fiagro_202610.zip,PATRIMÔNIO LÍQUIDO,320,4,1.25,6,3
+inf_mensal_fiagro_202610.zip,VPA,320,4,1.25,13,2
+inf_mensal_fiagro_202610.zip,NUM. COTISTAS,320,4,1.25,5,0
+inf_mensal_fiagro_202610.zip,DY_CVM,320,4,1.25,270,0
+inf_mensal_fiagro_202610.zip,RENTAB. PERÍODO,320,4,1.25,28,106
+inf_mensal_fiagro_202610.zip,despesa_adm,320,4,1.25,123,3
+inf_mensal_fiagro_202610.zip,Cotas_Emitidas,320,4,1.25,11,0
+inf_mensal_fiagro_202610.zip,Percentual_Amortizacao_Cotas_Mes,320,4,1.25,293,13
+inf_mensal_fiagro_202611.zip,CNPJ,331,0,0.0,0,
+inf_mensal_fiagro_202611.zip,ISIN,331,125,37.764,0,
+inf_mensal_fiagro_202611.zip,Versao,331,0,0.0,0,0
+inf_mensal_fiagro_202611.zip,Data_Entrega,331,0,0.0,0,
+inf_mensal_fiagro_202611.zip,PATRIMÔNIO LÍQUIDO,331,4,1.208,6,3
+inf_mensal_fiagro_202611.zip,VPA,331,4,1.208,13,2
+inf_mensal_fiagro_202611.zip,NUM. COTISTAS,331,4,1.208,5,0
+inf_mensal_fiagro_202611.zip,DY_CVM,331,4,1.208,275,0
+inf_mensal_fiagro_202611.zip,RENTAB. PERÍODO,331,4,1.208,33,96
+inf_mensal_fiagro_202611.zip,despesa_adm,331,4,1.208,130,2
+inf_mensal_fiagro_202611.zip,Cotas_Emitidas,331,4,1.208,11,0
+inf_mensal_fiagro_202611.zip,Percentual_Amortizacao_Cotas_Mes,331,4,1.208,299,15
