@@ -19,8 +19,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
+from src.ml_metrics import MIN_WINDOWS
+
 HORIZON_DAYS_DEFAULT = 30
-MIN_VALID_WINDOWS_DEFAULT = 1
+MIN_VALID_WINDOWS_DEFAULT = MIN_WINDOWS
 TARGET_VALID_WINDOWS_DEFAULT = 5
 
 
@@ -216,6 +218,7 @@ def build_ml_confidence_summary(
     horizon_days: int = HORIZON_DAYS_DEFAULT,
     min_valid_windows: int = MIN_VALID_WINDOWS_DEFAULT,
     target_valid_windows: int = TARGET_VALID_WINDOWS_DEFAULT,
+    as_of: str | None = None,
 ) -> dict[str, Any]:
     """Monta resumo de maturidade e confiabilidade para o dashboard.
 
@@ -224,6 +227,10 @@ def build_ml_confidence_summary(
     """
     performance_records = performance_records or []
     dates = load_snapshot_dates(docs_data_dir)
+    if as_of:
+        # O corte restringe documentos existentes. Exportar para um diretório
+        # vazio ainda não constitui um snapshot observado.
+        dates = [d for d in dates if d <= as_of]
     maturity = _maturity_from_dates(dates, horizon_days=horizon_days)
 
     per_model: list[dict[str, Any]] = []

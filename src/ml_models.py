@@ -34,7 +34,8 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from src.ml_horizons import prediction_horizons, predictions_for_horizon
+from src.ml_horizons import prediction_horizons
+from src.ml_metrics import MODEL_SCORE_COLUMNS, summarize, windows
 
 logger = logging.getLogger(__name__)
 
@@ -42,17 +43,6 @@ DEFAULT_HORIZON = 7
 MIN_TRAIN_ROWS = 20
 MIN_TRAIN_DATES = 1
 TOP_N_PERFORMANCE = 20
-
-MODEL_SCORE_COLUMNS = {
-    "score_top": "Score Top",
-    "score_ridge": "Ridge",
-    "score_random_forest": "Random Forest",
-    "score_extra_trees": "Extra Trees",
-    "score_xgboost": "XGBoost",
-    "score_lightgbm": "LightGBM",
-    "score_catboost": "CatBoost",
-    "score_ensemble": "Ensemble",
-}
 
 OPTIONAL_IMPORT_ERRORS: dict[str, str] = {}
 
@@ -238,7 +228,7 @@ def _feature_columns(df: pd.DataFrame, spec: AssetSpec, target_col: str) -> list
         "Tipo",
         "Status",
     }
-    excluded_prefixes = ("Retorno_Futuro_", "Preco_Futuro_", "Data_Futura_")
+    excluded_prefixes = ("Retorno_Futuro_", "Preco_Futuro_", "Data_Futura_", "ML_")
 
     numeric_cols = []
     for col in df.columns:
@@ -355,10 +345,13 @@ def _train_predict_models(df: pd.DataFrame, spec: AssetSpec, horizon: int) -> pd
         latest_base["motivo_status"] = "Datas de realização dos targets ausentes; treino suspenso."
         return latest_base.drop(columns=["_source_index"], errors="ignore")
 
+    realized = pd.to_datetime(data[future_date_col], errors="coerce")
+    days = (realized - data[spec.date_col]).dt.days
     train = data[
         data[spec.date_col].lt(latest_date)
-        & pd.to_numeric(data[target_col], errors="coerce").notna()
-        & pd.to_datetime(data[future_date_col], errors="coerce").le(latest_date)
+        & np.isfinite(pd.to_numeric(data[target_col], errors="coerce"))
+        & days.between(horizon, horizon + 6)
+        & realized.le(latest_date)
     ].copy()
 
     train_dates = train[spec.date_col].dt.normalize().nunique() if not train.empty else 0
@@ -441,94 +434,10 @@ def _append_predictions(new_predictions: pd.DataFrame, path: str) -> pd.DataFram
 
 
 def _performance_for_predictions(pred: pd.DataFrame, dataset: pd.DataFrame, spec: AssetSpec, horizon: int) -> pd.DataFrame:
-    target_col = f"Retorno_Futuro_{horizon}d"
-    if pred.empty or dataset.empty or target_col not in dataset.columns:
-        return pd.DataFrame()
-
-    target = dataset[[spec.date_col, spec.ticker_col, target_col]].copy()
-    target["Data_Execucao"] = pd.to_datetime(target[spec.date_col], errors="coerce").dt.strftime("%Y-%m-%d")
-    target["Ticker"] = _normalize_ticker(target[spec.ticker_col])
-    target[target_col] = pd.to_numeric(target[target_col], errors="coerce")
-    target = target.dropna(subset=["Data_Execucao", "Ticker", target_col])
-    if target.empty:
-        return pd.DataFrame()
-
-    base = predictions_for_horizon(pred, horizon)
-    base["Data_Execucao"] = pd.to_datetime(base["Data_Execucao"], errors="coerce").dt.strftime("%Y-%m-%d")
-    base["Ticker"] = _normalize_ticker(base["Ticker"])
-    merged = base.merge(target[["Data_Execucao", "Ticker", target_col]], on=["Data_Execucao", "Ticker"], how="inner")
-    if merged.empty:
-        return pd.DataFrame()
-
-    rows = []
-    baseline_returns = {}
-
-    for model_col, model_name in MODEL_SCORE_COLUMNS.items():
-        if model_col not in merged.columns:
-            continue
-        model_data = merged[pd.to_numeric(merged[model_col], errors="coerce").notna()].copy()
-        if model_data.empty:
-            continue
-
-        top_returns = []
-        hit_rates = []
-        ic_values = []
-        valid_windows = 0
-
-        for date, group in model_data.groupby("Data_Execucao"):
-            group = group.copy()
-            if len(group) < 5:
-                continue
-            valid_windows += 1
-            group["_score"] = pd.to_numeric(group[model_col], errors="coerce")
-            group["_target"] = pd.to_numeric(group[target_col], errors="coerce")
-            top = group.sort_values("_score", ascending=False).head(TOP_N_PERFORMANCE)
-            top_return = top["_target"].mean()
-            top_returns.append(top_return)
-            hit_rates.append((top["_target"] > 0).mean())
-            ic = group[["_score", "_target"]].corr(method="spearman").iloc[0, 1]
-            if pd.notna(ic):
-                ic_values.append(ic)
-            if model_col == "score_top":
-                baseline_returns[date] = top_return
-
-        if valid_windows == 0:
-            continue
-
-        retorno_medio = float(np.nanmean(top_returns)) if top_returns else np.nan
-        hit_rate = float(np.nanmean(hit_rates)) if hit_rates else np.nan
-        spearman_ic = float(np.nanmean(ic_values)) if ic_values else np.nan
-
-        alpha = np.nan
-        if model_col != "score_top" and baseline_returns:
-            diffs = []
-            for date, group in model_data.groupby("Data_Execucao"):
-                if date not in baseline_returns or len(group) < 5:
-                    continue
-                group = group.copy()
-                group["_score"] = pd.to_numeric(group[model_col], errors="coerce")
-                top = group.sort_values("_score", ascending=False).head(TOP_N_PERFORMANCE)
-                diffs.append(top[target_col].mean() - baseline_returns[date])
-            if diffs:
-                alpha = float(np.nanmean(diffs))
-        elif model_col == "score_top":
-            alpha = 0.0
-
-        rows.append(
-            {
-                "Tipo": spec.tipo,
-                "Modelo": model_name,
-                "Horizonte": f"{horizon}d",
-                "Janelas_Validas": int(valid_windows),
-                "Retorno_Medio_Top20": retorno_medio,
-                "Hit_Rate_Top20": hit_rate,
-                "Spearman_IC": spearman_ic,
-                "Alpha_vs_Score_Top": alpha,
-                "Status": "Ativo" if valid_windows >= 1 else "Aquecendo",
-            }
-        )
-
-    return pd.DataFrame(rows)
+    rows, _ = windows(pred, dataset, spec.tipo, spec.ticker_col, horizon, TOP_N_PERFORMANCE,
+                      as_of=pd.Timestamp(dataset[spec.date_col].max()).date().isoformat()
+                      if not dataset.empty and spec.date_col in dataset else None)
+    return summarize(rows)
 
 
 def _warmup_performance_rows(tipo: str, horizon: int) -> pd.DataFrame:

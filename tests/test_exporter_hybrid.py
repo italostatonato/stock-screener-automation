@@ -46,7 +46,7 @@ def test_build_hybrid_portfolio_aplica_pesos_e_contribuicoes():
     assert result["ativos"]["fiis_top20"]["peso_por_ativo_pct"] == pytest.approx(15.0)
 
 
-def test_build_hybrid_portfolio_rebalanceia_pesos_em_cada_periodo():
+def test_build_hybrid_portfolio_preserva_quantidades_entre_aportes():
     three_dates = ["2026-01-02", "2026-01-09", "2026-01-16"]
 
     def records(values):
@@ -72,11 +72,11 @@ def test_build_hybrid_portfolio_rebalanceia_pesos_em_cada_periodo():
         top_fiis=pd.DataFrame({"FUNDOS": ["XPTO11"]}),
     )
 
-    # +3% na primeira semana e -3% sobre o novo patrimônio na segunda.
-    assert result["serie"][-1]["valor"] == pytest.approx(99.91)
+    # 30% da variação acumulada de -1%, sem venda no meio da janela.
+    assert result["serie"][-1]["valor"] == pytest.approx(99.70)
     action = next(item for item in result["componentes"] if item["chave"] == "acoes_top20")
-    assert action["contribuicao_pct"] == pytest.approx(-0.09)
-    assert action["contribuicao_serie"][-1]["valor"] == pytest.approx(-0.09)
+    assert action["contribuicao_pct"] == pytest.approx(-0.30)
+    assert action["contribuicao_serie"][-1]["valor"] == pytest.approx(-0.30)
 
 
 def test_build_hybrid_portfolio_exige_ivvb11():

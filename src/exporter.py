@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 from src.ml_confidence import add_confidence_to_performance_records, build_ml_confidence_summary
-from src.ml_horizons import prediction_horizons, predictions_for_horizon
+from src.ml_horizons import prediction_horizons
+from src import ml_metrics
 from src.scorer import score_breakdown_acao, score_breakdown_fii
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,7 @@ HYBRID_PORTFOLIO_WEIGHTS = {
     "ivvb11": 0.20,
 }
 
-ML_MIN_VALID_WINDOWS = 3
+ML_MIN_VALID_WINDOWS = ml_metrics.MIN_WINDOWS
 ML_MAX_ABS_EXPECTED_RETURN = 0.50
 DASHBOARD_KPI_HISTORY_FILENAME = "kpi-history.json"
 
@@ -851,12 +852,9 @@ def _build_hybrid_portfolio(
 ) -> dict:
     """Monta a Carteira Híbrida Equilibrada e suas contribuições.
 
-    Os quatro componentes são rebaseados na primeira data em que todos têm
-    observação. Em cada novo snapshot das carteiras Top 20, os pesos-alvo são
-    reaplicados antes de medir o intervalo seguinte. Assim, mudanças semanais
-    na seleção de ações e FIIs entram dinamicamente no desempenho. O CDI usa
-    o último acumulado conhecido até cada composição, inclusive quando a
-    observação da segunda-feira ainda não está disponível, sem projetar juros.
+    Pesos iniciais por bloco, sem novos aportes ou vendas para corrigir pesos.
+    A rotação ocorre somente dentro dos Top 20. A série legada de componentes
+    preserva a data de divulgação do CDI. O painel usa os intervalos estritos.
     """
     component_records = {
         "acoes_top20": acoes_series,
@@ -877,12 +875,12 @@ def _build_hybrid_portfolio(
         "nome": "Carteira Híbrida Equilibrada",
         "pesos": HYBRID_PORTFOLIO_WEIGHTS,
         "metodologia": (
-            "Pesos-alvo reaplicados a cada nova composição registrada; sem custos "
+            "Alocação inicial sem vendas entre blocos, sem custos "
             "e impostos; séries Top 20 baseadas em preços, sem reinvestir proventos. "
             "Na ausência de CDI na data da composição, mantém-se o último "
             "acumulado disponível, sem estimar juros após essa referência."
         ),
-        "rebalanceamento": "A cada nova composição das carteiras Top 20",
+        "rebalanceamento": "Trimestral com dinheiro novo e proventos. Curva sem aportes adicionais.",
     }
     if missing:
         return {
@@ -935,10 +933,7 @@ def _build_hybrid_portfolio(
         reference = raw_series["cdi"].index.asof(pd.Timestamp(record["data"]))
         record["data_referencia"] = reference.strftime("%Y-%m-%d")
 
-    # Rebalanceamento dinâmico: em cada intervalo, o retorno de cada bloco é
-    # aplicado novamente ao seu peso-alvo. Isso evita que uma alta passada faça
-    # o bloco "derivar" de peso nas semanas seguintes.
-    hybrid_value = 100.0
+    # Um aporte no início. Composição dos blocos muda, quantidades dos blocos não.
     contribution_values = {key: 0.0 for key in HYBRID_PORTFOLIO_WEIGHTS}
     hybrid_series = [{"data": portfolio_dates[0].strftime("%Y-%m-%d"), "valor": 100.0}]
     contribution_series = {
@@ -946,12 +941,11 @@ def _build_hybrid_portfolio(
         for key in HYBRID_PORTFOLIO_WEIGHTS
     }
     for idx in range(1, len(portfolio_dates)):
-        previous_value = hybrid_value
         for key, weight in HYBRID_PORTFOLIO_WEIGHTS.items():
-            start_value = float(aligned[key][idx - 1]["valor"])
+            start_value = float(aligned[key][0]["valor"])
             end_value = float(aligned[key][idx]["valor"])
             period_return = end_value / start_value - 1.0
-            contribution_values[key] += previous_value * weight * period_return
+            contribution_values[key] = 100 * weight * period_return
 
         hybrid_value = 100.0 + sum(contribution_values.values())
         date_text = portfolio_dates[idx].strftime("%Y-%m-%d")
@@ -1278,7 +1272,13 @@ def _performance_records(path: str) -> list:
     if df.empty:
         return []
 
-    preferred_order = ["Score Top", "Ridge", "Random Forest", "Extra Trees", "XGBoost", "LightGBM", "CatBoost", "Ensemble"]
+    return _ordered_performance(df)
+
+
+def _ordered_performance(df: pd.DataFrame) -> list:
+    if df.empty:
+        return []
+    preferred_order = list(ml_metrics.MODEL_SCORE_COLUMNS.values())
     if "Modelo" in df.columns:
         df["_modelo_ordem"] = df["Modelo"].apply(lambda x: preferred_order.index(x) if x in preferred_order else 999)
     else:
@@ -1289,7 +1289,7 @@ def _performance_records(path: str) -> list:
         df = df.sort_values(sort_cols)
 
     cols = [
-        "Tipo", "Modelo", "Horizonte", "Janelas_Validas", "Retorno_Medio_Top20",
+        "Tipo", "Modelo", "Horizonte", "Janelas_Validas", "Janelas_Alpha", "Retorno_Medio_Top20",
         "Hit_Rate_Top20", "Spearman_IC", "Alpha_vs_Score_Top", "Confiabilidade_Pct", "Nivel_Confiabilidade", "Status",
     ]
     existing = [c for c in cols if c in df.columns]
@@ -1384,89 +1384,16 @@ def _mark_immature_ml_performance(performance_records: list) -> list:
     return marked
 
 
-_ML_HISTORY_SCORE_COLUMNS = {
-    "score_top": "Score Top",
-    "score_ridge": "Ridge",
-    "score_random_forest": "Random Forest",
-    "score_extra_trees": "Extra Trees",
-    "score_xgboost": "XGBoost",
-    "score_lightgbm": "LightGBM",
-    "score_catboost": "CatBoost",
-    "score_ensemble": "Ensemble",
-}
+def _ml_windows(ml_dir, file_suffix, ticker_col, as_of):
+    return ml_metrics.windows(
+        _load_parquet_safe(os.path.join(ml_dir, f"model_predictions_{file_suffix}.parquet")),
+        _load_parquet_safe(os.path.join(ml_dir, f"dataset_{file_suffix}.parquet")),
+        "ACAO" if file_suffix == "acoes" else "FII", ticker_col, as_of=as_of,
+    )
 
 
 def _ml_champion_portfolios(ml_dir: str, file_suffix: str, ticker_col: str, as_of: str) -> dict:
-    """Compare fixed Top 20 selections on the same fully observed 7-day windows."""
-    if not as_of:
-        return {}
-    predictions = _load_parquet_safe(os.path.join(ml_dir, f"model_predictions_{file_suffix}.parquet"))
-    dataset = _load_parquet_safe(os.path.join(ml_dir, f"dataset_{file_suffix}.parquet"))
-    return_col, result_col = "Retorno_Futuro_7d", "Data_Futura_7d"
-    if not {"Data_Execucao", "Ticker", "score_top"}.issubset(predictions):
-        return {}
-    if not {"Data_Execucao", ticker_col, return_col, result_col}.issubset(dataset):
-        return {}
-
-    predicted = predictions_for_horizon(predictions, 7).copy()
-    actual = dataset[["Data_Execucao", ticker_col, return_col, result_col]].rename(columns={ticker_col: "Ticker"})
-    for frame in (predicted, actual):
-        frame["Data_Execucao"] = pd.to_datetime(frame["Data_Execucao"], errors="coerce").dt.strftime("%Y-%m-%d")
-        frame["Ticker"] = frame["Ticker"].astype("string").str.strip().str.upper()
-    actual[result_col] = pd.to_datetime(actual[result_col], errors="coerce").dt.strftime("%Y-%m-%d")
-    actual[return_col] = pd.to_numeric(actual[return_col], errors="coerce")
-    actual = actual.dropna(subset=["Data_Execucao", "Ticker"]).drop_duplicates(["Data_Execucao", "Ticker"], keep="last")
-    predicted = predicted.dropna(subset=["Data_Execucao", "Ticker"])
-    predicted = predicted[predicted["Data_Execucao"].le(as_of) & predicted["Ticker"].ne("")]
-    samples = predicted.drop_duplicates(["Data_Execucao", "Ticker"], keep="last").merge(
-        actual, on=["Data_Execucao", "Ticker"], how="left"
-    )
-    current = {}
-    realized = {name: {} for name in _ML_HISTORY_SCORE_COLUMNS.values()}
-    for reference_date, group in samples.groupby("Data_Execucao", sort=True):
-        expected = (date.fromisoformat(reference_date) + timedelta(days=7)).isoformat()
-        for column, model in _ML_HISTORY_SCORE_COLUMNS.items():
-            if column not in group:
-                continue
-            scores = pd.to_numeric(group[column], errors="coerce")
-            top = (group.assign(_score=scores).loc[np.isfinite(scores)]
-                   .sort_values(["_score", "Ticker"], ascending=[False, True]).head(20))
-            if len(top) < 20:
-                continue
-            assets = [{"ticker": row.Ticker, "score": round(float(score), 2)}
-                      for row, score in zip(top.itertuples(), top["_score"])]
-            if reference_date == as_of:
-                current[model] = {"data_previsao": reference_date, "ativos": assets}
-            result_dates = top[result_col]
-            returns = top[return_col]
-            if result_dates.isna().any() or result_dates.nunique() != 1 or not np.isfinite(returns).all():
-                continue
-            result_date = result_dates.iloc[0]
-            if not expected <= result_date <= as_of:
-                continue
-            realized[model][reference_date, result_date] = {
-                "data_previsao": reference_date, "data_resultado": result_date, "retorno": float(returns.mean()),
-                "ativos": [dict(asset, retorno=float(value)) for asset, value in zip(assets, returns)],
-            }
-
-    baseline = realized["Score Top"]
-    candidates = {model: windows for model, windows in realized.items() if model != "Score Top"
-                  and len(windows.keys() & baseline.keys()) >= ML_MIN_VALID_WINDOWS}
-    if not candidates:
-        return {}
-    common = sorted(set(baseline).intersection(*candidates.values()))
-    if len(common) < ML_MIN_VALID_WINDOWS:
-        return {}
-    alphas = {model: float(np.median([windows[window]["retorno"] - baseline[window]["retorno"]
-                                    for window in common])) for model, windows in candidates.items()}
-    champion = min(alphas, key=lambda model: (-alphas[model], model))
-    latest = common[-1]
-    result = realized[champion][latest]
-    return {
-        "modelo": champion, "janelas_validas": len(common), "alpha_mediano": alphas[champion],
-        "atual": current.get(champion),
-        "realizada": dict(result, retorno_score_top=baseline[latest]["retorno"]),
-    }
+    return ml_metrics.champion(*_ml_windows(ml_dir, file_suffix, ticker_col, as_of), as_of)
 
 
 def _model_performance_history_records(
@@ -1477,100 +1404,11 @@ def _model_performance_history_records(
     horizon: int = 7,
     top_n: int = 20,
 ) -> list:
-    """Calcula a performance realizada de cada modelo por data de previsão.
-
-    Diferentemente de ``model_performance.parquet``, que guarda um resumo
-    agregado, esta série preserva cada janela temporal. Assim o dashboard pode
-    mostrar a evolução real dos modelos sem inferir retornos ainda não
-    observados nem compor janelas sobrepostas como se fossem uma carteira.
-    """
-    predictions = _load_parquet_safe(predictions_path)
-    dataset = _load_parquet_safe(dataset_path)
-    target_col = f"Retorno_Futuro_{horizon}d"
-    result_date_col = f"Data_Futura_{horizon}d"
-
-    required_predictions = {"Data_Execucao", "Ticker", "score_top"}
-    required_dataset = {"Data_Execucao", ticker_col, target_col}
-    if (
-        predictions.empty
-        or dataset.empty
-        or not required_predictions.issubset(predictions.columns)
-        or not required_dataset.issubset(dataset.columns)
-    ):
-        return []
-
-    pred = predictions_for_horizon(predictions, horizon)
-    pred["Data_Referencia"] = pd.to_datetime(pred["Data_Execucao"], errors="coerce").dt.strftime("%Y-%m-%d")
-    pred["Ticker"] = pred["Ticker"].astype("string").str.strip().str.upper()
-
-    target_cols = ["Data_Execucao", ticker_col, target_col]
-    if result_date_col in dataset.columns:
-        target_cols.append(result_date_col)
-    target = dataset[target_cols].copy()
-    target["Data_Referencia"] = pd.to_datetime(target["Data_Execucao"], errors="coerce").dt.strftime("%Y-%m-%d")
-    target["Ticker"] = target[ticker_col].astype("string").str.strip().str.upper()
-    target[target_col] = pd.to_numeric(target[target_col], errors="coerce")
-    target = target.dropna(subset=["Data_Referencia", "Ticker", target_col])
-    target = target.drop_duplicates(["Data_Referencia", "Ticker"], keep="last")
-
-    merge_cols = ["Data_Referencia", "Ticker", target_col]
-    if result_date_col in target.columns:
-        merge_cols.append(result_date_col)
-    merged = pred.merge(target[merge_cols], on=["Data_Referencia", "Ticker"], how="inner")
-    if merged.empty:
-        return []
-
-    records = []
-    for reference_date, group in merged.groupby("Data_Referencia", sort=True):
-        date_rows = []
-        baseline_return = None
-
-        for score_col, model_name in _ML_HISTORY_SCORE_COLUMNS.items():
-            if score_col not in group.columns:
-                continue
-            model_data = group.copy()
-            model_data["_score"] = pd.to_numeric(model_data[score_col], errors="coerce")
-            model_data["_target"] = pd.to_numeric(model_data[target_col], errors="coerce")
-            model_data = model_data.dropna(subset=["_score", "_target"])
-            if len(model_data) < 5:
-                continue
-
-            top = model_data.sort_values("_score", ascending=False).head(top_n)
-            realized_return = float(top["_target"].mean())
-            if model_name == "Score Top":
-                baseline_return = realized_return
-
-            result_date = None
-            if result_date_col in top.columns:
-                dates = pd.to_datetime(top[result_date_col], errors="coerce").dropna()
-                if not dates.empty:
-                    result_date = dates.max().strftime("%Y-%m-%d")
-
-            ic = model_data[["_score", "_target"]].corr(method="spearman").iloc[0, 1]
-            date_rows.append({
-                "Data_Referencia": reference_date,
-                "Data_Resultado": result_date,
-                "Tipo": tipo,
-                "Modelo": model_name,
-                "Horizonte": f"{horizon}d",
-                "Ativos_Avaliados": int(len(model_data)),
-                "Ativos_Top20": int(len(top)),
-                "Retorno_Top20": realized_return,
-                "Hit_Rate_Top20": float((top["_target"] > 0).mean()),
-                "Spearman_IC": float(ic) if pd.notna(ic) else None,
-                "Alpha_vs_Score_Top": 0.0 if model_name == "Score Top" else None,
-            })
-
-        if baseline_return is not None:
-            for row in date_rows:
-                if row["Modelo"] != "Score Top":
-                    row["Alpha_vs_Score_Top"] = row["Retorno_Top20"] - baseline_return
-        records.extend(date_rows)
-
-    records.sort(key=lambda row: (row["Data_Referencia"], row["Modelo"]))
-    return [{key: _safe(value) for key, value in row.items()} for row in records]
-
-
+    records, _ = ml_metrics.windows(
+        _load_parquet_safe(predictions_path), _load_parquet_safe(dataset_path),
+        tipo, ticker_col, horizon, top_n,
+    )
+    return ml_metrics.history(records)
 
 
 def _baseline_ml_records_from_current(
@@ -1674,29 +1512,23 @@ def _calc_modelos_ml(top_fiis: pd.DataFrame = None, top_acoes: pd.DataFrame = No
             top_n=50,
         )
 
-    performance = _performance_records(os.path.join(ml_dir, "model_performance.parquet"))
+    windows = {
+        "acoes": _ml_windows(ml_dir, "acoes", "Ação", data_hoje),
+        "fiis": _ml_windows(ml_dir, "fiis", "FUNDOS", data_hoje),
+    }
+    all_records = windows["acoes"][0] + windows["fiis"][0]
+    performance = _ordered_performance(ml_metrics.summarize(all_records))
     confidence = build_ml_confidence_summary(
         performance_records=performance,
         docs_data_dir=dashboard_dir,
+        as_of=data_hoje,
         horizon_days=7,
     )
     performance = add_confidence_to_performance_records(performance, confidence)
     performance = _mark_immature_ml_performance(performance)
     acoes = _apply_ml_prediction_guardrails(acoes, performance)
     fiis = _apply_ml_prediction_guardrails(fiis, performance)
-    performance_history = _model_performance_history_records(
-        os.path.join(ml_dir, "model_predictions_acoes.parquet"),
-        os.path.join(ml_dir, "dataset_acoes.parquet"),
-        tipo="ACAO",
-        ticker_col="Ação",
-        horizon=7,
-    ) + _model_performance_history_records(
-        os.path.join(ml_dir, "model_predictions_fiis.parquet"),
-        os.path.join(ml_dir, "dataset_fiis.parquet"),
-        tipo="FII",
-        ticker_col="FUNDOS",
-        horizon=7,
-    )
+    performance_history = ml_metrics.history(all_records)
 
     statuses = [r.get("status_modelos") for r in acoes + fiis if r.get("status_modelos")]
     if any(str(s).lower() == "ativo" for s in statuses):
@@ -1712,6 +1544,7 @@ def _calc_modelos_ml(top_fiis: pd.DataFrame = None, top_acoes: pd.DataFrame = No
         "status": status,
         "horizonte_principal": "7d",
         "horizonte_estrategico": "30d",
+        "auditoria": ml_metrics.AUDIT.copy(),
         "confiabilidade": confidence,
         "ranking": {
             "acoes": acoes,
@@ -1720,8 +1553,7 @@ def _calc_modelos_ml(top_fiis: pd.DataFrame = None, top_acoes: pd.DataFrame = No
         "performance": performance,
         "performance_historica": performance_history,
         "carteiras_campeas": {
-            "acoes": _ml_champion_portfolios(ml_dir, "acoes", "Ação", data_hoje),
-            "fiis": _ml_champion_portfolios(ml_dir, "fiis", "FUNDOS", data_hoje),
+            key: ml_metrics.champion(*value, data_hoje) for key, value in windows.items()
         },
         "guardrails": {
             "min_janelas_validas_projecao": ML_MIN_VALID_WINDOWS,
@@ -1810,7 +1642,9 @@ def export_dashboard_json(
     from src.benchmark import benchmarks_to_json
 
     benchmarks_json = benchmarks_to_json(benchmarks)
+    from src.portfolio_intervals import observed_intervals
     carteira_vs = _calc_carteira_vs_benchmarks(top_fiis, top_acoes, benchmarks, data_hoje, data_dir=data_dir)
+    carteira_vs["intervalos_observados"] = observed_intervals(data_dir, str(data_hoje)[:10])
 
     payload = {
         "data": data_hoje,

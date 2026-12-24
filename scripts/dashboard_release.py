@@ -83,6 +83,9 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
             for filename, digest in expected.get("history_sha256", {}).items():
                 if snapshot_digest(fetch(f"{data_url}/historico/{filename}")) != digest:
                     raise ValueError(f"histórico publicado divergente em {filename}")
+            for filename, digest in expected.get("audit_sha256", {}).items():
+                if snapshot_digest(fetch(f"{data_url}/{filename}")) != digest:
+                    raise ValueError(f"auditoria divergente em {filename}")
         except (OSError, ValueError) as exc:
             errors.append(f"{origin}: {exc}")
     return errors
@@ -147,6 +150,12 @@ def main() -> int:
         if args.command == "prepare":
             marker = {"commit": args.commit, "snapshot": day.isoformat(), "snapshot_sha256": snapshot_digest(payload)}
             marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}
+            if (args.data_dir / "historico/retornos.json").exists():
+                paths = ["historico/retornos.json", "historico/indices.json",
+                         "historico/observados.json", "ml-audit/index.json", "ml-audit/2026-12-21.json"]
+                marker["audit_sha256"] = {
+                    name: snapshot_digest(json.loads((args.data_dir / name).read_bytes())) for name in paths
+                }
             (args.data_dir / MARKER).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
         print(f"Snapshot validado: {day}.")
         return 0

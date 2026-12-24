@@ -100,6 +100,86 @@ test('tick scale spans constant, negative and fractional observations',()=>{
     assert.ok(ticks[0]<=min&&ticks.at(-1)>=max);
   }
 });
+
+const trialWeek=(top='TEST3',cut=50)=>({
+  top:Array.from({length:20},(_,i)=>[i?'TEST'+(100+i):top,cut+19-i]),
+  dy:28,pisos:45,universo:97,elegiveis:23,sensibilidade:19
+});
+const simulated={schema:1,tipo:'SIMULACAO_RETROSPECTIVA',
+  acoes:{'2026-11-02':trialWeek(),'2026-11-09':trialWeek('ALFA4',55),'2026-11-23':trialWeek('TEST3',47)},
+  fiis:{'2026-11-02':trialWeek('TEST11',60)}};
+
+test('recorrência usa só o Top 20 válido da classe até a data de consulta',()=>{
+  const partial=api.simulationWindow(simulated,'acoes','2026-11-16');
+  const summary=api.simulationSummary(partial);
+  assert.equal(summary.total,2);
+  const rec=summary.rows.find(row=>row.ticker==='TEST3');
+  assert.equal(rec.aparicoes,1);assert.equal(rec.score_medio,69);
+  assert.equal(rec.ultima_aparicao,'2026-11-02');
+  assert.equal(rec.ultimo_corte,50);
+  const history=api.simulationPoints(api.simulationWindow(simulated,'acoes'),'test3');
+  assert.deepEqual(history.map(p=>p.value),[69,null,null,66]);
+  assert.deepEqual(history.map(p=>p.cutoff),[50,55,null,47]);
+  assert.deepEqual(history.map(p=>p.margin),[19,null,null,19]);
+  assert.equal(api.simulationPoints(api.simulationWindow(simulated,'fiis'),'TEST3')[0].value,null);
+  const csv=api.seriesCsv(history,'acao','TEST3');
+  assert.deepEqual(csv[2].slice(4,9),['Fora do Top 20','','','55,0','']);
+  assert.deepEqual(csv[3].slice(4,9),['Sem ranking','','','','']);
+  assert.ok(api.summaryCsv({acoes:summary}).slice(1).every(row=>row[0]===simulated.tipo&&row[3]==='2026-11-09'));
+});
+
+test('schema de coletas, nota nula, ranking invertido e ticker duplicado não viram simulação',async()=>{
+  const dataset=structuredClone(simulated);
+  const dates=Object.keys(dataset.acoes);
+  dataset.acoes[dates[0]].top[0][1]=null;
+  dataset.acoes[dates[1]].top.reverse();
+  dataset.acoes[dates[2]].top[1][0]='TEST3';
+  assert.equal(api.simulationSummary(api.simulationWindow(dataset,'acoes')).total,0);
+  const wrong={...dataset,tipo:'RECALCULO_COLETA'};
+  assert.deepEqual(api.simulationWindow(wrong,'acoes'),[]);
+  let calls=0;
+  const fetch=async()=>({ok:true,json:async()=>++calls===1?wrong:simulated});
+  await assert.rejects(api.loadSimulation(fetch),/Origem/);
+  assert.equal(await api.loadSimulation(fetch),simulated);
+  assert.equal(await api.loadSimulation(fetch),simulated);
+  assert.equal(calls,2);
+});
+
+test('ficha simulada abre na aparição, deixa lacuna, mostra eixos e mantém o preço observado separado',async()=>{
+  const document=new E();document.body=new E();
+  document.createElement=document.createElementNS=(...args)=>Object.assign(new E(),{tag:args.at(-1)});
+  const window={addEventListener(){},innerWidth:320};
+  vm.runInNewContext(fs.readFileSync(assetPath,'utf8'),{window,document,setTimeout,clearTimeout,Intl});
+  const calls=[],saved=[];
+  const state={data:{data:'2026-11-23',...snap(200,.12,81)},allDates:['2026-11-23']};
+  const {dialog,open}=window.PsycheAssetDetails.setup(state,{
+    fetch:async url=>{calls.push(url);return {ok:true,json:async()=>simulated};},
+    downloadCsv:(name,rows)=>saved.push(rows)});
+  const src=new E();src.dataset.assetOrigin='simulacao';
+  open({type:'acao',ticker:'TEST3',src},null,src);
+  await new Promise(resolve=>setImmediate(resolve));
+  function find(node,pred){return pred(node)?node:node.children.map(child=>find(child,pred)).find(Boolean);}
+  const trial=find(dialog,n=>n.className==='asset-trial');
+  const observed=find(dialog,n=>n.className==='asset-observed');
+  assert.equal(observed.hidden,true);
+  assert.deepEqual(calls,['data/historico/simulacao.json']);
+  assert.match(trial.allText().join(' '),/3 semanas válidas.*Score \(pontos\).*Semana simulada/);
+  assert.doesNotMatch(trial.allText().join(' '),/R\$|Companhia de Teste/);
+  assert.match(find(trial,n=>n.attrs.class==='asset-main-line').attrs.d,/^M[^L]+M/);
+  assert.ok(find(trial,n=>n.attrs.class==='asset-value-labels').children.length>0);
+  const picker=find(trial,n=>n.tag==='select'), reading=find(trial,n=>n.tag==='output');
+  assert.equal(picker.value,'2026-11-23');
+  assert.match(reading.textContent,/66 · Corte 47.*Posição #1.*28 de 45/);
+  picker.value='2026-11-09';picker.handlers.change();
+  assert.match(reading.textContent,/Fora do Top 20.*Corte 55/);
+  find(trial,n=>n.textContent==='Baixar CSV do gráfico').handlers.click();
+  assert.equal(saved[0][2][6],'');
+  find(dialog,n=>n.dataset.assetOrigin==='coletas').handlers.click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(trial.hidden,true);assert.equal(observed.hidden,false);
+  assert.match(observed.allText().join(' '),/Companhia de Teste.*200,00/);
+  assert.equal(1,calls.length);
+});
 test('ficha do Radar renderiza eixos, corte e margem com seletor de data',async()=>{
   const document=new E();document.body=new E();
   document.createElement=document.createElementNS=(...args)=>Object.assign(new E(),{tag:args.at(-1)});
