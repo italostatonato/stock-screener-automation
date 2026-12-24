@@ -1,6 +1,6 @@
 # Até onde é possível estender o Radar Semanal?
 
-**Resultado mais recente · [proventos por instrumento e teste do DY](PROVENTOS.md).** Com os filtros e o score atuais, a simulação retrospectiva preenche vinte posições sem interrupção desde 05/02/2018 nos fundos e 13/09/2021 nas ações até 21/12/2026. Ainda faltam cobertura, versões datadas e direitos de uso para publicar a reconstrução. Ver as evidências [da B3](PROV_B3.md), [dos emissores](PROV_RI.md) e [do Fundos.NET](FNET.md).
+**Resultado mais recente · [quem ficou sem DY e quanto foi recuperado](LACUNAS.md).** Com os filtros e o score atuais, a simulação retrospectiva preenche vinte posições sem interrupção desde 06/11/2017 nos fundos e 23/08/2021 nas ações até 21/12/2026. Com verificações adicionais, o maior intervalo comum vai de 04/10/2021 a 07/12/2026. Persistem lacunas, revisões posteriores e direitos de uso pendentes. Ver o [piloto de proventos](PROVENTOS.md) e as evidências [da B3](PROV_B3.md), [dos emissores](PROV_RI.md) e [do Fundos.NET](FNET.md).
 
 O [levantamento anterior dos indicadores](INDICADORES.md) mede disponibilidade antes da incorporação desses eventos, sem exigir paridade de posições. A análise a seguir trata da questão separada de preservar integralmente a série anterior.
 

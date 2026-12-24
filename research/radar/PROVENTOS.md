@@ -1,5 +1,7 @@
 # Até onde os proventos públicos permitem recalcular o DY?
 
+**Etapa anterior à [auditoria das lacunas por ativo](LACUNAS.md).** As tabelas desta página preservam os números de controle antes de complementar os DY ausentes. O relatório seguinte compara as duas rodadas e separa ausência documentada de pagamento, evidência de direito e falta de dados.
+
 **Parecer de 23/12/2026 · usar a combinação para pesquisa e manter a coleta vigente.** Encontrei uma fonte em lote que muda a viabilidade do piloto, o [G20 Dados na revisão testada](https://github.com/iorb07-ica/g20-dados/tree/3cc81410b036e1f8ae5420eecf5521eedbd767a4). Com cotações locais, documentos primários e identificação dos instrumentos, já é possível simular vinte posições em todas as semanas desde **05/02/2018 nos FIIs** e **13/09/2021 nas ações** até 21/12/2026. Os filtros, pesos e desempates são os do projeto. A composição pode mudar, como permite a revisão.
 
 Esses marcos medem capacidade de seleção com dados revistos. **Nenhuma das classes tem data certificada para publicação como histórico conhecido à época.** A principal fragilidade é quem ficou de fora. Faltam pagamentos, empresas encerradas, versões originais e autorização comprovada para o uso no site. A cobertura abaixo é condicional ao painel reconstruído, já menor que o mercado. Há outros indicadores estimados no [inventário anterior](INDICADORES.md).
