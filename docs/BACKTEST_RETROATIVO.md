@@ -19,9 +19,11 @@ foi realmente tomada no passado.
 
 Além desses conjuntos, o **histórico recalculado com a regra de 07/12/2026** aplica a regra dessa revisão às coletas arquivadas. Não é um histórico de decisões nem um backtest de retorno.
 
-## Histórico recalculado de ações
+## Histórico recalculado de ações e FIIs
 
-A [série pública](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) reúne 64 de 74 datas auditadas, de 21/06 a 07/12/2026, com pelo menos uma data em cada uma de 26 semanas. Em 20 datas a ordem coincidiu com a publicada. Em 44, mudou. Dez lacunas não têm ranking. Preços sem ajuste e liquidez da B3, além de estimativas parciais de dividend yield das lacunas, são complementos de pesquisa, não entradas da série pública. Não houve backfill homologado desde janeiro de 2025.
+A [página pública](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) distingue duas séries para análise de classificação. Em 21/12/2026 havia 65 coletas recalculadas de ações e 69 de fundos. A automação semanal acrescenta as novas coletas. As versões conflitantes de 24/06 em ações e 23/06 em FIIs ficam fora da consulta corrente. O CSV anterior de ações permanece disponível para auditoria.
+
+A simulação retrospectiva usa informações revistas, alguns indicadores estimados e cobertura parcial do DY. Vai de 23/08/2021 nas ações e 06/11/2017 nos FIIs até 21/12/2026. Essa série é inadequada para afirmar que as carteiras eram conhecidas ou poderiam ter sido executadas na época. Não é incorporada às curvas de retorno.
 
 A origem das coletas mudou no período. A série indica a fonte de cada data. As coletas futuras têm [arquivo bruto criptografado](../RAW_ARCHIVE.md). Não extrapole desempenho a partir da quantidade de datas: o motor de retorno exige preços e premissas próprios.
 

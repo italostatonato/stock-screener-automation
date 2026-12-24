@@ -22,7 +22,7 @@ origem falhar. A aba visível verifica a versão a cada 60 segundos e pode
 recarregar automaticamente; isso não altera a coleta semanal. Consulte [Site e visitantes](https://github.com/italostatonato/stock-screener-automation/wiki/Site)
 para saber como o contador funciona e como o site é atualizado.
 
-- [Histórico recalculado de ações](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html).
+- [Histórico recalculado de ações e FIIs](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html).
 
 ## Funcionamento atual
 
@@ -32,7 +32,7 @@ para saber como o contador funciona e como o site é atualizado.
   Ações são deduplicadas por empresa. Não há seleção por quartis.
 - Dashboard com carteira híbrida configurável, cinco perfis e simulador de aporte.
 - Arquivo bruto criptografado, lake observado e saídas Parquet, Excel e JSON por data.
-- Histórico recalculado de Ações BR separado da série observada: 64 datas, seletor e CSV.
+- Histórico recalculado de ações e FIIs com coletas arquivadas e simulação histórica separadas, gráfico de corte e CSV.
 - Pesquisa point-in-time de FIIs em uma camada separada.
 - ML em modo sombra: mínimo de uma janela para confiança, meta de cinco e
   três janelas para liberar projeções dentro dos limites de exibição.

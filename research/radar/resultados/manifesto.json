@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "publicavel": false,
+  "hashes": {
+    "src/scorer.py": "8b2b5d7e11d600a1332074acd87e22fbed9d380166e9f0f6ebf4d04400c3cc94",
+    "src/filters.py": "4284d911c5db68097468d8e75efb37ee0665f3f1d58370fcf47ab348bf4bb674",
+    "src/cleaner.py": "6215afec67177f92bd100eb2626e99116d831a8ae73302f7ed35f8232b6d294f",
+    "config.yaml": "b8e0062ef9bf1802d88852a86efffe75b529ce68eb2998ac1298dd6c44fe3242",
+    "research/radar/replay.py": "20eb17fd79395af16593e902bb829da436a82362e7d261570901b80f9d72cff2",
+    "docs/data/historico-recalculado-acoes.csv": "96b100cd879264bfe819afbf97d3d9ec7a20478264d2aeb64c01781b4ef61440",
+    "research/radar/acoes.py": "c76c9bb19e7e3ba5aa65556c09a54556238bbc07dd579cbde036124e4c2471d3",
+    "research/radar/b3.py": "20046a1590675bd84d7592642eec6a35abc73a64f882abaaa4f58298f6e318b8",
+    "research/radar/fiis.py": "81fb89028016eee9e6a234879057f326c8a46a7d3f5971aa44393f1af61055bf",
+    ".radar-cache/b3/painel.parquet": "a65ba80136a53fe801b2eff4e067dcecaf25a64f783c45b4f4b506fe796d4ea4",
+    ".radar-cache/fiis/painel.parquet": "5ae83dc6a6c8367cf121cfae8f8d5d274d9580db4f51c0bfee66289bfe37ff3c",
+    ".radar-cache/acoes/candidatos.parquet": "2958707ae8db3ca1d51c13bc5949515915c98e9f33b0bee48315af44806ca18c"
+  },
+  "inicio": "0000",
+  "fim": "9999",
+  "ordem_fatores": {
+    "acoes": [
+      "Dividend Yield",
+      "Pre\u00e7o/VPA",
+      "EV/EBITDA",
+      "Margem L\u00edquida",
+      "ROInvC",
+      "RPL",
+      "Volume Di\u00e1rio M\u00e9dio (3 meses)"
+    ],
+    "fiis": [
+      "DY (12M) M\u00c9DIA",
+      "P/VP",
+      "LIQUIDEZ DI\u00c1RIA (R$)",
+      "PATRIM\u00d4NIO L\u00cdQUIDO",
+      "RENTAB. PER\u00cdODO",
+      "TAX. ADMINISTRA\u00c7\u00c3O",
+      "TAX. PERFORMANCE"
+    ]
+  },
+  "natureza": "RECALCULO_COLETA e SIMULACAO_RETROSPECTIVA"
+}

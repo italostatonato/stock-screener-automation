@@ -12,6 +12,11 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.ranking_history import FILES, check_release
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "docs" / "data"
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
 ORIGINS = (
@@ -75,6 +80,9 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
             payload = fetch(f"{data_url}/{snapshot}.json")
             if snapshot_digest(payload) != expected["snapshot_sha256"]:
                 raise ValueError(f"conteúdo publicado de {snapshot} diverge do arquivo local")
+            for filename, digest in expected.get("history_sha256", {}).items():
+                if snapshot_digest(fetch(f"{data_url}/historico/{filename}")) != digest:
+                    raise ValueError(f"histórico publicado divergente em {filename}")
         except (OSError, ValueError) as exc:
             errors.append(f"{origin}: {exc}")
     return errors
@@ -135,8 +143,10 @@ def main() -> int:
             minimum = monday(started.astimezone(TIMEZONE).date())
         if minimum is not None and day < minimum:
             raise ValueError(f"Snapshot {day} anterior à data esperada {minimum}.")
+        histories = check_release(args.data_dir, payload)
         if args.command == "prepare":
             marker = {"commit": args.commit, "snapshot": day.isoformat(), "snapshot_sha256": snapshot_digest(payload)}
+            marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}
             (args.data_dir / MARKER).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
         print(f"Snapshot validado: {day}.")
         return 0

@@ -1,0 +1,169 @@
+{
+  "auditoria_jcp": {
+    "grupos": 3536,
+    "historico": {
+      "JRS CAP PROPRIO": 4740,
+      "REST CAP DIN": 41
+    },
+    "iguais": 3253,
+    "pares": 3433,
+    "recente": {
+      "DIVIDENDO": 591,
+      "JRS CAP PROPRIO": 640,
+      "JUROS RF": 3,
+      "RENDIMENTO": 29,
+      "REST CAP DIN": 10
+    }
+  },
+  "coir": "1dbc267affb1e693a290d351fd3441872bbc60d3",
+  "hash_conteudo": "f60f1f6d572dc44e46630ee9155264cbbb923e1839e850ed3a8c0d4d4d77332e",
+  "hash_mapa": "41622e3499b2b7766e9a1fd0484ea16127188ec6341b088515699f3455a4d125",
+  "inventario": {
+    "acao": {
+      "arquivos": 613,
+      "avisos_falhos": 0,
+      "avisos_ignorados": 0,
+      "capital": {
+        "BONIFICACAO": 217,
+        "CIS RED CAP": 115,
+        "CIS RED CAP QTD": 4,
+        "DESDOBRAMENTO": 176,
+        "GRUPAMENTO": 263,
+        "INCORPORACAO": 28,
+        "RESG TOTAL RV": 16,
+        "REST CAP ACOES": 7
+      },
+      "eventos": 22266,
+      "fontes": {
+        "b3": 8324,
+        "b3+brapi": 12769,
+        "b3+dadosdemercado": 1108,
+        "b3+playinvest": 29,
+        "brapi": 36
+      },
+      "sem_aprovacao": 216,
+      "sem_lancamentos": 52,
+      "sem_pagamento": 6897,
+      "tipos": {
+        "DIV": 10949,
+        "JCP": 10788,
+        "REND": 440,
+        "REST CAP DIN": 89
+      }
+    },
+    "fiagro": {
+      "arquivos": 43,
+      "avisos_falhos": 0,
+      "avisos_ignorados": 116,
+      "capital": {
+        "DESDOBRAMENTO": 5,
+        "GRUPAMENTO": 1,
+        "RESG TOTAL RV": 1
+      },
+      "eventos": 1947,
+      "fontes": {
+        "b3": 556,
+        "brapi": 71,
+        "fundosnet": 1320
+      },
+      "sem_aprovacao": 1391,
+      "sem_lancamentos": 0,
+      "sem_pagamento": 0,
+      "tipos": {
+        "AMORT": 39,
+        "REND": 1908
+      }
+    },
+    "fii": {
+      "arquivos": 468,
+      "avisos_falhos": 15,
+      "avisos_ignorados": 2570,
+      "capital": {
+        "BONIFICACAO": 2,
+        "CIS RED CAP QTD": 1,
+        "DESDOBRAMENTO": 66,
+        "GRUPAMENTO": 20,
+        "INCORPORACAO": 1,
+        "RESG TOTAL RV": 14
+      },
+      "eventos": 24914,
+      "fontes": {
+        "b3": 4856,
+        "brapi": 834,
+        "fundosnet": 19224
+      },
+      "sem_aprovacao": 20058,
+      "sem_lancamentos": 5,
+      "sem_pagamento": 0,
+      "tipos": {
+        "AMORT": 814,
+        "DIV": 1,
+        "REND": 24099
+      }
+    },
+    "fiinfra": {
+      "arquivos": 39,
+      "avisos_falhos": 0,
+      "avisos_ignorados": 8,
+      "capital": {
+        "DESDOBRAMENTO": 3,
+        "RESG TOTAL RV": 1
+      },
+      "eventos": 593,
+      "fontes": {
+        "b3": 478,
+        "fundosnet": 115
+      },
+      "sem_aprovacao": 115,
+      "sem_lancamentos": 0,
+      "sem_pagamento": 0,
+      "tipos": {
+        "AMORT": 99,
+        "REND": 494
+      }
+    }
+  },
+  "natureza": "SIMULACAO_RETROSPECTIVA",
+  "primeira_semana": {
+    "acoes": {
+      "combinado": {
+        "dy": 100,
+        "elegiveis": 13,
+        "pares": 196
+      },
+      "isolado": {
+        "dy": 96,
+        "elegiveis": 11,
+        "pares": 196
+      }
+    },
+    "fiis": {
+      "combinado": {
+        "dy": 29,
+        "elegiveis": 22,
+        "pares": 91
+      },
+      "isolado": {
+        "dy": 13,
+        "elegiveis": 9,
+        "pares": 91
+      }
+    }
+  },
+  "publicavel": false,
+  "sha256": {
+    ".radar-cache/acoes/candidatos.parquet": "2958707ae8db3ca1d51c13bc5949515915c98e9f33b0bee48315af44806ca18c",
+    ".radar-cache/b3/painel.parquet": "a65ba80136a53fe801b2eff4e067dcecaf25a64f783c45b4f4b506fe796d4ea4",
+    ".radar-cache/b3/prices.parquet": "3a4b28e8901f449c5db4a5ad0cd14fb9bfa6e7f6bf5188b6cd1293109dd3815d",
+    ".radar-cache/disponibilidade/acoes.parquet": "90b9fb93942b78dfab3ae416b6fc0e947cf1602856b8fdf0cc38de6071423430",
+    ".radar-cache/disponibilidade/fiis.parquet": "9884701b874180d94a563aa73d2a3e4af8c05ff1126901496accd7649d47edb2",
+    ".radar-cache/fiis/painel.parquet": "5ae83dc6a6c8367cf121cfae8f8d5d274d9580db4f51c0bfee66289bfe37ff3c",
+    ".radar-cache/proventos/proventos_b3.csv": "9fad05a4a79faa3a7d2e3c4606f49f8347c52f611361256b4aeea6354cbaf482",
+    ".radar-cache/proventos/proventos_historico_b3.csv": "6244ff679b9b97e64dd0e551e52d6991cc518aecd4a6eba7af9e6433a5dff839",
+    "config.yaml": "b8e0062ef9bf1802d88852a86efffe75b529ce68eb2998ac1298dd6c44fe3242",
+    "src/filters.py": "4284d911c5db68097468d8e75efb37ee0665f3f1d58370fcf47ab348bf4bb674",
+    "src/scorer.py": "8b2b5d7e11d600a1332074acd87e22fbed9d380166e9f0f6ebf4d04400c3cc94"
+  },
+  "versao": "3cc81410b036e1f8ae5420eecf5521eedbd767a4",
+  "zip": "https://codeload.github.com/iorb07-ica/g20-dados/zip/3cc81410b036e1f8ae5420eecf5521eedbd767a4"
+}

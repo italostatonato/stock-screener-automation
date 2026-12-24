@@ -1,0 +1,72 @@
+{
+  "publicavel": false,
+  "sha256": "127ee07acbc077a1781b9ad71b3f64f9ede86401e4ed0c33befa9a190e2ed628",
+  "avisos": [
+    {
+      "id_fnet": 8636,
+      "ticker": "MFII11",
+      "isin_confere": true,
+      "REND": "ausente"
+    },
+    {
+      "id_fnet": 8636,
+      "ticker": "MFII17",
+      "isin_confere": false
+    },
+    {
+      "id_fnet": 20809,
+      "ticker": "PLRI11",
+      "isin_confere": true,
+      "REND": "igual",
+      "AMORT": "igual"
+    },
+    {
+      "id_fnet": 40936,
+      "ticker": "BCFF13",
+      "isin_confere": false
+    },
+    {
+      "id_fnet": 79055,
+      "ticker": "SPTW11",
+      "isin_confere": true,
+      "REND": "igual",
+      "AMORT": "igual"
+    },
+    {
+      "id_fnet": 98426,
+      "ticker": "MXRF11",
+      "isin_confere": true,
+      "REND": "igual"
+    },
+    {
+      "id_fnet": 1272107,
+      "ticker": "HGLG11",
+      "isin_confere": true,
+      "REND": "igual"
+    }
+  ],
+  "retificacoes": [
+    {
+      "ticker": "VRTA11",
+      "id_fnet": 52924,
+      "retificacao": "2019-07-04",
+      "data_com": "2019-06-28",
+      "valor_corrigido": "igual",
+      "aprovado": null
+    },
+    {
+      "ticker": "BTWR11",
+      "id_fnet": 1245864,
+      "retificacao": "2026-07-13",
+      "data_com": "2026-06-30",
+      "valor_corrigido": "igual",
+      "aprovado": "2026-06-30"
+    }
+  ],
+  "liquidacao_bcff11": {
+    "id_caixa": 798886,
+    "id_fator": 802825,
+    "eventos": 0,
+    "caixa": "igual"
+  }
+}

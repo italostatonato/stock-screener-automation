@@ -15,6 +15,7 @@ venv/
 *.egg-info/
 .pytest_cache/
 .test-tmp/
+.radar-cache/
 
 # Credenciais
 .env

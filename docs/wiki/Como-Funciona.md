@@ -68,7 +68,7 @@ Treino e previsão ainda acontecem juntos, em 7d no pipeline e no rebuild.
 Previsões são identificadas por horizonte e o treino exige targets realizados
 até a data prevista. Leia [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
 
-O histórico retroativo é separado da execução semanal. A página de **histórico recalculado de Ações BR** publica uma série estática construída com a regra de dezembro e as entradas arquivadas de 64 datas. Ela não alimenta o lake, as curvas ou o ML.
+A página de histórico recalculado lê duas séries de ações e FIIs em `docs/data/historico/`. A execução semanal atualiza apenas `coletas.json` depois das verificações de qualidade. A simulação retrospectiva em `simulacao.json` é gerada separadamente em ambiente de pesquisa. Nenhuma das séries alimenta o lake, as curvas ou o ML.
 
 Outros caminhos de pesquisa:
 
