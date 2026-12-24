@@ -95,6 +95,20 @@ Comparei [25 datas de ações](resultados/proventos_paridade_acoes.csv) a partir
 
 Em 21/12, com os mesmos códigos, as ações passaram de 87 a 58 elegíveis, com corte de 65,5 para 58,5 e 15 nomes em comum. Nos fundos foram 149 a 144 elegíveis, corte de 63,4 para 63,2 e oito nomes em comum. Com apenas o DY substituído e pares válidos, o efeito médio sobre a composição é pequeno. Excluir as lacunas facilita o teste e muda os percentis. A comparação integral mostra o impacto conjunto de cadastro, datas, preços, demais indicadores e cobertura.
 
+### Validação pelo ponto de entrada e efeito no site
+
+Em 21/12/2026 executei o [mesmo main()](../../main.py) em diretórios temporários, primeiro com os universos observados completos e depois com as [duas variantes sobre códigos comuns](dry_run_dy.py). Nas variantes usei exatamente as mesmas 294 ações e 253 cotas e alterei só as colunas de DY usadas para seleção, incluindo os nulos. Cada execução passou pela limpeza, score, filtros, histórico, Excel, lake, JSON e controles de qualidade. A ordem e as notas das 40 posições e os 17 KPIs corresponderam ao controle esperado de cada execução. Nos dois ensaios sobre códigos comuns, a referência é o recálculo direto com as funções de produção. É um teste de integração. Os dados de rede, a data e os indicadores foram congelados, sem envio, treinamento de modelos ou backtest online.
+
+| Métrica na interseção | Captura | Trocar o DY do ranking |
+|---|---:|---:|
+| DY médio das ações selecionadas | 9,33% | 9,67% |
+| Score médio das ações selecionadas | 71,94 | 70,30 |
+| DY mensal médio dos FIIs selecionados | 1,29% | 1,32% |
+| Score médio dos FIIs selecionados | 67,735 | 66,82 |
+| DY mensal médio dos FIIs do universo comum | 4,39% | 4,39% |
+
+[Todos os KPIs](resultados/proventos_kpis.csv). O [exportador](../../src/exporter.py) calcula o cartão de FIIs com `DIVIDEND YIELD` mensal. O seletor usa `DY (12M) MÉDIA`. O cartão da carteira mudou porque dois fundos mudaram. O mensal de cada fundo permaneceu o da captura. Para o site histórico ainda é preciso reconstruir o mensal e o acumulado de cada competência, conferir a unidade dos valores extremos e validar os gráficos separadamente. Não preencher o cartão mensal com a média usada na nota.
+
 ### Hipóteses testadas, sem mudar a regra
 
 No recorte comum havia 4.298 pares de DY utilizáveis em 6.369 nas ações e 11.504 em 16.146 nos FIIs. Sem arredondamento, a tolerância de 1e−8 na razão produziu dois e zero acertos. Abaixo usei quatro casas na fração, equivalentes a duas no percentual exibido. Os erros são médias absolutas ponderadas pela quantidade de pares das datas. [Código das hipóteses](hipoteses_dy.py) e [242 resultados](resultados/proventos_hipoteses.csv).
@@ -120,6 +134,8 @@ python -m research.radar.disponibilidade
 python -m research.radar.proventos --download
 python -m research.radar.hipoteses_dy
 python -m research.radar.naturezas_dy
+python -m research.radar.dry_run
+python -m research.radar.dry_run_dy
 python -m pytest tests/ -q
 node --test tests/*.test.cjs
 ```

@@ -15,11 +15,14 @@ from scripts.dashboard_release import latest_snapshot
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def dry_run(date):
+def dry_run(date, *, experiment=None):
     snapshot = ROOT / "data/lake/snapshots" / date
     old = json.loads((ROOT / f"docs/data/{date}.json").read_bytes())
+    expected = old if experiment is None else experiment["expected"]
 
     def load(prefix):
+        if experiment is not None:
+            return experiment["inputs"][prefix].copy()
         frame = pd.read_parquet(snapshot / (prefix + "_universe.parquet"))
         return frame.drop(columns=["Score", "Status", "Data_Execucao"])
 
@@ -58,10 +61,10 @@ def dry_run(date):
         for cls, key in (("acoes", "Ação"), ("fiis", "FUNDOS")):
             def ordered(data):
                 return [(r[key], r["score"]) for r in data[cls]]
-            if ordered(payload) != ordered(old):
+            if ordered(payload) != ordered(expected):
                 raise ValueError(f"Diferença no ranking de {cls}")
-        if set(payload["kpis"]) != set(old["kpis"]) or any(
-            not np.isclose(val, old["kpis"][k], rtol=0, atol=1e-8)
+        if set(payload["kpis"]) != set(expected["kpis"]) or any(
+            not np.isclose(val, expected["kpis"][k], rtol=0, atol=1e-8)
             for k, val in payload["kpis"].items()
         ):
             raise ValueError("KPI divergente")
@@ -69,6 +72,7 @@ def dry_run(date):
             if len([s for s in book.sheet_names if "Base Completa" in s]) != 2:
                 raise ValueError("Planilha incompleta")
         print(date, "Excel, lake, JSON, dois rankings e", len(payload["kpis"]), "KPIs conferidos")
+        return payload["kpis"]
 
 
 if __name__ == "__main__":
