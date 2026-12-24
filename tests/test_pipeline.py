@@ -8,6 +8,10 @@ import main as pipeline
 
 @pytest.fixture
 def stages(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    history = tmp_path / "docs/data/historico"
+    history.mkdir(parents=True)
+    (history / "coletas.json").write_text("{}", encoding="utf8")
     cfg = {
         "paths": {name: str(tmp_path / name) for name in (
             "data_dir", "old_dir", "output_dir", "logs_dir", "local_input_file"
@@ -29,7 +33,7 @@ def stages(monkeypatch, tmp_path):
         "setup_logging", "update_history", "append_historical_data",
         "save_portfolio_snapshot", "save_lake_snapshot",
         "rebuild_legacy_tables_from_lake", "build_all_datasets", "run_ml_pipeline",
-        "save_snapshot", "format_workbook", "export_dashboard_json", "deliver_excel",
+        "save_snapshot", "format_workbook", "export_dashboard_json", "append_collection", "deliver_excel",
     ]
     mocks = {}
     for name in names:
@@ -61,6 +65,14 @@ def test_quality_error_stops_delivery(stages):
     stages["run_data_quality_checks"].return_value = {"status": "error"}
     with pytest.raises(RuntimeError, match="qualidade"):
         pipeline.main()
+    stages["append_collection"].assert_not_called()
+    stages["deliver_excel"].assert_not_called()
+
+
+def test_history_validation_failure_stops_delivery(stages):
+    stages["append_collection"].side_effect = ValueError("ranking divergente")
+    with pytest.raises(ValueError, match="ranking divergente"):
+        pipeline.main()
     stages["deliver_excel"].assert_not_called()
 
 
@@ -72,5 +84,7 @@ def test_dataset_failure_does_not_train_stale_dataset(stages):
 
 def test_operational_pipeline_trains_seven_day_horizon(stages):
     pipeline.main()
+    stages["append_collection"].assert_called_once()
+    assert set(stages["append_collection"].call_args.args[3]) == {"acoes", "fiis"}
     assert stages["run_ml_pipeline"].call_args.kwargs["horizon"] == 7
     assert stages["run_data_quality_checks"].call_args.kwargs["expected_date"] == pipeline.current_run_date()

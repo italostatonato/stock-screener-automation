@@ -187,7 +187,7 @@ O [site da Psyche](https://italostatonato.github.io/stock-screener-automation/) 
 
 O Radar usa os snapshots observados. Gráficos de desempenho mostram pontos semanais dentro do intervalo disponível, sem reinvestir proventos. IFIX usa XFIX11 como proxy. As fichas mostram capturas do ativo, não todos os pregões. Consulte [interface, premissas e CSV](docs/DASHBOARD.md).
 
-O [histórico recalculado de ações](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) é uma consulta separada: 64 datas em 26 semanas, de 21/06 a 07/12/2026, com seletor de data e CSV. As dez lacunas não têm ranking. O recálculo não substitui o histórico observado, não altera as curvas e não constitui um backfill desde janeiro de 2025.
+O [histórico recalculado de ações e FIIs](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) separa a regra aplicada às coletas do Radar da simulação retrospectiva com dados revistos. As coletas avançam com a rotina semanal. A simulação cobre 279 semanas de ações desde 23/08/2021 e 477 de FIIs desde 06/11/2017, até 21/12/2026. Há filtros de data, gráfico de corte, cobertura do DY e CSV por classe e origem. Veja a [auditoria e reprodução](research/radar/PUBLICACAO.md).
 
 ## Camada de dados
 

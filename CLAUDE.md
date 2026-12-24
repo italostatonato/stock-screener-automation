@@ -160,7 +160,7 @@ três janelas do mesmo modelo/classe/horizonte e magnitude de até 50%.
 
 ## Workflow e manutenção
 
-Não publique a chave privada nem o bruto em claro. O workflow arquiva ações e FIIs antes dos filtros e do score em dois envelopes criptografados. O [arquivo bruto](RAW_ARCHIVE.md), o lake observado e o histórico recalculado não são substitutos entre si. O histórico recalculado de ações é somente uma página de consulta com CSV, não fonte de treino ou coleção publicada no passado.
+Não publique a chave privada nem o bruto em claro. O workflow arquiva ações e FIIs antes dos filtros e do score em dois envelopes criptografados. O [arquivo bruto](RAW_ARCHIVE.md), o lake observado e o histórico recalculado não são substitutos entre si. A consulta de ações e FIIs em `docs/data/historico/` mantém o recálculo das coletas e a simulação retrospectiva separados do treino, do histórico observado e das curvas de retorno.
 
 
 `Weekly FII Screener` roda às segundas-feiras, às 10h07 de Brasília, com

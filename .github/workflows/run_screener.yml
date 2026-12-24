@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "docs/index.html"
+      - "docs/historico-recalculado.html"
+      - "src/ranking_history.py"
       - "main.py"
       - "src/raw_archive.py"
       - "src/scraper.py"

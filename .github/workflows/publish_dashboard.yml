@@ -50,7 +50,7 @@ jobs:
             exit 1
           fi
           git merge-base --is-ancestor "$TESTED_SHA" HEAD
-          if ! git diff --quiet "$TESTED_SHA" HEAD -- docs/index.html docs/assets; then
+          if ! git diff --quiet "$TESTED_SHA" HEAD -- docs/index.html docs/historico-recalculado.html docs/assets docs/data/historico/simulacao.json; then
             echo "::error::A interface mudou após os testes da execução de origem."
             exit 1
           fi

@@ -96,7 +96,9 @@ opcional por Telegram quando os secrets estão configurados.
 após o sucesso do screener e empacota `docs/` da revisão que acionou a
 publicação. O job usa `pages: write` e `id-token: write`. Confere o
 identificador da revisão, o índice e o conteúdo do snapshot no Pages e no Sites.
-Uma revisão já confirmada nos dois endereços dispensa novo envio.
+Confere ainda os hashes dos dois históricos de classificação nas duas origens. Uma revisão já confirmada nos dois endereços dispensa novo envio.
+
+O [procedimento de recálculo](../research/radar/PUBLICACAO.md) explica a atualização de coletas, a rodada retrospectiva separada, os testes e a reversão. O histórico de classificação atualizado entra no commit de `docs/data/`. A rotina semanal não precisa do acervo de pesquisa.
 
 Pushes que atendem aos filtros do workflow na `main`
 acionam os testes e a publicação dos dados salvos. Para recuperar uma

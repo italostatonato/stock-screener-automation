@@ -1,5 +1,7 @@
 # Quem ficou sem DY no Radar Semanal?
 
+**Atualização de 24/12/2026** · A [publicação e auditoria](PUBLICACAO.md) descreve a etapa posterior aprovada. O site distingue as classificações retrospectivas dos recálculos de coletas. A análise de viabilidade abaixo registra a decisão anterior e continua válida para a substituição de fornecedores e o uso em backtest.
+
 **Recomendação ao Ítalo · usar os complementos para pesquisa e manter a coleta atual.** A auditoria recuperou 3.037 observações que passavam pelos demais pisos nos intervalos do [piloto anterior](PROVENTOS.md), mais 223 de fundos em semanas anteriores. A simulação abre 13 semanas adicionais nos fundos e três nas ações. A cobertura ainda influencia o corte. Não há nova data certificada para publicar histórico conhecido à época ou atribuir desempenho à estratégia.
 
 Para investigar um papel, procure seu código histórico nas listas de [ações por intervalo](resultados/lacunas_ativos_acoes.csv) e [fundos por intervalo](resultados/lacunas_ativos_fiis.csv). Cada linha identifica o ISIN, a primeira razão da lacuna, a fonte do complemento, o diagnóstico e as segundas inicial e final inclusivas. Em fundos com `doze_zeros_cvm`, confira a [segunda verificação com documento por data](resultados/lacunas_zeros_fiis.csv). Filtre `demais_pisos=True` para reproduzir o recorte prioritário. Os inventários de [397 códigos de ações](resultados/lacunas_cobertura_acoes.csv) e [519 de fundos](resultados/lacunas_cobertura_fiis.csv) incluem quem já falhava em outros filtros.

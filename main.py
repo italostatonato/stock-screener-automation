@@ -2,6 +2,7 @@ import logging
 import os
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -30,6 +31,7 @@ from src.data_lake import (
 )
 from src.delivery import deliver_excel
 from src.raw_archive import RawArchive
+from src.ranking_history import append_collection
 
 
 APP_TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -532,6 +534,16 @@ def main():
 
     except Exception as e:
         raise RuntimeError("Falha nas checagens de qualidade.") from e
+
+    # Atualiza somente a série de coletas no site já inicializado. As execuções
+    # em diretórios vazios não devem criar um arquivo sem as coletas anteriores.
+    dashboard = Path("docs/data")
+    if (dashboard / "historico/coletas.json").is_file():
+        append_collection(dashboard, data_hoje, cfg, {
+            "acoes": (top_actions, acoes_base, str(scrape_config.get("acoes_source", "fundamentus")).strip().lower()),
+            "fiis": (top_fiis, fii_base, "local" if os.path.exists(local_file) else "fundsexplorer"),
+        })
+        logger.info("Histórico de rankings conferido e atualizado em %s.", data_hoje)
 
     # ── Entrega Excel ─────────────────────────────────────────────────────
 

@@ -78,7 +78,7 @@ os scores, as carteiras ou os modelos ML.
 
 Os ativos selecionáveis abrem fichas com nome, setor e indicadores quando disponíveis. Os gráficos de preço, score e dividend yield usam as capturas publicadas do ativo, não todos os pregões. Os rótulos usam uma casa decimal e o gráfico de score mostra a linha de corte do Top 20 nas datas em que o corte está disponível.
 
-No Radar Semanal, [Histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) permite selecionar uma das 64 datas entre 21/06 e 07/12/2026 e baixar o CSV. A série não substitui as curvas, a seleção atual nem o histórico da ficha. Dez datas incompletas aparecem como lacunas, sem ranking estimado.
+No Radar Semanal, o [histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) permite selecionar ações ou FIIs, origem, ano e data. Coletas do Radar aplica a regra atual às bases arquivadas e acompanha a próxima execução. Simulação histórica usa dados revistos, com estimativas e cobertura parcial. O gráfico mostra a nota do 20º colocado, com um ponto por data disponível. A cobertura do DY considera os registros que passaram pelos demais pisos. O CSV contém todas as datas da classe e origem escolhidas. A seleção observada, as curvas e as fichas permanecem separadas.
 
 ## Períodos dos gráficos
 
