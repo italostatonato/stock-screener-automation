@@ -1,6 +1,8 @@
 # Até onde é possível estender o Radar Semanal?
 
-**Revisão com liberdade para recalcular o Top 20.** O [levantamento semanal dos indicadores](INDICADORES.md) mede disponibilidade sem exigir paridade de posições. A partir de 18/05/2020 há escala para testar seis fatores de ações e os pisos disponíveis, pendente o DY. Em FIIs, o ensaio com cinco fatores, DY de mercado estimado e taxas neutras preenche vinte posições por semana a partir de 19/02/2018. Esses marcos orientam a revisão. A análise a seguir trata da questão separada de preservar integralmente a série anterior.
+**Resultado mais recente · [proventos por instrumento e teste do DY](PROVENTOS.md).** Com os filtros e o score atuais, a simulação retrospectiva preenche vinte posições sem interrupção desde 05/02/2018 nos fundos e 13/09/2021 nas ações até 21/12/2026. Ainda faltam cobertura, versões datadas e direitos de uso para publicar a reconstrução. Ver as evidências [da B3](PROV_B3.md), [dos emissores](PROV_RI.md) e [do Fundos.NET](FNET.md).
+
+O [levantamento anterior dos indicadores](INDICADORES.md) mede disponibilidade antes da incorporação desses eventos, sem exigir paridade de posições. A análise a seguir trata da questão separada de preservar integralmente a série anterior.
 
 **Decisão de 23/12/2026 · manter a coleta atual e usar CVM e SGS como complementos de validação.** Não há data aprovada para refazer integralmente o método atual com fontes públicas independentes, em nenhuma das classes. O impedimento persiste em 21/12/2026. Nas ações, o universo e os proventos por classe são decisivos. Nos FIIs, o DY patrimonial, a defasagem dos informes e as taxas contratuais mudam a classificação. A autorização de automação de preços também precisa ser resolvida.
 

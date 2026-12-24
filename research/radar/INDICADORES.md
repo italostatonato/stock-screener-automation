@@ -1,5 +1,7 @@
 # Quais indicadores permitem ampliar a série?
 
+**Atualização.** Este documento mede o painel antes do cruzamento de eventos por instrumento. O [piloto de proventos](PROVENTOS.md) testa o DY nos dois intervalos propostos e nas semanas anteriores, com as lacunas, a paridade e a recomendação atualizadas.
+
 **Pergunta da revisão.** O Top 20 pode mudar. Medimos a presença de cada insumo na semana, mesmo que o ticker, o valor ou a posição difiram do histórico do site. Os [critérios de paridade](CRITERIOS.md) continuam úteis para afirmar que uma série é idêntica à anterior. A viabilidade de uma série recalculada depende de conceitos documentados, disponibilidade na época, cobertura e direitos de uso. A igualdade de posições ficou fora deste teste.
 
 | Classe | Evidência de escala para a revisão | Limite |

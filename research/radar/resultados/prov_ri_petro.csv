@@ -1,0 +1,13 @@
+ticker,janela,valor,pares,iguais,erro_medio
+PETR3,anuncio,bruto,25,0,0.004244
+PETR3,anuncio,liquido,25,0,0.009768
+PETR3,base,bruto,25,0,0.000508
+PETR3,base,liquido,25,0,0.008916
+PETR3,pagamento,bruto,25,0,0.013884
+PETR3,pagamento,liquido,25,0,0.020548
+PETR4,anuncio,bruto,25,0,0.004808
+PETR4,anuncio,liquido,25,0,0.01092
+PETR4,base,bruto,25,0,0.000564
+PETR4,base,liquido,25,0,0.009944
+PETR4,pagamento,bruto,25,0,0.01552
+PETR4,pagamento,liquido,25,0,0.022968

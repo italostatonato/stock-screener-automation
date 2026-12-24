@@ -1,0 +1,338 @@
+{
+  "natureza": "AMOSTRA_DOCUMENTAL_RETROSPECTIVA",
+  "publicavel": false,
+  "fontes": [
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/META/meta_fi_entrega_documento.txt",
+      "bytes": 1829,
+      "sha256": "5fede4eb89b96089078c2c357e3dc02f8259630d80932a79fdbea00e079747f0"
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_2021.zip",
+      "bytes": 155209932,
+      "sha256": "c85f532adb09980309f9c8f7fa85f847d98be41e78f1cd985aeed07e9bf0aba5",
+      "entregas": [
+        {
+          "arquivo": "fi_entrega_documento_202101.csv",
+          "linhas": 87102,
+          "fii_fnet": 641,
+          "tipos": {
+            "INFORM MENSAL": 640,
+            "INFO ANUAL FII": 1
+          },
+          "cnpj_mensal": 567,
+          "cnpj_mensal_repetido": 67,
+          "mensal_18h_ou_depois": 190,
+          "inativos": 73,
+          "reapresentados": 73,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202102.csv",
+          "linhas": 84103,
+          "fii_fnet": 652,
+          "tipos": {
+            "INFORM MENSAL": 652
+          },
+          "cnpj_mensal": 576,
+          "cnpj_mensal_repetido": 67,
+          "mensal_18h_ou_depois": 286,
+          "inativos": 76,
+          "reapresentados": 75,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202103.csv",
+          "linhas": 92338,
+          "fii_fnet": 1308,
+          "tipos": {
+            "INFORM MENSAL": 662,
+            "INFO TRIM FII": 642,
+            "DF": 4
+          },
+          "cnpj_mensal": 589,
+          "cnpj_mensal_repetido": 64,
+          "mensal_18h_ou_depois": 287,
+          "inativos": 130,
+          "reapresentados": 114,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202104.csv",
+          "linhas": 92149,
+          "fii_fnet": 661,
+          "tipos": {
+            "INFORM MENSAL": 661
+          },
+          "cnpj_mensal": 598,
+          "cnpj_mensal_repetido": 57,
+          "mensal_18h_ou_depois": 262,
+          "inativos": 63,
+          "reapresentados": 58,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202105.csv",
+          "linhas": 90320,
+          "fii_fnet": 669,
+          "tipos": {
+            "INFORM MENSAL": 667,
+            "INFO ANUAL FII": 1,
+            "DF": 1
+          },
+          "cnpj_mensal": 615,
+          "cnpj_mensal_repetido": 47,
+          "mensal_18h_ou_depois": 287,
+          "inativos": 52,
+          "reapresentados": 52,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202106.csv",
+          "linhas": 102008,
+          "fii_fnet": 1751,
+          "tipos": {
+            "INFORM MENSAL": 718,
+            "INFO TRIM FII": 702,
+            "INFO ANUAL FII": 173,
+            "DF": 158
+          },
+          "cnpj_mensal": 628,
+          "cnpj_mensal_repetido": 76,
+          "mensal_18h_ou_depois": 255,
+          "inativos": 211,
+          "reapresentados": 203,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202107.csv",
+          "linhas": 87637,
+          "fii_fnet": 714,
+          "tipos": {
+            "INFORM MENSAL": 713,
+            "DF": 1
+          },
+          "cnpj_mensal": 635,
+          "cnpj_mensal_repetido": 71,
+          "mensal_18h_ou_depois": 265,
+          "inativos": 78,
+          "reapresentados": 72,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202108.csv",
+          "linhas": 111364,
+          "fii_fnet": 717,
+          "tipos": {
+            "INFORM MENSAL": 717
+          },
+          "cnpj_mensal": 647,
+          "cnpj_mensal_repetido": 62,
+          "mensal_18h_ou_depois": 265,
+          "inativos": 71,
+          "reapresentados": 64,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202109.csv",
+          "linhas": 97277,
+          "fii_fnet": 1451,
+          "tipos": {
+            "INFORM MENSAL": 726,
+            "INFO TRIM FII": 723,
+            "DF": 2
+          },
+          "cnpj_mensal": 657,
+          "cnpj_mensal_repetido": 60,
+          "mensal_18h_ou_depois": 266,
+          "inativos": 134,
+          "reapresentados": 116,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202110.csv",
+          "linhas": 91679,
+          "fii_fnet": 748,
+          "tipos": {
+            "INFORM MENSAL": 747,
+            "DF": 1
+          },
+          "cnpj_mensal": 672,
+          "cnpj_mensal_repetido": 67,
+          "mensal_18h_ou_depois": 326,
+          "inativos": 75,
+          "reapresentados": 74,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202111.csv",
+          "linhas": 100357,
+          "fii_fnet": 744,
+          "tipos": {
+            "INFORM MENSAL": 743,
+            "DF": 1
+          },
+          "cnpj_mensal": 686,
+          "cnpj_mensal_repetido": 53,
+          "mensal_18h_ou_depois": 385,
+          "inativos": 57,
+          "reapresentados": 56,
+          "ids_avisos": 0
+        },
+        {
+          "arquivo": "fi_entrega_documento_202112.csv",
+          "linhas": 113502,
+          "fii_fnet": 2790,
+          "tipos": {
+            "INFORM MENSAL": 864,
+            "INFO TRIM FII": 806,
+            "DF": 576,
+            "INFO ANUAL FII": 544
+          },
+          "cnpj_mensal": 699,
+          "cnpj_mensal_repetido": 139,
+          "mensal_18h_ou_depois": 322,
+          "inativos": 370,
+          "reapresentados": 350,
+          "ids_avisos": 0
+        }
+      ]
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202607.zip",
+      "bytes": 22905760,
+      "sha256": "4af9bc789cc3658fad7bb8f44d034e7f8d39c376b14b7d5d559eec612dde70b0",
+      "entregas": [
+        {
+          "arquivo": "fi_entrega_documento_202607.csv",
+          "linhas": 105452,
+          "fii_fnet": 1460,
+          "tipos": {
+            "INFORM MENSAL": 1460
+          },
+          "cnpj_mensal": 1344,
+          "cnpj_mensal_repetido": 103,
+          "mensal_18h_ou_depois": 469,
+          "inativos": 116,
+          "reapresentados": 114,
+          "ids_avisos": 0
+        }
+      ]
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/EVENTUAL/DADOS/eventual_fi_2017.csv",
+      "bytes": 14270021,
+      "sha256": "01052d80b6f943a8b3d7d46dc4df3f5c3921cb22c94ec01dabe3d2f3e7855389",
+      "eventuais": {
+        "linhas": 50784,
+        "fii": 0,
+        "tipos": {},
+        "ids_avisos": 0,
+        "id_retificacao_btwr": 0
+      }
+    },
+    {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/EVENTUAL/DADOS/eventual_fi_2026.csv",
+      "bytes": 40125591,
+      "sha256": "7ec37278c0d19ee28266a77e6c8b824a6d8e3f43d81282bc6b92a4aed01c0cb7",
+      "eventuais": {
+        "linhas": 147099,
+        "fii": 14371,
+        "tipos": {
+          "RELAT GERENCIAL": 3959,
+          "REGUL FDO": 2997,
+          "AVISO MERCADO": 2064,
+          "FATO RELEV": 1339,
+          "AGO": 779,
+          "SGF ANEXO": 507,
+          "AID": 417,
+          "DF ANUAL FII": 378,
+          "AED": 374,
+          "EDITAL AGO": 366,
+          "SGF APENDICE": 301,
+          "AGE PROPOST ADM": 274,
+          "OUTROS": 238,
+          "MIN PROSP DEF": 207,
+          "AGO PROPOST ADM": 122,
+          "MIN PROSP PREL": 36,
+          "AGO/AGE PROPADM": 13
+        },
+        "ids_avisos": 0,
+        "id_retificacao_btwr": 0
+      }
+    }
+  ],
+  "cotejo": [
+    {
+      "id_fnet": 8636,
+      "ticker": "MFII11",
+      "periodo": "2017-01",
+      "data_com": "2017-01-31",
+      "pagamento": "2017-02-14",
+      "entrega_informe": "2017-02-15",
+      "versao_informe": 1,
+      "erro_reais": 3.205e-05,
+      "teste": "rendimento_ao_centavo"
+    },
+    {
+      "id_fnet": 8636,
+      "ticker": "MFII17",
+      "periodo": "2017-01",
+      "data_com": "2017-01-31",
+      "pagamento": "2017-02-14",
+      "teste": "sem_par_univoco"
+    },
+    {
+      "id_fnet": 20809,
+      "ticker": "PLRI11",
+      "periodo": "2017-12",
+      "data_com": "2017-12-28",
+      "pagamento": "2018-01-08",
+      "entrega_informe": "2018-05-29",
+      "versao_informe": 2,
+      "erro_reais": 4.335e-05,
+      "teste": "rendimento_ao_centavo"
+    },
+    {
+      "id_fnet": 40936,
+      "ticker": "BCFF13",
+      "periodo": "2019-01",
+      "data_com": "2019-02-07",
+      "pagamento": "2019-02-14",
+      "teste": "sem_par_univoco"
+    },
+    {
+      "id_fnet": 79055,
+      "ticker": "SPTW11",
+      "periodo": "2020-01",
+      "data_com": "2020-01-31",
+      "pagamento": "2020-02-10",
+      "entrega_informe": "2020-02-17",
+      "versao_informe": 1,
+      "erro_reais": 0.56003938,
+      "teste": "coincide_com_soma"
+    },
+    {
+      "id_fnet": 98426,
+      "ticker": "MXRF11",
+      "periodo": "2020-05",
+      "data_com": "2020-05-29",
+      "pagamento": "2020-06-15",
+      "entrega_informe": "2020-06-16",
+      "versao_informe": 1,
+      "erro_reais": -0.0078723,
+      "teste": "diverge"
+    },
+    {
+      "id_fnet": 1272107,
+      "ticker": "HGLG11",
+      "periodo": "2026-07",
+      "data_com": "2026-07-31",
+      "pagamento": "2026-08-14",
+      "entrega_informe": "2026-08-14",
+      "versao_informe": 1,
+      "erro_reais": 5.359e-05,
+      "teste": "rendimento_ao_centavo"
+    }
+  ]
+}
