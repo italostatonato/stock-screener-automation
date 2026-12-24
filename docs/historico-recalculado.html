@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Histórico recalculado · Radar Semanal da Psyche</title>
   <meta name="description" content="Explore as notas e as posições do Top 20 de ações e FIIs. Compare coletas arquivadas e simulações semanais da Psyche.">
-  <meta name="theme-color" content="#101c30">
+  <meta name="theme-color" content="#f7f3eb">
   <link rel="icon" href="assets/psyche/psyche-symbol.png">
-  <link rel="stylesheet" href="assets/psyche/historico.css">
+  <link rel="stylesheet" href="assets/psyche/historico.css?v=20261224">
   <script src="assets/psyche/historico.js" defer></script>
 </head>
 <body>
@@ -49,12 +49,12 @@
         <div class="plot">
           <svg viewBox="0 0 500 124" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="fade" x2="0" y2="1">
-              <stop stop-color="#efcf93" stop-opacity=".22"/><stop offset="1" stop-color="#efcf93" stop-opacity=".01"/>
+              <stop stop-color="#b29153" stop-opacity=".22"/><stop offset="1" stop-color="#b29153" stop-opacity=".01"/>
             </linearGradient></defs>
             <path d="M0 12H500M0 62H500M0 112H500" stroke="#364760" stroke-dasharray="4 5"/>
             <path id="area" fill="url(#fade)"/>
-            <path id="curve" fill="none" stroke="#efcf93" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            <path id="cursor" stroke="#f7f3eb" stroke-dasharray="3 3"/>
+            <path id="curve" fill="none" stroke="#b29153" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <path id="cursor" stroke="#1f3552" stroke-dasharray="3 3"/>
           </svg>
           <span id="high"></span><span id="low"></span><span id="dot"></span>
           <input type="range" step="1" min="0" id="seek" aria-label="Navegar pela série de notas de corte">

@@ -24,10 +24,11 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import timedelta
 from typing import Iterable
 
 import pandas as pd
+
+from src.ml_events import add_targets, mark_price_units
 
 logger = logging.getLogger(__name__)
 
@@ -102,73 +103,8 @@ def _add_future_returns(
     price_col: str,
     horizons: Iterable[int],
 ) -> pd.DataFrame:
-    """
-    Adiciona retorno futuro aproximado por horizonte em dias corridos.
-
-    Para cada ativo e cada data-base, procura a primeira observação disponível
-    em data >= Data_Execucao + horizonte. Isso é mais robusto do que exigir
-    exatamente D+30, porque o screener não roda em todos os dias corridos.
-    """
-    horizons = tuple(horizons)
-    result = df.copy()
-
-    for horizon in horizons:
-        col_price_future = f"Preco_Futuro_{horizon}d"
-        col_date_future = f"Data_Futura_{horizon}d"
-        col_return = f"Retorno_Futuro_{horizon}d"
-
-        result[col_price_future] = pd.NA
-        result[col_date_future] = pd.NaT
-        result[col_return] = pd.NA
-
-    frames = []
-
-    for _, group in result.groupby(id_col, sort=False):
-        group = group.sort_values(date_col).copy()
-        dates = group[date_col].tolist()
-        prices = group[price_col].tolist()
-
-        for idx, row in group.iterrows():
-            current_date = pd.Timestamp(row[date_col])
-            current_price = row[price_col]
-
-            if pd.isna(current_date) or pd.isna(current_price) or current_price == 0:
-                continue
-
-            for horizon in horizons:
-                target_date = current_date.to_pydatetime() + timedelta(days=int(horizon))
-
-                future_idx = None
-                for pos, candidate_date in enumerate(dates):
-                    if candidate_date >= target_date:
-                        future_idx = pos
-                        break
-
-                if future_idx is None:
-                    continue
-
-                future_date = dates[future_idx]
-                future_price = prices[future_idx]
-
-                if pd.isna(future_price) or future_price == 0:
-                    continue
-
-                col_price_future = f"Preco_Futuro_{horizon}d"
-                col_date_future = f"Data_Futura_{horizon}d"
-                col_return = f"Retorno_Futuro_{horizon}d"
-
-                group.at[idx, col_price_future] = future_price
-                group.at[idx, col_date_future] = future_date
-                group.at[idx, col_return] = (future_price / current_price) - 1.0
-
-        frames.append(group)
-
-    if not frames:
-        return result
-
-    enriched = pd.concat(frames, ignore_index=True)
-    enriched = enriched.sort_values([date_col, id_col]).reset_index(drop=True)
-    return enriched
+    """Retorno de preço entre coletas, ajustado para a unidade negociada."""
+    return add_targets(df, id_col, date_col, price_col, horizons)
 
 
 def _add_basic_features(
@@ -181,7 +117,11 @@ def _add_basic_features(
     result = df.copy()
     result = result.sort_values([id_col, date_col]).reset_index(drop=True)
 
-    result["Preco_Anterior"] = result.groupby(id_col)[price_col].shift(1)
+    mark_price_units(result, id_col, date_col, price_col)
+    grouped = result.groupby(id_col)
+    same_unit = result.ML_Segmento.eq(grouped.ML_Segmento.shift())
+    ratio = result.ML_Fator_Unidade / grouped.ML_Fator_Unidade.shift()
+    result["Preco_Anterior"] = (grouped[price_col].shift() * ratio).where(same_unit)
     result["Retorno_Desde_Snapshot_Anterior"] = (
         result[price_col] / result["Preco_Anterior"] - 1.0
     )

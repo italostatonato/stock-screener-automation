@@ -60,3 +60,25 @@ body:has(.asset-detail-dialog[open]){overflow:hidden}
 .asset-value-label.is-active{stroke-width:4px;font-weight:780}
 .asset-value-leader{stroke:#6987a4;stroke-opacity:.75;vector-effect:non-scaling-stroke}
 .asset-value-leader.asset-value-cut{stroke:#98651e}
+.asset-origins{--asset-ink:#1f3552;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.asset-origins .asset-detail-tab{min-height:42px;font-weight:650}
+.asset-origins .asset-detail-tab:focus-visible{outline:2px solid #a08042;outline-offset:2px}
+#recorrentes-origem{margin:0 0 16px;max-width:82ch}
+#recorrentes .recurring-head>div{min-width:0}
+#recorrentes .recurring-head .search{max-width:100%;min-width:0}
+.asset-trial-link{display:block;margin:8px 0;color:#315e87;text-decoration:underline}
+.asset-detail-dialog .asset-history-values dd,.asset-detail-dialog .asset-chart-reading{overflow-wrap:anywhere;min-width:0}
+.asset-detail-dialog .asset-detail-field dd{font-variant-numeric:tabular-nums}
+.asset-detail-dialog .asset-chart-date{max-width:100%;color:#1f3552}
+@media(max-width:540px){
+  .asset-detail-dialog{width:calc(100% - 16px);padding:12px}
+  .asset-detail-dialog .asset-detail-chart{padding:7px}
+  .asset-detail-dialog .asset-axis-tick,.asset-detail-dialog .asset-axis-title{font-size:14px}
+  .asset-detail-dialog .asset-value-label{font-size:13px}
+  .asset-detail-dialog .asset-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .asset-detail-dialog .asset-chart-date{font-size:16px}
+  .asset-detail-dialog .asset-detail-kicker{font-size:.72rem}
+  .asset-detail-dialog .asset-detail-heading{font-size:1.56rem}
+  .asset-origins .asset-detail-tab{flex:1 1 112px;padding:6px;font-size:.9rem;line-height:1.16}
+  .asset-detail-tabs .asset-detail-tab{font-size:.87rem;padding:6px 8px}
+}

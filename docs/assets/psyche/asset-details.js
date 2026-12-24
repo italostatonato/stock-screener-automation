@@ -1,4 +1,4 @@
-/* Fichas de ações e FIIs. As séries usam somente os snapshots publicados. */
+/* Fichas de ações e FIIs. Capturas e simulação têm fontes e janelas independentes. */
 (function (root) {
   'use strict';
   const keys = {
@@ -14,6 +14,86 @@
     return typeof x==='number'&&Number.isFinite(x)?x:null;
   };
   const rowScore=row=>number(row?.score ?? row?.Score);
+  const simulationUrl='data/historico/simulacao.json';
+  const simulationKind='SIMULACAO_RETROSPECTIVA';
+  const simulationCache=new WeakMap();
+  const week=7*86400000;
+  function loadSimulation(fetcher=root.fetch){
+    if(!simulationCache.has(fetcher)){
+      const request=Promise.resolve().then(()=>fetcher.call(root,simulationUrl,{cache:'no-cache'}))
+        .then(response=>{
+          if(!response.ok)throw Error('HTTP '+response.status);
+          return response.json();
+        }).then(data=>{
+          if(data?.schema!==1||data.tipo!==simulationKind||!data.acoes||!data.fiis)throw Error('Origem inválida');
+          return data;
+        }).catch(error=>{simulationCache.delete(fetcher);throw error;});
+      simulationCache.set(fetcher,request);
+    }
+    return simulationCache.get(fetcher);
+  }
+  function validWeek(row){
+    return Array.isArray(row?.top)&&row.top.length===20&&row.top.every((entry,i,all)=>
+      Array.isArray(entry)&&typeof entry[0]==='string'&&/^[A-Z0-9]{4,12}$/.test(entry[0])&&
+      Number.isFinite(entry[1])&&entry[1]>=0&&entry[1]<=100&&(!i||entry[1]<=all[i-1][1]))&&
+      new Set(row.top.map(entry=>entry[0])).size===20&&
+      [row.dy,row.pisos,row.universo,row.elegiveis,row.sensibilidade].every(Number.isInteger)&&
+      row.universo>=row.pisos&&row.pisos>=row.dy&&row.dy>=row.elegiveis&&row.elegiveis>=20&&
+      row.sensibilidade>=0&&row.sensibilidade<=20;
+  }
+  function simulationWindow(data,group,end){
+    if(data?.schema!==1||data.tipo!==simulationKind||!['acoes','fiis'].includes(group))return [];
+    const book=data[group]||{};
+    const dates=Object.keys(book).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!end||d<=end)&&
+      new Date(d).getUTCDay()===1&&new Date(d).toISOString().slice(0,10)===d).sort();
+    const result=[];
+    // Include missing Mondays so a failed or absent edition breaks both lines.
+    for(let ms=Date.parse(dates[0]);ms<=Date.parse(dates.at(-1));ms+=week){
+      const date=new Date(ms).toISOString().slice(0,10), row=book[date];
+      result.push({date,row:validWeek(row)?row:null});
+    }
+    return result;
+  }
+  function simulationSummary(weeks){
+    const valid=weeks.filter(p=>p.row), assets=new Map();
+    for(const {date,row} of valid)row.top.forEach(([ticker,value],i)=>{
+      const rec=assets.get(ticker)||{ticker,aparicoes:0,decimos:0,melhor_posicao:20,primeira_aparicao:date};
+      rec.aparicoes++;rec.decimos+=Math.round(value*10);
+      rec.melhor_posicao=Math.min(rec.melhor_posicao,i+1);
+      rec.ultima_aparicao=date;rec.ultima_nota=value;rec.ultimo_corte=row.top[19][1];
+      assets.set(ticker,rec);
+    });
+    const rows=Array.from(assets.values(),({decimos,...r})=>({...r,score_medio:decimos/(10*r.aparicoes)}))
+      .sort((a,b)=>b.aparicoes-a.aparicoes||b.score_medio-a.score_medio||a.ticker.localeCompare(b.ticker,'pt-BR'));
+    return {rows,first:valid[0]?.date,last:valid.at(-1)?.date,total:valid.length,gaps:weeks.length-valid.length,
+      sensitive:valid.filter(p=>p.row.sensibilidade<20).length};
+  }
+  function simulationPoints(weeks,ticker){
+    const symbol=normalize(ticker);
+    return weeks.map(({date,row})=>{
+      const idx=row?.top.findIndex(([name])=>name===symbol)??-1;
+      const value=idx<0?null:row.top[idx][1], cutoff=row?.top[19][1]??null;
+      return {date,value,cutoff,rank:idx<0?null:idx+1,margin:value===null?null:value-cutoff,
+        dy:row?.dy,pisos:row?.pisos,eligible:row?.elegiveis,sensitivity:row?.sensibilidade};
+    });
+  }
+  function summaryCsv(summaries){
+    const rows=[['Origem','Classe','Início','Fim','Semanas válidas','Semanas sem ranking','Posição',
+      'Código','Aparições','Score médio','Melhor posição','Primeira aparição','Última aparição','Último score','Corte na última aparição']];
+    for(const [group,s] of Object.entries(summaries))s.rows.forEach((r,i)=>rows.push([
+      simulationKind,group,s.first,s.last,s.total,s.gaps,i+1,r.ticker,r.aparicoes,
+      r.score_medio.toFixed(1).replace('.',','),r.melhor_posicao,r.primeira_aparicao,r.ultima_aparicao,
+      r.ultima_nota.toFixed(1).replace('.',','),r.ultimo_corte.toFixed(1).replace('.',',')]));
+    return rows;
+  }
+  function seriesCsv(observations,type,ticker){
+    const fmt=n=>n==null?'':n.toFixed(1).replace('.',',');
+    return [['Origem','Classe','Código','Semana','Situação','Posição','Score','Corte','Diferença (pontos)',
+      'Com DY','Demais filtros','Elegíveis','Posições com verificações adicionais'],
+      ...observations.map(p=>[simulationKind,type==='fii'?'fiis':'acoes',ticker,p.date,
+        p.cutoff==null?'Sem ranking':p.rank?'Top 20':'Fora do Top 20',p.rank??'',fmt(p.value),fmt(p.cutoff),
+        fmt(p.margin),p.dy,p.pisos,p.eligible,p.sensitivity])];
+  }
   function scoreCutoff(snap,type){
     const rows=rowList(snap,type);
     if(rows.length!==20)return null;
@@ -108,13 +188,13 @@
       return out;
     }
     const svg=(tag,attrs)=>{const n=doc.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
-    function chart(container,observations,type,metric,mini=false){
+    function chart(container,observations,type,metric,mini=false,trial=false){
       container.replaceChildren();
       const valid=observations.filter(p=>p.value!==null);
       const hasCut=metric==='score'&&observations.some(p=>p.cutoff!==null);
-      const title=keyName(type,metric);
+      const title=trial?'Score e corte simulados':keyName(type,metric);
       container.append(el(mini?'strong':'h4','asset-chart-title',title));
-      if(!valid.length&&!hasCut){container.append(el('p','asset-history-note','Sem observações desse indicador nas capturas consultadas.'));return;}
+      if(!valid.length&&!hasCut){container.append(el('p','asset-history-note',trial?'Sem ranking válido neste período.':'Sem observações desse indicador nas capturas consultadas.'));return;}
       const values=valid.map(p=>p.value).concat(hasCut?observations.map(p=>p.cutoff).filter(v=>v!==null):[]);
       const ticks=tickValues(Math.min(...values),Math.max(...values));
       const low=ticks[0],high=ticks.at(-1);
@@ -123,9 +203,10 @@
       const percent=metric==='dy'||(metric==='extra'&&type==='acao');
       const cash=metric==='price'||(metric==='extra'&&type==='fii');
       const tickFmt=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:cash?4:5,notation:metric==='extra'&&type==='fii'?'compact':'standard'});
-      const w=mini?300:590,h=mini?147:237;
-      const left=mini?58:83,right=mini?23:40,top=mini?23:28,bottom=mini?103:174;
-      const graph=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':title+' em '+valid.length+' capturas'});
+      const narrow=!mini&&root.innerWidth<=540;
+      const w=mini?300:narrow?334:590,h=mini?147:237;
+      const left=mini?58:narrow?(metric==='score'?38:69):83,right=mini?23:narrow?31:40,top=mini?23:28,bottom=mini?103:174;
+      const graph=svg('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':title+' em '+valid.length+(trial?' aparições no Top 20':' capturas')});
       function label(x,y,value,anchor='start',cls='asset-axis-tick'){
         const n=svg('text',{x,y,'text-anchor':anchor,class:cls});n.textContent=value;graph.append(n);
       }
@@ -145,7 +226,7 @@
         graph.append(svg('line',{x1:x,x2:x,y1:bottom,y2:bottom+(mini?4:6),class:'asset-axis-rule'}));
         label(x,bottom+(mini?17:25),p.date.slice(8,10)+'/'+p.date.slice(5,7)+(observations[0].date.slice(0,4)!==observations.at(-1).date.slice(0,4)?'/'+p.date.slice(2,4):''),'middle');
       }
-      label((left+w-right)/2,h-(mini?4:6),'Data da captura','middle','asset-axis-title');
+      label((left+w-right)/2,h-(mini?4:6),trial?'Semana simulada':'Data da captura','middle','asset-axis-title');
       function line(field,cls){
         let d='',move=true;
         for(const p of observations){
@@ -156,11 +237,11 @@
       }
       if(hasCut){
         line('cutoff','asset-cut-line');
-        for(const p of observations)if(p.cutoff!==null)graph.append(svg('circle',{cx:px(p.date),cy:py(p.cutoff),r:mini?1.8:2.5,class:'asset-cut-dot'}));
+        for(const p of observations)if(p.cutoff!==null)graph.append(svg('circle',{cx:px(p.date),cy:py(p.cutoff),r:trial&&observations.length>80?1:mini?1.8:2.5,class:'asset-cut-dot'}));
       }
       line('value','asset-main-line');
       for(const p of valid){
-        const marker=svg('circle',{cx:px(p.date),cy:py(p.value),r:p.change?5:mini?2.1:3,class:p.change?'asset-transition-dot':'asset-main-dot'});
+        const marker=svg('circle',{cx:px(p.date),cy:py(p.value),r:p.change?5:trial&&observations.length>80?2:mini?2.1:3,class:p.change?'asset-transition-dot':'asset-main-dot'});
         const hint=svg('title',{});hint.textContent=fdate(p.date)+' · '+format(p.value,type,metric)+(p.change?' · '+p.change:'');
         marker.append(hint);graph.append(marker);
       }
@@ -173,11 +254,14 @@
         container.append(legend);
       }
       function describe(p){
-        const val=p.value===null?'Sem valor publicado':format(p.value,type,metric);
+        if(trial&&p.cutoff===null)return 'Semana sem ranking válido';
+        const val=p.value===null?(trial?'Fora do Top 20 · Sem nota individual':'Sem valor publicado'):format(p.value,type,metric);
         if(metric!=='score')return val;
         const status=p.change||(p.rank?'Posição #'+p.rank:p.status);
         const margin=p.margin==null?'':p.margin===0?' · No corte':(' · '+(p.margin>0?'+':'−')+nf.format(Math.abs(p.margin))+' pts vs. corte');
-        return val+(p.cutoff==null?' · Corte não disponível':' · Corte '+nf.format(p.cutoff)+margin)+(status?' · '+status:'');
+        const coverage=trial?' · DY disponível para '+p.dy+' de '+p.pisos+' que passaram nos demais filtros · '+p.eligible+' elegíveis'+
+          (p.sensitivity<20?' · Com verificações adicionais, '+p.sensitivity+' de 20 posições':''):'';
+        return val+(p.cutoff==null?' · Corte não disponível':' · Corte '+nf.format(p.cutoff)+margin)+(status?' · '+status:'')+coverage;
       }
       const cursor=svg('line',{y1:top,y2:bottom,class:'asset-chart-cursor'});
       if(!mini)graph.append(cursor);
@@ -190,8 +274,9 @@
         ...(percent?{style:'percent'}:{}),
         ...(cash&&type==='fii'&&metric==='extra'?{notation:'compact'}:{})
       });
-      const marked=mini?valid.slice(-1):valid.length<=12?valid:
-        valid.filter((_,i)=>i===valid.length-1||i%Math.ceil(valid.length/9)===0);
+      const limit=narrow?4:9;
+      const marked=mini?valid.slice(-1):valid.length<=limit+1?valid:
+        valid.filter((_,i)=>i===valid.length-1||i%Math.ceil(valid.length/limit)===0);
       const occupied=[], font=mini?11:14;
       function addValueLabel(p,field='value',active=false,target=valueLabels,boxes=occupied){
         if(p?.[field]==null)return;
@@ -221,7 +306,7 @@
       const activeLabels=svg('g',{class:'asset-active-labels','aria-hidden':'true'});
       graph.append(activeLabels);
       if(mini&&hasCut)addValueLabel(observations.findLast(p=>p.cutoff!=null),'cutoff',true);
-      const shown=observations.filter(p=>p.value!==null||p.cutoff!=null);
+      const shown=trial?observations:observations.filter(p=>p.value!==null||p.cutoff!=null);
       if(mini){
         const p=shown.at(-1);container.append(el('p','asset-history-note',fdate(p.date)+' · '+describe(p)));return;
       }
@@ -251,8 +336,10 @@
       graph.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')selectPoint(e);});
       graph.addEventListener('click',selectPoint);
       picker.addEventListener('change',()=>{const p=shown.find(p=>p.date===picker.value);if(p)show(p);});
-      panel.append(pickerLabel,readout);container.append(panel);show(shown.at(-1));
-      if(metric==='score')container.append(el('p','asset-history-note','O corte é a nota da 20ª posição de ações ou FIIs. Só aparece quando a edição publicou 20 ativos ordenados por score. Empates podem ter posições diferentes.'));
+      panel.append(pickerLabel,readout);container.append(panel);show(trial&&valid.length?valid.at(-1):shown.at(-1));
+      if(metric==='score')container.append(el('p','asset-history-note',trial?
+        'O corte é a nota do 20º colocado da classe. O gráfico abre na última aparição do ativo no período. As lacunas preservam semanas sem nota individual.':
+        'O corte é a nota da 20ª posição de ações ou FIIs. Só aparece quando a edição publicou 20 ativos ordenados por score. Empates podem ter posições diferentes.'));
       const table=el('details','asset-chart-data');table.append(el('summary','','Ver valores por data'));
       const list=el('dl','asset-history-values');
       shown.slice().reverse().forEach(p=>list.append(el('dt','',fdate(p.date)),el('dd','',describe(p))));
@@ -340,13 +427,97 @@
         loadedCount=count;loading=false;
         facts(description,latestRecord(rows,type,ticker),type,ticker,src,latest);draw();
         more.hidden=loadedCount>=fullCount;more.disabled=false;
-        message.textContent='Histórico das capturas do Radar, não de todos os pregões. Lacunas indicam que o dado não foi publicado naquela captura.'+(rows.some(r=>!r.snap)?' Algumas capturas não puderam ser carregadas.':'');
+        message.textContent='Coletas do Radar · '+rows.filter(r=>r.snap).length+' de '+rows.length+' capturas carregadas'+
+          (rows.length?' · '+fdate(rows[0].date)+' a '+fdate(rows.at(-1).date):'')+
+          '. Lacunas indicam ausência de dados nesta série.'+(rows.some(r=>!r.snap)?' Algumas capturas não puderam ser carregadas.':'');
       }
-      facts(description,latestRecord([{date:latest,snap:available}],type,ticker),type,ticker,src,latest);
-      panel.replaceChildren(tagline,title,description,tabs,plot,message,more);
+      const origins=el('div','asset-origins');
+      origins.setAttribute('role','group');origins.setAttribute('aria-label','Origem do histórico individual');
+      const observedButton=el('button','asset-detail-tab','Coletas do Radar');
+      const trialButton=el('button','asset-detail-tab','Simulação retrospectiva');
+      observedButton.type=trialButton.type='button';
+      observedButton.dataset.assetOrigin='coletas';trialButton.dataset.assetOrigin='simulacao';
+      origins.append(observedButton,trialButton);
+      const observed=el('div','asset-observed'), trial=el('div','asset-trial');
+      observed.append(description,tabs,plot,message,more);
+      panel.replaceChildren(tagline,title,origins,observed,trial);
       more.hidden=fullCount<=12;more.addEventListener('click',()=>load(fullCount));
+      let observedStarted=false, trialReady=false, pending=false;
+      function drawSimulation(payload){
+        const group=type==='fii'?'fiis':'acoes';
+        const weeks=simulationWindow(payload,group,latest);
+        const stats=simulationSummary(weeks), history=simulationPoints(weeks,ticker);
+        const rec=stats.rows.find(r=>r.ticker===normalize(ticker));
+        trial.replaceChildren(el('p','asset-detail-meta','Top 20 simulado com dados revistos de B3, CVM, G20 Dados e avisos de proventos.'));
+        if(!stats.total){
+          trial.append(el('p','asset-history-note','Sem semanas válidas até a data selecionada.'));return;
+        }
+        trial.append(el('p','asset-history-note',fdate(stats.first)+' a '+fdate(stats.last)+' · '+stats.total+' semanas válidas'+
+          (stats.gaps?' · '+stats.gaps+' sem ranking':'')+' · '+stats.sensitive+' com menos de 20 posições nas verificações adicionais.'));
+        if(!rec){
+          trial.append(el('p','asset-history-note','Este código não aparece no Top 20 simulado da classe. A série não informa seu score fora do ranking.'));return;
+        }
+        const fields=el('dl','asset-detail-facts');
+        for(const [label,value] of [['Aparições',rec.aparicoes+' de '+stats.total],['Score médio',nf.format(rec.score_medio)],
+          ['Melhor posição','#'+rec.melhor_posicao],['Última aparição',fdate(rec.ultima_aparicao)]]){
+          const field=el('div','asset-detail-field');field.append(el('dt','',label),el('dd','',value));fields.append(field);
+        }
+        const controls=el('div','asset-detail-tabs');
+        controls.setAttribute('role','group');controls.setAttribute('aria-label','Período da simulação');
+        const chartBox=el('div','asset-detail-chart');
+        let displayed;
+        function renderWindow(n){
+          displayed=history.slice(-n);
+          for(const b of controls.children)b.setAttribute('aria-pressed',String(Number(b.dataset.weeks)===n));
+          chart(chartBox,displayed,type,'score',false,true);
+        }
+        for(const [n,label] of [[history.length,'Todo o período'],[52,'52 semanas'],[13,'13 semanas']]){
+          if(n!==history.length&&n>history.length||n===history.length&&controls.children.length)continue;
+          const b=el('button','asset-detail-tab',label);b.type='button';b.dataset.weeks=String(n);
+          b.addEventListener('click',()=>renderWindow(n));controls.append(b);
+        }
+        trial.append(fields,controls,chartBox);
+        renderWindow(history.length);
+        trial.append(el('p','asset-history-note','A média considera apenas as aparições no período completo. A simulação agrupa pelo código negociado e não inclui preços ou indicadores individuais.'));
+        const link=el('a','asset-trial-link','Ver o Top 20 na última aparição');
+        link.href='historico-recalculado.html?serie=simulacao&classe='+group+'&data='+rec.ultima_aparicao;
+        trial.append(link);
+        if(options.downloadCsv){
+          const save=el('button','asset-detail-more','Baixar CSV do gráfico');save.type='button';
+          save.addEventListener('click',()=>options.downloadCsv('Simulação semanal '+ticker,seriesCsv(displayed,type,ticker)));
+          trial.append(save);
+        }
+      }
+      async function chooseOrigin(simulated){
+        observed.hidden=simulated;trial.hidden=!simulated;
+        observedButton.setAttribute('aria-pressed',String(!simulated));
+        trialButton.setAttribute('aria-pressed',String(simulated));
+        if(!simulated){
+          if(!observedStarted){
+            observedStarted=true;
+            facts(description,latestRecord([{date:latest,snap:available}],type,ticker),type,ticker,src,latest);
+            load(Math.min(fullCount,12));
+          }
+          return;
+        }
+        if(trialReady||pending)return;
+        pending=true;
+        trial.replaceChildren(el('p','asset-history-note','Carregando simulação…'));
+        try{
+          const payload=await loadSimulation(options.fetch||root.fetch);
+          if(token!==opening||!dialog.open)return;
+          drawSimulation(payload);trialReady=true;
+        }catch{
+          if(token!==opening||!dialog.open)return;
+          const retry=el('button','asset-detail-more','Tentar novamente');retry.type='button';
+          retry.addEventListener('click',()=>chooseOrigin(true));
+          trial.replaceChildren(el('p','asset-history-note','Não foi possível carregar a simulação.'),retry);
+        }finally{pending=false;}
+      }
+      observedButton.addEventListener('click',()=>chooseOrigin(false));
+      trialButton.addEventListener('click',()=>chooseOrigin(true));
       if(!dialog.open)dialog.showModal();
-      dialog.scrollTop=0;close.focus();load(Math.min(fullCount,12));
+      dialog.scrollTop=0;close.focus();chooseOrigin(src?.dataset.assetOrigin==='simulacao');
     }
     close.addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{if(event.target===dialog&&event.offsetX!==undefined){
@@ -369,7 +540,8 @@
     root.addEventListener('scroll',clearPreview,true);root.addEventListener('resize',clearPreview);
     return {dialog,open};
   }
-  const api={findRecord,latestRecord,points,scoreCutoff,tickValues,setup};
+  const api={findRecord,latestRecord,points,scoreCutoff,tickValues,setup,
+    loadSimulation,simulationWindow,simulationSummary,simulationPoints,summaryCsv,seriesCsv};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.PsycheAssetDetails=api;
 })(typeof window!=='undefined'?window:globalThis);

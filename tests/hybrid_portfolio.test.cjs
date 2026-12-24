@@ -265,15 +265,15 @@ test('typed jumps reevaluate the largest donor and can reach 0% or 100% without 
   }
 });
 
-test('historical returns compound at each rebalance and contributions reconcile',()=>{
+test('historical returns drift without new deposits and contributions reconcile',()=>{
   const {context,run}=loadDashboard();
   context.hybrid=history();
   const result=run('calculateHybridHistory(hybrid.componentes,hybrid.serie.map(row=>row.data),HYBRID_TARGET_WEIGHTS)');
   close(result.weightedReturn[1],3);
-  close(result.weightedReturn[2],-.09);
-  close(Object.values(result.componentReturns.contributions).reduce((a,b)=>a+b,0),-.09);
+  close(result.weightedReturn[2],-.3);
+  close(Object.values(result.componentReturns.contributions).reduce((a,b)=>a+b,0),-.3);
   const aggressive=run('calculateHybridHistory(hybrid.componentes,hybrid.serie.map(row=>row.data),HYBRID_PRESETS.agressivo.weights)');
-  close(aggressive.weightedReturn[2],-.2025);
+  close(aggressive.weightedReturn[2],-.45);
   const window=run('calculateHybridHistory(hybrid.componentes,hybrid.serie.slice(1).map(row=>row.data),HYBRID_TARGET_WEIGHTS)');
   close(window.weightedReturn[0],0);
   close(window.weightedReturn[1],-3);
@@ -290,13 +290,13 @@ test('missing active history does not display a partial total; zero-weight histo
   assert.ok(cdi.weightedReturn.every(value=>value===0));
 });
 
-test('balanced history matches exported snapshot within its rounding precision',()=>{
+test('balanced history uses only source components even on legacy weekly reset snapshots',()=>{
   const dates=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/data/index.json'),'utf8'));
   const data=JSON.parse(fs.readFileSync(path.join(__dirname,`../docs/data/${dates[0]}.json`),'utf8'));
   const {run}=loadDashboard(data);
   const result=run('calculateHybridHistory(state.data.carteira_vs.carteira_hibrida.componentes,state.data.carteira_vs.carteira_hibrida.serie.map(row=>row.data),HYBRID_TARGET_WEIGHTS)');
   const hybrid=data.carteira_vs.carteira_hibrida;
-  result.weightedReturn.forEach((value,index)=>close(value,hybrid.serie[index].valor-100,.001));
+  result.weightedReturn.forEach((value,index)=>close(value,hybrid.componentes.reduce((sum,c)=>sum+c.peso_pct*(c.serie[index].valor/c.serie[0].valor-1),0),.001));
 });
 
 test('preset and input events update weights, holdings, purchases, table and chart together',()=>{
@@ -314,7 +314,7 @@ test('preset and input events update weights, holdings, purchases, table and cha
   assert.match(context.chart.data.datasets[0].label,/Agressivo/);
   assert.equal(elements.hybridDistributionBar.attributes['aria-label'],'Ações BR: 45%; FIIs: 20%; CDI: 5%; IVVB11: 30%');
   assert.match(elements.hybridDistributionBar.innerHTML,/width:45%/);
-  close(context.chart.data.datasets[0].data[2],-.2025);
+  close(context.chart.data.datasets[0].data[2],-.45);
   inputs[0].value='40'; inputs[0].dispatch('input');
   assert.equal(elements.hybridResults.hidden,false);
   assert.equal(inputs[3].value,'35');
@@ -404,11 +404,11 @@ test('monetary results use historical contributions and update when the investme
   assert.equal(run('hybridEstimatedCents(-.09,10000)'),-900);
   assert.equal(run('hybridEstimatedCents(3,10000)'),30000);
   assert.equal(run('hybridEstimatedCents(null,10000)'),null);
-  assert.match(elements.hybridCompositionBody.innerHTML,/-R\$\s9,00/);
-  assert.match(elements.hybridCompositionBody.innerHTML,/Saldo teórico: R\$\s9\.991,00/);
+  assert.match(elements.hybridCompositionBody.innerHTML,/-R\$\s30,00/);
+  assert.match(elements.hybridCompositionBody.innerHTML,/Saldo teórico: R\$\s9\.970,00/);
   elements.hybridAmount.edit('20.000,00');
-  assert.match(elements.hybridCompositionBody.innerHTML,/-R\$\s18,00/);
-  assert.match(elements.hybridCompositionBody.innerHTML,/Saldo teórico: R\$\s19\.982,00/);
+  assert.match(elements.hybridCompositionBody.innerHTML,/-R\$\s60,00/);
+  assert.match(elements.hybridCompositionBody.innerHTML,/Saldo teórico: R\$\s19\.940,00/);
   assert.equal((elements.hybridCompositionBody.innerHTML.match(/<td(?:\s|>)/g)||[]).length,30);
 });
 
@@ -444,6 +444,8 @@ test('market, macro and ML renderers apply the selected time window and retain m
   const {context,run}=loadDashboard();
   context.series=[{data:'2026-01-01',valor:100},{data:'2026-08-01',valor:120},{data:'2026-09-01',valor:132}];
   context.benchmarkBase100=()=>context.series;
+  context.state.selectedDate='2026-09-01';
+  context.state.returns={indices:{series:{IBOV:context.series,IFIX:context.series}}};
   context.state.data.indicadores={selic:context.series};
   vm.runInContext(between('    function base100ToReturn','    function renderProxyCharts'),context);
   run('renderMarketChart()');
@@ -489,7 +491,7 @@ test('weekly alignment uses preceding observations, retains zero, and never read
   assert.equal(run('JSON.stringify(alignSeriesToLabels([{data:"2026-01-02",valor:0}],["2026-01-05"],{fillForward:true}))'),'[0]');
 });
 
-test('weekly hybrid display preserves all intermediate rebalance contributions',()=>{
+test('weekly hybrid display preserves changes inside each sleeve',()=>{
   const data=fixture();
   const dates=['2026-01-02','2026-01-05','2026-01-06','2026-01-09','2026-01-16'];
   const levels=[100,110,99,100,120];

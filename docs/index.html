@@ -9,8 +9,9 @@
   <link rel="icon" type="image/png" href="assets/psyche/psyche-symbol.png" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="assets/vendor/imask-7.6.1.min.js"></script>
-  <link rel="stylesheet" href="assets/psyche/asset-details.css?v=20261208-4">
-  <script src="assets/psyche/asset-details.js?v=20261208-4"></script>
+  <link rel="stylesheet" href="assets/psyche/asset-details.css?v=20261224-1">
+  <script src="assets/psyche/retornos.js?v=20261224-1"></script>
+  <script src="assets/psyche/asset-details.js?v=20261224-1"></script>
   <style>
     @font-face{font-family:"Sora";src:url("assets/psyche/Sora-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
     @font-face{font-family:"Source Sans 3";src:url("assets/psyche/SourceSans3-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
@@ -1954,6 +1955,16 @@
     @media(max-width:900px){.quarter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:430px){.quarter-output .quarter-grid{grid-template-columns:1fr}}
   </style>
+  <style>
+    .returns-source{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+    .returns-source button{font:600 14px/1.2 "Source Sans 3",sans-serif;cursor:pointer;color:#1f3552;background:white;border:1px solid #cdd6de;border-radius:9px;min-height:40px;padding:7px 14px}
+    .returns-source [aria-pressed=true]{background:#1f3552;color:white;border-color:#1f3552}
+    .mini-note strong,.mini-note summary{color:#1f3552;font-weight:650}
+    .mini-note details{margin:8px 0;overflow-wrap:anywhere}
+    .mini-note details p{font-size:inherit;margin:6px 0}
+    .mini-note summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:440px){.returns-source button{flex:auto;font-size:13px;min-height:44px;padding:5px 7px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
@@ -2203,7 +2214,7 @@
           <article class="intro-reference"><h4>IPCA</h4><span class="intro-reference-label">Inflação ao consumidor</span><p>O Índice Nacional de Preços ao Consumidor Amplo, do IBGE, acompanha uma cesta de produtos e serviços. Ajuda a avaliar o <strong>poder de compra</strong>: o dinheiro rendeu mais do que os preços subiram no mesmo período?</p></article>
           <article class="intro-reference"><h4>IGP-M</h4><span class="intro-reference-label">Outra medida de inflação</span><p>O Índice Geral de Preços – Mercado, da FGV, reúne preços ao produtor, ao consumidor e da construção. Aparece em reajustes de alguns contratos, como aluguéis. Sua variação pode ser bem diferente da do IPCA.</p></article>
           <article class="intro-reference"><h4>IBOV / Ibovespa</h4><span class="intro-reference-label">Referência para ações brasileiras</span><p>Índice da B3 que acompanha uma carteira teórica de ações representativas da bolsa brasileira. No Radar, ajuda a comparar o desempenho da seleção de ações com uma referência ampla do mercado.</p></article>
-          <article class="intro-reference"><h4>IFIX</h4><span class="intro-reference-label">Referência para fundos imobiliários</span><p>Índice da B3 que acompanha uma carteira de FIIs negociados em bolsa. Nos gráficos deste site, é representado pelo <strong>XFIX11</strong>, um ETF usado como aproximação, chamada de <strong>proxy</strong>. Seu resultado pode diferir do índice.</p></article>
+          <article class="intro-reference"><h4>IFIX</h4><span class="intro-reference-label">Referência para fundos imobiliários</span><p>Índice da B3 que acompanha uma carteira de FIIs negociados em bolsa. Os comparativos usam o fechamento do índice. As coletas antigas registraram o ETF <strong>XFIX11</strong> como aproximação. Seu resultado pode diferir do índice.</p></article>
           <article class="intro-reference"><h4>IMOB</h4><span class="intro-reference-label">Empresas do setor imobiliário</span><p>Índice da B3 de empresas de construção civil e exploração de imóveis. Acompanha <strong>ações de empresas</strong> desse setor; o IFIX acompanha <strong>fundos imobiliários</strong>. São referências com composições e riscos diferentes.</p></article>
           <article class="intro-reference"><h4>S&amp;P 500 e dólar</h4><span class="intro-reference-label">Exposição internacional via IVVB11</span><p>O S&amp;P 500 acompanha grandes empresas dos Estados Unidos. O IVVB11 busca refletir esse índice em reais. Assim, o desempenho das empresas e a variação do dólar frente ao real influenciam o valor da cota.</p></article>
         </div>
@@ -2315,7 +2326,7 @@
         <div class="score-conversion-grid">
           <div class="info-card">
           <h4>Fontes de dados</h4>
-          <table class="table compact-source-table"><caption class="sr-only">Fontes dos dados exibidos no dashboard</caption><tbody><tr><td>FIIs</td><td>Fundsexplorer</td></tr><tr><td>Ações BR</td><td>Fundamentus (tabela pública)</td></tr><tr><td>CDI, IPCA, IGP-M, Selic</td><td>Banco Central do Brasil</td></tr><tr><td>Câmbio</td><td>AwesomeAPI</td></tr><tr><td>Cripto</td><td>CoinGecko · ranking por valor de mercado</td></tr><tr><td>IBOV, IFIX, IMOB</td><td>Yahoo Finance</td></tr></tbody></table>
+          <table class="table compact-source-table"><caption class="sr-only">Fontes dos dados exibidos no dashboard</caption><tbody><tr><td>FIIs</td><td>Fundsexplorer</td></tr><tr><td>Ações BR</td><td>Fundamentus (tabela pública)</td></tr><tr><td>CDI, IPCA, IGP-M, Selic</td><td>Banco Central do Brasil</td></tr><tr><td>Câmbio</td><td>AwesomeAPI</td></tr><tr><td>Cripto</td><td>CoinGecko · ranking por valor de mercado</td></tr><tr><td>IBOV e IFIX</td><td>B3 via G20 Dados. IMOB sem série validada.</td></tr><tr><td>Retorno retrospectivo</td><td>COTAHIST e eventos de capital. Preços sem rendimentos em dinheiro.</td></tr></tbody></table>
         </div>
         <div class="info-card">
           <h4>Sobre o projeto</h4>
@@ -2444,21 +2455,21 @@
       <div id="hybridResults">
       <div class="panel wide">
         <h3>Desempenho comparado</h3>
-        <p>Compare a Carteira Híbrida com o Top 20 de Ações, o Top 20 de FIIs, o CDI, o IFIX e o IPCA na mesma janela. Ao passar sobre um ponto, confira a data de referência quando o dado for anterior.</p>
+        <p>A curva simula um aporte inicial em frações ideais. Os pesos variam com o mercado. Só as seleções dentro dos Top 20 mudam a cada composição. Na rotina trimestral, reúna aportes e proventos e direcione o caixa aos blocos abaixo da meta, sem vender para corrigir pesos. Use “Rebalancear minha carteira” para informar seus valores.</p>
         <div class="chart-box"><canvas id="hybridPortfolioChart" role="img" aria-label="Desempenho da Carteira Híbrida com os percentuais escolhidos comparado aos principais benchmarks"></canvas></div>
         <div class="mini-note" id="hybridPortfolioNote"></div>
         <div id="hybridUnavailable" class="empty hybrid-empty" hidden></div>
         <div class="hybrid-table-wrap" role="region" aria-label="Resultados e proventos estimados" tabindex="0">
           <table class="table hybrid-table">
             <caption class="sr-only">Composição, resultado e contribuição da Carteira Híbrida com os percentuais escolhidos</caption>
-            <thead><tr><th>Componente</th><th>Alocação</th><th>Resultado no período</th><th>Contribuição ponderada</th><th>Resultado estimado (R$)</th><th>Proventos estimados (R$)</th></tr></thead>
+            <thead><tr><th>Componente</th><th>Alocação</th><th>Resultado no período</th><th>Contribuição ponderada</th><th>Resultado estimado (R$)</th><th>DY atual em 12 meses (R$)</th></tr></thead>
             <tbody id="hybridCompositionBody"></tbody>
           </table>
         </div>
-        <p class="chart-explain"><b>Proventos estimados:</b> aplica o DY dos últimos 12 meses da seleção atual de ações e FIIs ao valor alocado e à duração da janela. É uma estimativa bruta, sem reinvestimento e separada do resultado. Os pagamentos efetivos dependem da data com e da distribuição de cada ativo. CDI e IVVB11 ficam fora desta estimativa.</p>
+        <p class="chart-explain"><b>Referência anual separada da curva.</b> A última coluna multiplica o valor alocado pelo DY de 12 meses da seleção da coleta. Não representa os proventos do período nem entra na rentabilidade. Os pagamentos efetivos dependem da data com e da distribuição de cada ativo. CDI e IVVB11 ficam fora desta estimativa.</p>
         <div class="holdings-grid" id="hybridHoldings"></div>
-        <div class="hybrid-method"><span>Simulação histórica: pesos reaplicados a cada nova composição semanal</span><span>Sem custos e impostos</span><span>Carteiras Top 20 igualmente ponderadas</span><span>Contribuições exibidas com 3 casas decimais</span><span>Proventos não reinvestidos nas séries Top 20</span></div>
-        <div class="chart-explain"><b>Como ler:</b> os percentuais escolhidos são aplicados em cada intervalo de rebalanceamento. A soma das contribuições acumuladas forma o resultado da carteira no período. O resultado em reais multiplica o aporte pela contribuição de cada bloco; é uma simulação do período histórico, sem custos e impostos. O saldo teórico soma o aporte ao resultado. O gráfico e essa estimativa usam os pesos teóricos, sem o arredondamento de quantidades das compras.</div>
+        <div class="hybrid-method"><span>Revisão trimestral com aportes e proventos</span><span>Sem custos e impostos</span><span>Carteiras Top 20 igualmente ponderadas</span><span>Contribuições exibidas com 3 casas decimais</span><span>Proventos não reinvestidos nas séries Top 20</span></div>
+        <div class="chart-explain"><b>Como ler:</b> os percentuais escolhidos valem na abertura de cada trecho independente. A soma das contribuições acumuladas forma o resultado da carteira no período. O resultado em reais multiplica o aporte pela contribuição de cada bloco; é uma simulação do período histórico, sem custos e impostos. O saldo teórico soma o aporte ao resultado. O gráfico e essa estimativa usam os pesos teóricos, sem o arredondamento de quantidades das compras.</div>
       </div>
       </div>
       </div>
@@ -2521,6 +2532,11 @@
 
     <section id="recorrentes" class="top20-view" aria-label="Recorrentes" hidden>
       <div class="section-head"><div><h2>Recorrentes</h2><p class="desc">Ativos que já apareceram no Top 20, ordenados por número de aparições e score médio.</p></div><button type="button" id="recorrentesCsv" class="csv-download" aria-label="Baixar CSV: Ranking histórico de recorrência de ações e FIIs no Top 20">Baixar CSV</button></div>
+      <div class="asset-origins" role="group" aria-label="Origem da recorrência">
+        <button type="button" class="asset-detail-tab" data-recurring-origin="coletas" aria-pressed="true">Coletas do Radar</button>
+        <button type="button" class="asset-detail-tab" data-recurring-origin="simulacao" aria-pressed="false">Simulação retrospectiva</button>
+      </div>
+      <p id="recorrentes-origem" class="mini-note" role="status"></p>
       <section class="panel wide recurring-block" aria-labelledby="recorrentes-acoes-title">
         <div class="recurring-head"><div><h3 id="recorrentes-acoes-title">Ações recorrentes</h3><p id="recorrentes-acoes-count" aria-live="polite"></p></div><div class="toolbar"><label class="sr-only" for="recorrentes-acoes-search">Buscar ação recorrente</label><input id="recorrentes-acoes-search" class="search" type="search" placeholder="Buscar ação ou empresa…"></div></div>
         <div class="recurring-strip" id="recorrentes-acoes-grid" role="region" aria-label="Cards de ações recorrentes" tabindex="0"></div>
@@ -2531,7 +2547,7 @@
         <div class="recurring-strip" id="recorrentes-fiis-grid" role="region" aria-label="Cards de FIIs recorrentes" tabindex="0"></div>
         <input type="range" class="recurring-scroll" id="recorrentes-fiis-scroll" data-recurring-scroll aria-controls="recorrentes-fiis-grid" aria-label="Rolar os cards de FIIs recorrentes" min="0" max="100" value="0" hidden>
       </section>
-      <p class="chart-explain">O score médio considera as aparições no Top 20. Preço, DY e múltiplo usam a coleta mais recente. Um traço indica dado indisponível.</p>
+      <p id="recorrentes-nota" class="chart-explain">O score médio considera as aparições no Top 20. Preço, DY e múltiplo usam a coleta mais recente. Um traço indica dado indisponível.</p>
     </section>
 
 
@@ -2543,7 +2559,7 @@
         <div class="ml-evolution-head">
           <div class="ml-evolution-copy">
             <h3>Evolução da performance</h3>
-            <p>Retorno realmente observado sete dias após cada previsão, comparando o Top 20 escolhido por cada modelo.</p>
+            <p>Variação de preço entre coletas do Top 20 original de cada modelo. Ajustes de unidade preservam as previsões. Preços sem liquidez podem não ser executáveis.</p>
           </div>
           <div class="ml-chart-controls" aria-label="Filtros do gráfico de performance dos modelos">
             <div class="ml-control-group" role="group" aria-label="Classe de ativos">
@@ -2606,10 +2622,10 @@
     <section id="indicadores" class="section" role="tabpanel" aria-labelledby="tab-indicadores" aria-hidden="true">
       <div class="section-head"><div><h2>Indicadores</h2><p class="desc">Mercado, juros, inflação e câmbio em blocos separados para leitura mais limpa.</p></div></div>
       <div class="charts">
-        <div class="panel"><h3>Mercado · IBOV e IFIX</h3><p>Índices em base 100 para comparação visual.</p><div class="chart-box"><canvas id="marketChart" role="img" aria-label="Comparação em base 100 entre IBOV e IFIX"></canvas></div><div class="chart-explain"><b>Como ler:</b> os dois índices partem do mesmo valor inicial. Assim, o gráfico compara crescimento relativo, e não pontos absolutos do índice.</div></div>
+        <div class="panel"><h3>Mercado · IBOV e IFIX</h3><p>Variação percentual dos fechamentos da B3 via G20 Dados, por semana disponível.</p><div class="chart-box"><canvas id="marketChart" role="img" aria-label="Comparação em percentual entre IBOV e IFIX"></canvas></div><div class="chart-explain"><b>Como ler:</b> os dois índices partem do mesmo valor inicial. Assim, o gráfico compara crescimento relativo, e não pontos absolutos do índice.</div></div>
         <div class="panel"><h3>Macro · IPCA, IGP-M e Selic</h3><p>IPCA acumulado em 12 meses, IGP-M mensal e meta Selic.</p><div class="chart-box"><canvas id="macroChart" role="img" aria-label="Evolução histórica de IPCA, IGP-M e Selic" aria-describedby="macroChartSources macroChartExplain"></canvas></div><div class="mini-note" id="macroChartSources" aria-live="polite"></div><div class="chart-explain" id="macroChartExplain"><b>Como ler:</b> mostramos uma observação por semana, em degraus. Entre registros, mantemos o último valor da série. Isso não cria uma nova divulgação mensal de IPCA ou IGP-M. A referência original de cada ponto aparece no tooltip e no CSV.</div></div>
-        <div class="panel wide"><h3>Carteira FIIs Top 20</h3><p>Retorno acumulado da carteira real registrada no histórico contra IFIX, IMOB e CDI. Todos começam em 100 na primeira data da carteira.</p><div class="chart-box"><canvas id="proxyFiisChart" role="img" aria-label="Carteira FIIs Top 20 comparada a IFIX, IMOB e CDI"></canvas></div><div class="mini-note" id="proxyFiisNote"></div><div class="chart-explain"><b>Como ler:</b> IFIX representa fundos imobiliários, IMOB representa o setor imobiliário listado e CDI representa a referência de renda fixa. A carteira precisa superar essas linhas para mostrar valor incremental.</div></div>
-        <div class="panel wide"><h3>Carteira Ações Top 20</h3><p>Retorno acumulado da carteira real registrada no histórico contra IBOV, IPCA e CDI. Todos começam em 100 na primeira data da carteira.</p><div class="chart-box"><canvas id="proxyAcoesChart" role="img" aria-label="Carteira Ações Top 20 comparada a IBOV, IPCA e CDI"></canvas></div><div class="mini-note" id="proxyAcoesNote"></div><div class="chart-explain"><b>Como ler:</b> IBOV mede a bolsa brasileira, IPCA mede inflação e CDI mede a alternativa conservadora. O objetivo é ver se o ranking de ações compensa o risco assumido.</div></div>
+        <div class="panel wide"><h3>Carteira FIIs Top 20</h3><p>Compare a variação de preço do Top 20 com IFIX, IMOB e CDI. Cada trecho começa em 0% e usa a mesma data-base para todas as curvas.</p><div class="chart-box"><canvas id="proxyFiisChart" role="img" aria-label="Carteira FIIs Top 20 comparada a IFIX, IMOB e CDI"></canvas></div><div class="mini-note" id="proxyFiisNote"></div><div class="chart-explain"><b>Como ler:</b> IFIX representa fundos imobiliários, IMOB representa o setor imobiliário listado e CDI representa a referência de renda fixa. Leve em conta as diferenças no tratamento de proventos.</div></div>
+        <div class="panel wide"><h3>Carteira Ações Top 20</h3><p>Compare a variação de preço do Top 20 com IBOV, IPCA e CDI. Cada trecho começa em 0% e usa a mesma data-base para todas as curvas.</p><div class="chart-box"><canvas id="proxyAcoesChart" role="img" aria-label="Carteira Ações Top 20 comparada a IBOV, IPCA e CDI"></canvas></div><div class="mini-note" id="proxyAcoesNote"></div><div class="chart-explain"><b>Como ler:</b> IBOV mede a bolsa brasileira, IPCA mede inflação e CDI mede a alternativa conservadora. O objetivo é ver se o ranking de ações compensa o risco assumido.</div></div>
         <div class="panel wide"><h3>Câmbio e cripto</h3><p>Cotações do snapshot e as cinco maiores criptomoedas por valor de mercado. A variação diária é uma métrica da fonte. Dados ausentes podem ser consultados ao abrir o painel, sem atualizar o ranking semanal.</p><div id="fxGrid" class="market-data-sections"></div></div>
       </div>
 
@@ -2666,7 +2682,9 @@
             if(raw == null || !Number.isFinite(Number(raw))) return;
             const label = opts.suffix === '%' ? `${Number(raw) >= 0 ? '+' : ''}${fmtNum(raw,1)}%` : String(raw);
             if(Number(raw) === 0 && opts.hideZero) return;
-            ctx.fillText(label, bar.x, bar.y - 7);
+            const pad=ctx.measureText(label).width/2+2;
+            const x=Math.max(chart.chartArea.left+pad,Math.min(chart.chartArea.right-pad,bar.x));
+            ctx.lineWidth=3;ctx.strokeStyle='rgba(255,252,246,.93)';ctx.strokeText(label,x,Math.max(chart.chartArea.top+12,bar.y-7));ctx.fillText(label,x,Math.max(chart.chartArea.top+12,bar.y-7));
           });
         });
         ctx.restore();
@@ -2728,7 +2746,11 @@
     }
     async function loadDate(date){
       state.selectedDate = date;
-      state.data = await fetch(`data/${date}.json`, {cache:'no-store'}).then(r=>r.json());
+      const snapshot=await fetch('data/'+date+'.json',{cache:'no-store'}).then(r=>r.json());
+      const returns=await RadarReturns.load(snapshot);
+      if(state.selectedDate!==date) return;
+      state.returns=returns;
+      state.data=snapshot;
       state.snapshotCache[date] = state.data;
       window.__radarLatestPayload = state.data;
       const dataBase = state.data.data || date;
@@ -2858,9 +2880,17 @@
       target.innerHTML=overviewLeaderColumn('Ações','acao',state.data.acoes)+overviewLeaderColumn('FIIs','fii',state.data.fiis);
     }
 
-    function recurringCard(rec,rank,type){
+    function recurringCard(rec,rank,type,coverage){
       const isFii=type==='fiis';
       const ticker=rec.ticker || rec.Ticker || '—';
+      if(coverage){
+        const metrics=[['Aparições',rec.aparicoes+' de '+coverage.total],['Melhor posição','#'+rec.melhor_posicao],
+          ['Última nota',fmtNum(rec.ultima_nota,1)],['Corte na aparição',fmtNum(rec.ultimo_corte,1)]];
+        return `<article class="asset-card recurring-card ${isFii?'fii':'acao'}" data-asset-card data-asset-origin="simulacao" data-asset-type="${isFii?'fii':'acao'}" data-asset-ticker="${escapeAttr(ticker)}">
+          <div class="asset-top"><div><h4 class="ticker"><button class="asset-name-button" type="button" data-asset-open>${escapeAttr(ticker)}</button></h4><div class="name">Top 20 simulado</div></div><span class="rank" aria-label="Posição ${rank}">#${rank}</span></div>
+          ${scoreBar(rec.score_medio,'Score médio')}<div class="metrics">${metrics.map(([label,value])=>metric(label,value,'',null)).join('')}</div>
+          <p class="recurring-last">Última aparição · ${fmtDateShort(rec.ultima_aparicao)}</p></article>`;
+      }
       const name=isFii ? rec.setor || 'Setor não informado' : rec.empresa || 'Empresa não informada';
       const style=isFii ? ` style="--sector-color:${sectorColor(name)}"` : '';
       const metrics=[['Aparições',fmtNum(rec.aparicoes,0)],['Preço',fmtMoney(rec.preco_atual)],['DY',fmtPct(rec.dy_atual)],
@@ -2885,20 +2915,38 @@
       slider.value=limit>0 ? String(Math.round(100*grid.scrollLeft/limit)) : '0';
     }
     function renderRecorrentes(){
-      const {acoes=[],fiis=[]}=state.data.recorrentes||{};
+      const trial=state.recurringOrigin==='simulacao', date=state.selectedDate||state.data.data;
+      const summaries={};
+      const available=trial&&state.recurringPayload;
+      if(available)for(const group of ['acoes','fiis']){
+        const api=window.PsycheAssetDetails;
+        summaries[group]=api.simulationSummary(api.simulationWindow(state.recurringPayload,group,date));
+      }
+      const {acoes=[],fiis=[]}=trial?{acoes:summaries.acoes?.rows,fiis:summaries.fiis?.rows}:state.data.recorrentes||{};
+      const status=document.getElementById('recorrentes-origem');
+      status.textContent=trial?(available?'Simulação semanal com dados revistos de B3, CVM, G20 Dados e avisos de proventos. A cobertura parcial do DY pode mudar o ranking.':
+        state.recurringError?'Simulação indisponível. Selecione a simulação novamente para tentar carregar.':'Carregando a simulação…'):
+        'Recorrência registrada na coleta do Radar de '+fmtDateShort(date)+'.';
+      document.getElementById('recorrentes-nota').textContent=trial?
+        'Cada presença vale uma semana. A média usa apenas as aparições do código no Top 20. Última nota e corte correspondem à última aparição. A simulação não informa preços individuais.':
+        'O score médio considera as aparições no Top 20. Preço, DY e múltiplo usam a coleta mais recente. Um traço indica dado indisponível.';
       const normalize=text=>String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       for(const [type,rows] of [['acoes',acoes],['fiis',fiis]]){
         const input=document.getElementById(`recorrentes-${type}-search`);
         const grid=document.getElementById(`recorrentes-${type}-grid`);
         const slider=document.getElementById(`recorrentes-${type}-scroll`);
         const count=document.getElementById(`recorrentes-${type}-count`);
+        input.placeholder=trial?'Buscar por código…':type==='acoes'?'Buscar ação ou empresa…':'Buscar FII ou setor…';
+        const coverage=summaries[type];
         const ranked=rows.map((rec,index)=>({rec,rank:index+1}));
         const apply=()=>{
           const search=normalize(input.value.trim());
           const matches=ranked.filter(({rec})=>[rec.ticker||rec.Ticker,rec.empresa,rec.setor].some(value=>normalize(value).includes(search)));
           count.textContent=search ? `${matches.length} de ${rows.length} ativos` : `${rows.length} ${rows.length===1?'ativo':'ativos'} no histórico`;
-          const empty=rows.length?'Nenhum ativo encontrado.':'Sem histórico nesta classe.';
-          grid.innerHTML=matches.length ? matches.map(({rec,rank})=>recurringCard(rec,rank,type)).join('') : `<div class="empty">${empty}</div>`;
+          if(coverage?.total)count.textContent+=' · '+coverage.total+' semanas de '+fmtDateShort(coverage.first)+' a '+fmtDateShort(coverage.last)+
+            (coverage.gaps?' · '+coverage.gaps+' sem ranking':'')+' · '+coverage.sensitive+' com menos de 20 posições nas verificações adicionais';
+          const empty=rows.length?'Nenhum ativo encontrado.':trial&&!available?(state.recurringError?'Simulação indisponível.':'Carregando…'):'Sem histórico nesta classe.';
+          grid.innerHTML=matches.length ? matches.map(({rec,rank})=>recurringCard(rec,rank,type,coverage)).join('') : `<div class="empty">${empty}</div>`;
           grid.scrollLeft=0;
           syncRecurringScroll(grid,slider);
         };
@@ -2907,8 +2955,20 @@
       }
       const csv=document.getElementById('recorrentesCsv');
       csv.disabled=!acoes.length&&!fiis.length;
-      csv.onclick=()=>downloadCsv('Ranking histórico de recorrência de ações e FIIs no Top 20',recurringCsvRows(acoes,fiis));
+      csv.onclick=()=>trial?downloadCsv('Recorrência simulada no Top 20',window.PsycheAssetDetails.summaryCsv(summaries)):
+        downloadCsv('Ranking histórico de recorrência de ações e FIIs no Top 20',recurringCsvRows(acoes,fiis));
     }
+    document.querySelectorAll('[data-recurring-origin]').forEach(button=>button.addEventListener('click',async()=>{
+      state.recurringOrigin=button.dataset.recurringOrigin;
+      document.querySelectorAll('[data-recurring-origin]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      state.recurringError=false;
+      if(!state.data)return;
+      renderRecorrentes();
+      if(state.recurringOrigin!=='simulacao'||state.recurringPayload)return;
+      try{state.recurringPayload=await window.PsycheAssetDetails.loadSimulation();}
+      catch{state.recurringError=true;}
+      if(state.recurringOrigin==='simulacao')renderRecorrentes();
+    }));
 
 
     function mlAssetCell(rec){
@@ -2979,7 +3039,7 @@
         const modelColor=ML_MODEL_COLORS[model]||chartPalette[models.indexOf(model)%chartPalette.length];
         return {
           label:model,
-          data:metaRows.map(row=>row?Number(row[valueKey])*metric.scale:null),
+          data:metaRows.map(row=>finite(row?.[valueKey])?Number(row[valueKey])*metric.scale:null),
           metaRows,
           color:isScoreTop?modelColor:colorWithAlpha(modelColor,.58),
           borderWidth:isScoreTop?3.8:1.35,
@@ -3017,7 +3077,8 @@
       const datasets=evolution.datasets.map(dataset=>({...dataset,data:positions.map(index=>dataset.data[index]),metaRows:positions.map(index=>dataset.metaRows?.[index])}));
       if(!labels.length||!datasets.length){
         if(summary) summary.innerHTML=mlEvolutionStat('Histórico','Em formação','Aguardando a primeira janela válida');
-        if(note) note.innerHTML='<span class="warning-dot"></span>O gráfico aparecerá assim que houver uma métrica realizada para este universo.';
+        if(note&&state.data.erroAuditoria) note.textContent='Não foi possível validar a revisão dos modelos. Recarregue o painel.';
+        else if(note) note.innerHTML='<span class="warning-dot"></span>O gráfico aparecerá assim que houver uma métrica realizada para este universo.';
         emptyLineChart('mlPerformanceChart','Aguardando histórico validado dos modelos');
         return;
       }
@@ -3038,6 +3099,9 @@
       if(note) note.innerHTML=realized
         ? `<span class="warning-dot"${minWindows>=5?' style="background:var(--good)"':''}></span>${minWindows} ${minWindows===1?'janela realizada':'janelas realizadas'} por modelo supervisionado. O Score Top possui histórico anterior porque já existia antes da ativação do ML.`
         : '<span class="warning-dot"></span>Exibindo temporariamente resumos acumulados; a série realizada de 7 dias ainda não foi exportada neste snapshot.';
+      if(note&&state.data.modelos_ml?.auditoria&&state.mlChartType==='ACAO'&&labels.includes('2026-11-02')){
+        note.append(' Na janela de 02 a 09/11/2026 foram aplicados os grupamentos de SEQL3 (150 para 1) e TCSA3 (10 para 1).');
+      }
       makeChart('mlPerformanceChart',{
         type:'line',
         data:{labels,datasets},
@@ -3057,7 +3121,8 @@
                 const row=context?.dataset.metaRows?.[context.dataIndex];
                 if(!row) return '';
                 if(row.Data_Resultado||row.Ativos_Avaliados){
-                  return `Resultado ${fmtDateShort(row.Data_Resultado)} · Top ${row.Ativos_Top20||20}/${row.Ativos_Avaliados||'—'} ativos`;
+                  const audit=row.Ativos_Ajustados_Top20!=null?' · ajustes '+row.Ativos_Ajustados_Top20+' · sem liquidez '+row.Ativos_Sem_Liquidez_Top20:'';
+                  return `Resultado ${fmtDateShort(row.Data_Resultado)} · Top ${row.Ativos_Top20||20}/${row.Ativos_Avaliados||'—'} ativos`+audit;
                 }
                 const confidence=finite(row.Confiabilidade_Pct)?` · confiança ${fmtNum(row.Confiabilidade_Pct,1)}%`:'';
                 return `${row.Janelas_Validas??'—'} janelas válidas${confidence}`;
@@ -3066,7 +3131,7 @@
           },
           scales:{
             x:{title:axisTitle('Data da previsão · resultado 7 dias depois'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
-            y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
+            y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.scale===100?fmtNum(value,1)+(metric.axis.includes('p.p.')?' p.p.':'%'):metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
           }
         })
       });
@@ -3208,7 +3273,7 @@
       // Benchmarks precisam ter cores próprias; antes IFIX/IMOB herdavam a cor de FII
       // e IBOV herdava a cor de Ações, deixando várias linhas iguais.
       if(l.includes('ibov')) return '#356589';
-      if(l.includes('ifix')) return '#B29153';
+      if(l.includes('ifix')) return '#855389';
       if(l.includes('imob')) return '#6F5C8F';
       if(l.includes('cdi')) return '#1E6B57';
       if(l.includes('ipca')) return '#70839A';
@@ -3239,7 +3304,7 @@
       (cfg?.data?.datasets||[]).forEach((ds,index)=>{
         const c=ds.color || datasetColor(ds.label,index);
         const benchmark=isBenchmarkLabel(ds.label);
-        const lineColor=benchmark ? colorWithAlpha(c,.38) : c;
+        const lineColor=benchmark ? colorWithAlpha(c,.75) : c;
         const pointColor=benchmark ? colorWithAlpha(c,.56) : c;
         ds.borderColor=lineColor;
         ds.backgroundColor=cfg.type==='bar' ? lineColor : lineColor;
@@ -3248,7 +3313,7 @@
         ds.hoverBackgroundColor=pointColor;
         if(benchmark){
           ds.borderWidth = Math.min(Number(ds.borderWidth || 1.8), 1.8);
-          ds.pointRadius = Math.min(Number(ds.pointRadius || 1.5), 1.5);
+          ds.pointRadius = Math.min(Number(ds.pointRadius ?? 1.5), 1.5);
         }
         if(ds.label && String(ds.label).toLowerCase().includes('carteira')) ds.borderWidth = ds.borderWidth || 3;
       });
@@ -3305,8 +3370,9 @@
       const xTitle=chart.options?.scales?.x?.title?.text;
       const xHeader=chart.options?.scales?.x?.type==='linear'&&xTitle?xTitle:chart.config?.type==='bar'?'Faixa de score':'Data';
       const provenance=datasets.filter(dataset=>Array.isArray(dataset.referenceDates));
-      const header=[xHeader,...datasets.map(dataset=>`${dataset.label}${unit?' · '+unit:''}`),...provenance.map(dataset=>`Referência original · ${dataset.label}`)];
-      return [header,...labels.map((label,index)=>[label,...datasets.map(dataset=>dataset.data[index]?.y??dataset.data[index]??''),...provenance.map(dataset=>dataset.referenceDates[index]||'')])];
+      const withOrigin=datasets[0].bases;
+      const header=[xHeader,...(withOrigin?['Origem','Base do trecho']:[]),...datasets.map(dataset=>`${dataset.label}${unit?' · '+unit:''}`),...provenance.map(dataset=>`Referência original · ${dataset.label}`)];
+      return [header,...labels.map((label,index)=>[label,...(withOrigin?[datasets[0].origin,withOrigin[index]]:[]),...datasets.map(dataset=>dataset.data[index]?.y??dataset.data[index]??''),...provenance.map(dataset=>dataset.referenceDates[index]||'')])];
     }
     function ensureCsvControls(){
       document.querySelectorAll('table,canvas,#hybridDistributionBar').forEach((target,index)=>{
@@ -3569,7 +3635,9 @@
     }
     function base100ToReturn(arr){ return (arr||[]).map(x=>({data:x.data, valor:Number(x.valor)-100})); }
     function renderMarketChart(){
-      const ibov=benchmarkBase100('IBOV'), ifix=benchmarkBase100('IFIX');
+      const indices=state.returns?.indices?.series;
+      const closed=name=>(indices?.[name]||[]).filter(p=>p.data<=state.selectedDate);
+      const ibov=closed('IBOV'), ifix=closed('IFIX');
       const allLabels=[...new Set([...ibov,...ifix].map(x=>String(x.data)))].sort();
       ensureChartPeriodControls('marketChart',allLabels);
       const labels=filteredLabelsForPeriod(allLabels,'marketChart');
@@ -3578,8 +3646,8 @@
         return;
       }
       makeChart('marketChart',{type:'line',data:{labels,datasets:[
-        {label:'IBOV',data:alignedReturnForWindow(ibov,labels),spanGaps:true,tension:.25},
-        {label:'IFIX',data:alignedReturnForWindow(ifix,labels),spanGaps:true,tension:.25}
+        {label:'IBOV',data:alignedReturnForWindow(ibov,labels),spanGaps:false,tension:.25},
+        {label:'IFIX',data:alignedReturnForWindow(ifix,labels),spanGaps:false,tension:.25}
       ]},options:baseOptions({interaction:{mode:'index',intersect:false},scales:{x:{title:axisTitle('Data')},y:{title:axisTitle('Retorno (%)'),ticks:{callback:v=>Number.isFinite(Number(v))?`${fmtNum(Number(v),1)}%`:v},grid:{color:(ctx)=>ctx.tick.value===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:(ctx)=>ctx.tick.value===0?2:1}}}})});
     }
     function seriesEndDate(records){
@@ -3773,7 +3841,7 @@
       const bench=lastNumeric((datasets||[]).find(ds=>String(ds.label).toUpperCase()===principal)?.data);
       const cdiPart=cdi==null?'sem comparação disponível contra o CDI':`${diffPhrase(mainLast-cdi)} CDI`;
       const benchPart=bench==null?`sem comparação disponível contra o ${principal}`:`${diffPhrase(mainLast-bench)} ${principal}`;
-      return `A carteira de ${assetType} ficou ${cdiPart} e ${benchPart}, com retorno de ${mainLast>=0?'+':''}${fmtNum(mainLast,2)}% no período selecionado.`;
+      return `A carteira de ${assetType} ficou ${cdiPart} e ${benchPart}, com retorno de ${mainLast>=0?'+':''}${fmtNum(mainLast,2)}% no trecho indicado.`;
     }
 const CHART_PERIODS = {
       '1M': {months:1, label:'1M'},
@@ -4012,18 +4080,14 @@ const CHART_PERIODS = {
         HYBRID_KEYS.forEach(key=>componentReturns.contributions[key]=weights[key]===0?0:null);
         return {weightedReturn:labels.map(()=>null),componentReturns};
       }
-      let portfolioValue=100;
       const weightedReturn=labels.map((_,index)=>{
-        if(index===0) return 0;
-        const previousPortfolio=portfolioValue;
-        let intervalReturn=0;
+        let total=0;
         for(const key of activeKeys){
-          const componentIntervalReturn=Number(levels[key][index])/Number(levels[key][index-1])-1;
-          intervalReturn+=weights[key]*componentIntervalReturn;
-          componentReturns.contributions[key]+=previousPortfolio*weights[key]*componentIntervalReturn;
+          const change=100*(levels[key][index]/levels[key][0]-1);
+          componentReturns.contributions[key]=weights[key]*change;
+          total+=componentReturns.contributions[key];
         }
-        portfolioValue=previousPortfolio*(1+intervalReturn);
-        return portfolioValue-100;
+        return total;
       });
       return {weightedReturn,componentReturns};
     }
@@ -4222,7 +4286,7 @@ const CHART_PERIODS = {
         const componentReturn=componentReturns?.[component.chave];
         const weightPct=hybridSettings.weights[component.chave]*100;
         const contribution=weightPct===0?0:componentReturns?.contributions?.[component.chave]??null;
-        const proventos=estimateHybridProventos(state.data,component.chave,hybridSettings.amount,weightPct/100,periodDays);
+        const proventos=estimateHybridProventos(state.data,component.chave,hybridSettings.amount,weightPct/100,365);
         return {component,componentReturn,contribution,weightPct,estimatedCents:hybridEstimatedCents(contribution),proventos};
       });
       const totalContribution=calculated.every(item=>finite(item.contribution))?calculated.reduce((sum,item)=>sum+Number(item.contribution),0):null;
@@ -4254,6 +4318,11 @@ const CHART_PERIODS = {
       const note=document.getElementById('hybridPortfolioNote');
       const unavailable=document.getElementById('hybridUnavailable');
       renderHybridHoldings(hybrid);
+      if(state.returns){
+        if(unavailable) unavailable.hidden=true;
+        return RadarReturns.render('hybridPortfolioChart','hybridPortfolioNote','hibrida',
+          'Carteira Híbrida · '+hybridProfileName(),['Top 20 Ações','Top 20 FIIs','CDI','IFIX','IVVB11'],'',hybrid);
+      }
 
       if(!hybrid.disponivel || !(hybrid.serie||[]).length){
         document.querySelectorAll('.chart-ai[data-chart="hybridPortfolioChart"]').forEach(item=>item.remove());
@@ -4361,7 +4430,7 @@ const CHART_PERIODS = {
       }else if(hybridFirst!==first||hybridLast!==last){
         hybridRange=` A curva e a tabela da Carteira Híbrida cobrem ${dateRange(hybridFirst,hybridLast)}.`;
       }
-      if(note) note.textContent=`Janela do gráfico ${dateRange(first,last)} · ${hybridProfileName()} · uma observação por semana.${hybridRange} Pesos-alvo reaplicados a cada nova composição semanal.${hybridCoverageNote(state.data)}`;
+      if(note) note.textContent=`Janela do gráfico ${dateRange(first,last)} · ${hybridProfileName()} · uma observação por semana.${hybridRange} Pesos iniciais sem vendas para restaurar proporções.${hybridCoverageNote(state.data)}`;
       const periodDays=hybridFirst&&hybridLast ? (Date.parse(hybridLast)-Date.parse(hybridFirst))/86400000 : 0;
       renderHybridTable(hybrid,componentReturns,periodDays);
       const totalReturn=lastNumeric(displayedReturn);
@@ -4403,10 +4472,11 @@ const CHART_PERIODS = {
       const ifixLast=lastNumeric((datasets||[]).find(dataset=>dataset.label==='IFIX')?.data);
       const ifixDiff=mainLast!=null&&ifixLast!=null?mainLast-ifixLast:null;
       const warning=isMixed?'A carteira usa 50% em cada classe a cada observação semanal, sem custos, impostos ou reinvestimento de proventos.':isFiis?'a carteira de FIIs considera a variação dos preços e não reinveste os proventos. O gráfico não representa o retorno total recebido pelo cotista.':'Carteira igualmente ponderada, reaplicada a cada nova composição e sem custos ou impostos.';
-      target.innerHTML=`<div class="performance-stats">${metric(isMixed?'Retorno 50/50':'Retorno Top 20',mainLast,mainLast==null?'':mainLast>=0?'good':'bad')}${metric(`Excesso vs ${principal}`,benchmarkDiff,benchmarkDiff==null?'':benchmarkDiff>=0?'good':'bad',' p.p.')}${isMixed?metric('Excesso vs IFIX',ifixDiff,ifixDiff==null?'':ifixDiff>=0?'good':'bad',' p.p.'):''}${metric('Excesso vs CDI',cdiDiff,cdiDiff==null?'':cdiDiff>=0?'good':'bad',' p.p.')}${metric('Pior queda observada',drawdown,drawdown==null?'':drawdown>=0?'good':'bad')}</div><p class="performance-copy">${summary}</p><div class="performance-warning"><b>${isFiis?'Leitura parcial':'Metodologia'}:</b> ${warning}</div>`;
+      target.innerHTML=`<div class="performance-stats">${metric(isMixed?'Retorno 50/50':'Retorno Top 20',mainLast,mainLast==null?'':mainLast>=0?'good':'bad')}${metric(`Excesso vs ${principal}`,benchmarkDiff,benchmarkDiff==null?'':benchmarkDiff>=0?'good':'bad',' p.p.')}${isMixed?metric('Excesso vs IFIX',ifixDiff,ifixDiff==null?'':ifixDiff>=0?'good':'bad',' p.p.'):''}${metric('Excesso vs CDI',cdiDiff,cdiDiff==null?'':cdiDiff>=0?'good':'bad',' p.p.')}${metric('Pior queda do trecho',drawdown,drawdown==null?'':drawdown>=0?'good':'bad')}</div><p class="performance-copy">${summary}</p><div class="performance-warning"><b>${isFiis?'Leitura parcial':'Metodologia'}:</b> ${warning}</div>`;
     }
     function renderPortfolioComparison(chartId,noteId,comparisonKey,portfolioLabel,benchmarkNames,summaryId=''){
       const note=document.getElementById(noteId);
+      if(state.returns) return RadarReturns.render(chartId,noteId,comparisonKey,portfolioLabel,benchmarkNames,summaryId);
       let comp=portfolioComparisonData(comparisonKey);
       let carteira=comp.carteira||[];
       if(comp.unavailable){
@@ -4863,7 +4933,7 @@ const CHART_PERIODS = {
     window.addEventListener('hashchange',openSectionAnchor);
     openSectionAnchor();
     ensureCsvControls();
-    if(window.PsycheAssetDetails) window.PsycheAssetDetails.setup(state);
+    if(window.PsycheAssetDetails) window.PsycheAssetDetails.setup(state,{downloadCsv});
     init();
     setTimeout(syncStickyTabBar,300);
   </script>

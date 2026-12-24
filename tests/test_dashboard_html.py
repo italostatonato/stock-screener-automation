@@ -32,7 +32,7 @@ def test_dashboard_tabs_e_buscas_tem_rotulos_acessiveis():
 def test_dashboard_graficos_tem_descricao_e_textos_revisados():
     assert HTML.count('role="img" aria-label=') >= 9
     assert "Índices em para comparação visual" not in HTML
-    assert "Índices em base 100 para comparação visual" in HTML
+    assert "Variação percentual dos fechamentos da B3 via G20 Dados" in HTML
     assert "Carteira FIIs Top 20 ·" not in HTML
     assert "Carteira Ações Top 20 ·" not in HTML
 
@@ -84,8 +84,8 @@ def test_dashboard_hibrida_exibe_novos_pesos_e_serie_rebalanceada():
     assert 'for="hybridAmount"' in HTML
     assert 'aria-describedby="hybridWeightStatus"' in HTML
     assert "const HYBRID_TARGET_WEIGHTS={acoes_top20:.30,fiis_top20:.30,cdi:.20,ivvb11:.20}" in HTML
-    assert "portfolioValue=previousPortfolio*(1+intervalReturn)" in HTML
-    assert "Pesos-alvo reaplicados a cada nova composição semanal" in HTML
+    assert "componentReturns.contributions[key]=weights[key]*change" in HTML
+    assert "Revisão trimestral com aportes e proventos" in HTML
 
 
 def test_dashboard_exibe_sete_indicadores_com_pesos_iguais_por_classe():

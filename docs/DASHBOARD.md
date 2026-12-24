@@ -85,26 +85,18 @@ No Radar Semanal, o [histórico recalculado](https://italostatonato.github.io/st
 Os gráficos temporais iniciam em **3M**, com períodos **1M, 3M, 6M, 12M, 18M,
 24M e Tudo**. Os meses são contados até a última data disponível no gráfico.
 A exibição seleciona a última observação de cada semana de segunda a domingo,
-sem criar pontos em semanas ausentes. Selecionar 24M não reconstrói dois anos
-de dados: a ampliação do histórico continua dependendo de trabalho separado.
-
-As comparações de retorno das carteiras alinham as séries às mesmas datas e
-recalculam o retorno a partir do primeiro valor disponível no período. O cálculo
-híbrido preserva os intervalos intermediários de rebalanceamento antes de
-selecionar os pontos semanais para exibição.
-
+sem criar pontos em semanas ausentes. O seletor de origem alterna entre
+simulação retrospectiva e variação entre coletas. O CSV identifica a origem
+e a base de cada trecho. A curva interrompe quando falta uma das 20 posições.
+Os resumos usam só o último trecho. Um gráfico sem dois pontos não indica retorno zero.
 
 ### Datas de coleta e datas das séries
 
-A data do snapshot não substitui a data das observações. A híbrida exige
-histórico dos quatro componentes, mas o CDI não limita a data final: quando
-falta seu dado de segunda-feira, mantém o último acumulado conhecido até a
-composição. Ações, FIIs e IVVB11 continuam limitando o período disponível.
-Não se estimam juros após a última observação do CDI. Sua data original fica
-no JSON (`data_referencia`), na nota, no tooltip e no CSV do gráfico híbrido.
-Sem histórico suficiente de CDI, a carteira continua indisponível.
-Os comparativos mantêm o último registro disponível de cada benchmark e
-mostram sua data quando anterior ao fim do gráfico.
+As comparações usam fechamentos nas mesmas datas. Para a Híbrida são necessários
+os níveis de cada bloco ativo. Sem referência comparável o desempenho relativo
+fica indisponível. A [auditoria](../research/radar/RETORNOS.md) registra as fontes,
+os cortes e a metodologia. Os campos legados de snapshots anteriores podem conter
+preços mantidos e o ETF XFIX11. As novas curvas não usam esses campos.
 
 No macro, o último valor registrado é alinhado às observações semanais em
 degraus, com a referência original no tooltip e em colunas adicionais do CSV.
@@ -172,33 +164,20 @@ Em [Rebalancear minha carteira](https://italostatonato.github.io/stock-screener-
 
 ## Como interpretar as curvas
 
-A carteira histórica teórica é rebalanceada a cada nova composição semanal.
-Dentro dos blocos Top 20, os ativos têm pesos iguais. As curvas usam pesos
-fracionários; a lista de compras usa unidades inteiras. O desempenho mostrado
-não reproduz exatamente uma carteira executada com as quantidades simuladas.
-
-As séries Top 20 usam preços dos snapshots, **sem reinvestir proventos**.
-A carteira híbrida não inclui custos ou impostos. Ganho/perda estimado em reais
-e saldo teórico derivam do aporte e das contribuições históricas; não são
-previsões de resultado futuro.
-
-O desempenho da híbrida exige séries reais de todos os quatro blocos.
-Se uma delas estiver ausente, o painel exibe o motivo e deixa o gráfico sem
-observações, sem transformar a base 100 em um retorno de 100%.
-
-No Radar Semanal, **Ações + FIIs (50/50)** combina os retornos das duas classes
-com metade do peso em cada uma a cada observação semanal. Usa apenas o intervalo
-comum às duas séries; sem histórico comum, o painel aguarda dados. A curva é
-teórica e não inclui custos, impostos nem reinvestimento de proventos.
-
-O benchmark IFIX usa **XFIX11 como proxy**. Os scripts auditáveis de backtest
-têm outro motor, com entrada no pregão seguinte, preços ajustados e custos;
-suas premissas estão em [Backtests](BACKTEST_RETROATIVO.md).
+Os ativos do Top 20 têm pesos iguais a cada composição. A carteira 50/50
+restaura as duas metades semanalmente. A Híbrida aplica os pesos no início
+do trecho e mantém os blocos sem vendas para restaurar a meta. Cada bloco
+Top 20 continua girando internamente. O simulador trimestral usa o caixa
+informado. A curva assume um aporte inicial em frações ideais. A referência
+de DY anual da seleção atual fica fora da rentabilidade. As curvas são de
+preço, sem recebimentos em dinheiro, custos ou impostos. IFIX e IBOV são
+índices de retorno total. O [motor de pesquisa](BACKTEST_RETROATIVO.md)
+usa outras premissas de execução e custos.
 
 ## ML e qualidade de dados
 
 Uma projeção só é exibida com três janelas do mesmo modelo/classe/horizonte
-e magnitude de até 50%. A confiança usa mínimo de uma janela e meta de cinco.
+e magnitude de até 50%. A confiança usa mínimo de três janelas e meta de cinco. Consulte a [auditoria de unidades](../research/radar/ML_AUDITORIA.md).
 O treino principal usa 7d. Previsões antigas de 30d não são convertidas para
 7d. Sem previsão na data/horizonte do snapshot, aparece o baseline atual. Veja [Pipeline ML](ML_PIPELINE.md) e
 [Confiabilidade ML](ML_CONFIDENCE.md).
