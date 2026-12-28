@@ -13,7 +13,11 @@ def test_scheduled_recovery_reuses_a_snapshot_from_the_same_week():
     assert collection_required("schedule", monday, previous)
     assert collection_required("schedule", tuesday, None)
     assert not collection_required("schedule", tuesday, monday)
-    assert collection_required("workflow_dispatch", monday, monday)
+    assert not collection_required("workflow_dispatch", monday, monday)
+    assert not collection_required("workflow_dispatch", tuesday, monday)
+    assert collection_required("workflow_dispatch", monday, previous)
+    with pytest.raises(ValueError):
+        collection_required("workflow_dispatch", monday, tuesday)
 
 
 def test_latest_snapshot_rejects_partial_ranking(tmp_path):

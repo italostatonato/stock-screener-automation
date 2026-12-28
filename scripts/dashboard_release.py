@@ -50,7 +50,9 @@ def monday(day: date) -> date:
 def collection_required(event: str, today: date, latest: date | None) -> bool:
     if latest is not None and latest > today:
         raise ValueError(f"Snapshot de {latest} é posterior à data da execução {today}.")
-    return event != "schedule" or latest is None or latest < monday(today)
+    if event not in ("schedule", "workflow_dispatch"):
+        raise ValueError("Gatilho de coleta desconhecido")
+    return latest is None or latest < monday(today)
 
 
 def snapshot_digest(payload: dict) -> str:
@@ -123,11 +125,7 @@ def main() -> int:
     try:
         if args.command == "plan":
             today = datetime.now(TIMEZONE).date()
-            try:
-                latest, _ = latest_snapshot(args.data_dir)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
-                print(f"Será feita uma nova coleta. Snapshot atual indisponível: {exc}")
-                latest = None
+            latest, _ = latest_snapshot(args.data_dir)
             collect = collection_required(args.event, today, latest)
             print(f"Coleta necessária: {'sim' if collect else 'não'}. Último snapshot: {latest}.")
             with args.output.open("a", encoding="utf-8") as output:
