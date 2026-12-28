@@ -1,6 +1,6 @@
 # Metodologia de seleção e fontes
 
-Revisado em 10/12/2026 contra `config.yaml`, `src/scorer.py`,
+Revisado em 28/12/2026 contra `config.yaml`, `src/scorer.py`,
 `src/filters.py`, `src/scraper.py`, `src/market_data.py` e `src/benchmark.py`.
 
 ## Explicação no painel
@@ -25,7 +25,11 @@ O screener coleta semanalmente, com início agendado para segunda-feira às
 as execuções. Liquidez diária, CDI diário e variações em 24h mantêm a frequência
 da métrica de origem; não indicam atualização diária dos rankings.
 
-O método de reserva e rebalanceamento apresentado na Psyche não altera a regra do score. No [histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html), a regra de dezembro é reaplicada a dados de coletas anteriores. É diferente do ranking que saiu na época.
+O método de reserva e rebalanceamento da Psyche não altera o score.
+O [histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html)
+separa a regra reaplicada às coletas de ações e FIIs da simulação
+retrospectiva, que usa dados revistos, estimativas e cobertura parcial de
+DY. Nenhuma das séries substitui as seleções registradas na época.
 
 ## Ordem de processamento
 
@@ -131,13 +135,24 @@ Pro. A listagem pública brapi e a busca do Yahoo podem ser consultadas
 separadamente para enriquecer nomes de ativos.
 
 **Indicadores:** SGS/BCB para IPCA, Selic e IGP-M; câmbio de AwesomeAPI com
-fallback Frankfurter; cinco maiores criptomoedas por valor de mercado via
+alternativa Frankfurter, que compara com a cotação de referência anterior, e cinco maiores criptomoedas por valor de mercado via
 CoinGecko, em BRL.
 
-**Benchmarks:** Yahoo/yfinance para IBOV (`^BVSP`), IMOB (`IMOB.SA`) e
-IVVB11 (`IVVB11.SA`). A série rotulada IFIX usa **XFIX11.SA como proxy**.
-CDI usa a série 12 do SGS/BCB; as variações de CDI, IPCA e IGP-M são acumuladas
-conforme `src/benchmark.py`.
+**Referências de desempenho.** Nas curvas de ações, FIIs, mista e Híbrida,
+[indices.json](data/historico/indices.json) contém IBOV e IFIX de retorno
+total da B3 via G20 e CDI acumulado do SGS 12, com início incluído e fim
+excluído. Compara-se somente quando há níveis nas datas necessárias.
+IVVB11 usa preço em reais do COTAHIST na simulação e cotações do snapshot
+nas coletas. IMOB não tem série diária histórica validada. O IPCA permanece
+mensal nos indicadores. Os Top 20 medem preço sem proventos em dinheiro,
+logo o excesso contra índices de retorno total tem essa limitação.
+Consulte a [auditoria das curvas](../research/radar/RETORNOS.md).
+
+**Campos de benchmark do snapshot.** `src/benchmark.py` usa Yahoo/yfinance
+para IBOV (`^BVSP`), IMOB (`IMOB.SA`) e IVVB11 (`IVVB11.SA`). Nessa saída
+legada, XFIX11.SA aproxima IFIX. CDI, IPCA e IGP-M seguem os acumulados
+calculados para os campos do snapshot. A publicação desses campos não
+prolonga as referências de desempenho.
 
 **Pesquisa retroativa:** informes mensais de FIIs da CVM, com data de entrega,
 e COTAHIST da B3 para negociação. O motor de retorno ajustado usa Yahoo e

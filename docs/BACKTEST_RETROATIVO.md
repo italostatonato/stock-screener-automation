@@ -1,6 +1,6 @@
 # Histórico retroativo e backtest
 
-Revisado em 10/12/2026. Os comandos deste guia são executados separadamente;
+Revisado em 28/12/2026. Os comandos deste guia são executados separadamente;
 não integram o workflow semanal de coleta. Faça backup de `data/` antes de
 reprocessar. As curvas teóricas do dashboard têm premissas próprias, descritas
 no [guia do dashboard](DASHBOARD.md).
@@ -21,11 +21,29 @@ Além desses conjuntos, o **histórico recalculado com a regra de 07/12/2026** a
 
 ## Histórico recalculado de ações e FIIs
 
-A [página pública](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) distingue duas séries para análise de classificação. Em 21/12/2026 havia 65 coletas recalculadas de ações e 69 de fundos. A automação semanal acrescenta as novas coletas. As versões conflitantes de 24/06 em ações e 23/06 em FIIs ficam fora da consulta corrente. O CSV anterior de ações permanece disponível para auditoria.
+A [página pública](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) distingue duas séries para análise de classificação. A [coleta de 28/12/2026](data/2026-12-28.json) levou o recálculo de 65 para 66 datas de ações e de 69 para 70 de fundos. A automação semanal acrescenta as novas coletas. As versões conflitantes de 24/06 em ações e 23/06 em FIIs ficam fora da consulta corrente. O CSV anterior de ações permanece disponível para auditoria.
 
-A simulação retrospectiva usa informações revistas, alguns indicadores estimados e cobertura parcial do DY. Vai de 23/08/2021 nas ações e 06/11/2017 nos FIIs até 21/12/2026. Essa série é inadequada para afirmar que as carteiras eram conhecidas ou poderiam ter sido executadas na época. Não é incorporada às curvas de retorno.
+A simulação retrospectiva usa informações revistas, alguns indicadores estimados e cobertura parcial do DY. Vai de 23/08/2021 nas ações e 06/11/2017 nos FIIs até 21/12/2026. Essa série é inadequada para afirmar que as carteiras eram conhecidas ou poderiam ter sido executadas na época. Ela alimenta a curva **Simulação retrospectiva** do dashboard, isolada das coletas e dos backtests abaixo.
 
 A origem das coletas mudou no período. A série indica a fonte de cada data. As coletas futuras têm [arquivo bruto criptografado](../RAW_ARCHIVE.md). Não extrapole desempenho a partir da quantidade de datas: o motor de retorno exige preços e premissas próprios.
+
+### Curvas do dashboard
+
+O gráfico abre em **Simulação retrospectiva**. O corte de preços do sinal
+precede a segunda-feira. A entrada teórica ocorre no fechamento do primeiro
+pregão em ou após essa segunda e a saída no fechamento de execução seguinte.
+Os rankings usam dados revistos e aproximações que podem incorporar
+informações conhecidas posteriormente. A série não atende à exigência de
+disponibilidade contemporânea do motor point-in-time.
+
+**Coletas do Radar** mede variação entre preços de tela das 20 posições da
+composição observada, usando datas comuns às duas classes. Uma cotação pode
+ser intradiária ou defasada. Ambas as origens exigem 20 posições comparáveis
+por classe, ajustam quantidades conhecidas e excluem proventos em dinheiro,
+custos e impostos. O gráfico reinicia em zero após lacunas. Não componha
+trechos desconectados. As comparações usam IFIX e IBOV de retorno total e
+CDI do SGS 12. A [auditoria das curvas](../research/radar/RETORNOS.md)
+registra os intervalos válidos e as premissas de cada origem.
 
 ## Frequência dos registros
 
@@ -94,7 +112,7 @@ Elas podem ser incluídas apenas para sensibilidade com `--include-partial`.
   deriva dos pesos causada pela oscilação dos preços dentro de um período;
 - datas com carteira incompleta são excluídas por padrão.
 
-O benchmark de FIIs usa XFIX11 como **proxy de IFIX**. O custo de 10 bps
+Neste motor de pesquisa, o benchmark de FIIs usa XFIX11 como **proxy de IFIX**. O custo de 10 bps
 corresponde a 0,10% multiplicado pelo turnover; não é uma cobrança fixa
 de 10% nem inclui toda a tributação de uma carteira real.
 
@@ -124,11 +142,12 @@ tratado como preliminar quando a cobertura média estiver baixa. O COTAHIST da B
 isso o script também gera uma curva diagnóstica `fii_b3_price_only_curve.parquet`:
 ela mede cobertura e retorno de preço, mas não substitui uma série de retorno total.
 
-O retroativo de ações ainda não é publicado. Os demonstrativos ITR/DFP da CVM
-têm data de recebimento adequada para point-in-time, mas falta fechar um cadastro
-histórico auditável ticker–CNPJ, eventos societários e métricas equivalentes às da
-estratégia atual (incluindo EBITDA e dividendos). Até essa fundação existir, criar
-rankings históricos de ações produziria viés de sobrevivência e falsa precisão.
+O motor point-in-time não publica uma carteira histórica de ações
+homologada. As [simulações disponíveis](../research/radar/PUBLICACAO.md)
+têm cobertura parcial de identidade histórica, eventos e proventos. Datas
+de entrega de ITR/DFP ajudam a delimitar o corte, mas não garantem que
+todas as versões e demais informações fossem conhecidas na data do sinal.
+Não aplique o cadastro atual retroativamente aos papéis deslistados.
 
 ## Leitura dos resultados
 

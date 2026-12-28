@@ -1,0 +1,34 @@
+name: Conferir coleta semanal
+on:
+  schedule:
+    - cron: "43 15,20 * * 1" # 12h43 e 17h43 de Brasília
+    - cron: "37 12 * * 2"    # terça-feira, 09h37
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: radar-vigia
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Conferir estado da semana em Brasília
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            python3 scripts/check_weekly.py --recover
+          else
+            python3 scripts/check_weekly.py
+          fi

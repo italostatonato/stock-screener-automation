@@ -2,7 +2,7 @@
 
 [Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/DASHBOARD.md).
 
-Revisado em 10/12/2026 contra a versão publicada e seu código.
+Revisado em 28/12/2026 contra a implementação de `main` em `b61a187`.
 
 O [dashboard público](https://italostatonato.github.io/stock-screener-automation/)
 é servido pelo GitHub Pages. Ele abre em **Sobre a Psyche** e carrega o snapshot
@@ -28,8 +28,9 @@ detecção de mudanças. Informações verificadas em **05/10/2026**.
 ## Frequência de atualização
 
 A coleta é agendada para **toda segunda-feira, 10h07 de Brasília**. O novo
-snapshot fica disponível após processamento e publicação. Uma execução manual
-pode gerar outra data ou substituir o snapshot daquele dia. As tendências nos
+snapshot fica disponível após processamento e publicação. O Weekly acionado
+manualmente respeita uma coleta válida da semana. Uma reexecução local
+direta pode substituir o snapshot daquela data. As tendências nos
 cards comparam a coleta selecionada com a anterior disponível, sem pressupor
 um intervalo de um dia.
 
@@ -80,39 +81,53 @@ os scores, as carteiras ou os modelos ML.
 
 Os ativos selecionáveis abrem fichas com nome, setor e indicadores quando disponíveis. Os gráficos de preço, score e dividend yield usam as capturas publicadas do ativo, não todos os pregões. Os rótulos usam uma casa decimal e o gráfico de score mostra a linha de corte do Top 20 nas datas em que o corte está disponível.
 
-No Radar Semanal, o [histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) permite selecionar ações ou FIIs, origem, ano e data. Coletas do Radar aplica a regra atual às bases arquivadas e acompanha a próxima execução. Simulação histórica usa dados revistos, com estimativas e cobertura parcial. O gráfico mostra a nota do 20º colocado, com um ponto por data disponível. A cobertura do DY considera os registros que passaram pelos demais pisos. O CSV contém todas as datas da classe e origem escolhidas. A seleção observada, as curvas e as fichas permanecem separadas.
+Na aba Radar Semanal, o [histórico recalculado](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) permite selecionar ações ou FIIs, origem, ano e data. Ali, **Coletas do Radar** reaplica a regra atual às bases arquivadas e acompanha a rotina semanal. **Simulação histórica** usa dados revistos, estimativas e cobertura parcial. O gráfico mostra a nota do 20º colocado em cada data disponível. A cobertura do DY considera os registros que passaram pelos demais pisos. O CSV contém todas as datas da classe e origem escolhidas. A seleção observada e as fichas preservam as capturas originais.
+
+## Origens das curvas de desempenho
+
+| Opção | Composição e datas |
+|---|---|
+| **Simulação retrospectiva** (padrão) | Rankings reconstruídos de ações desde 23/08/2021 e de FIIs desde 06/11/2017. Corte de preços anterior à segunda, compra teórica no fechamento do primeiro pregão em ou após a segunda, saída no fechamento de execução seguinte. Insumos revistos podem conter informação posterior ao sinal. |
+| **Coletas do Radar** | Carteira efetivamente registrada na coleta de entrada, comparada pelos preços de tela em duas coletas consecutivas comuns às classes. Os preços podem ser intradiários ou defasados. A carteira é a original, sem aplicar retroativamente a seleção da página de recálculo. |
+
+Ambas medem variação de preço em unidades comparáveis. Para cada posição,
+calcula-se `preço final × fator de quantidade / preço inicial − 1`. A média
+dos 20 ativos dá o retorno da classe. Não há registro de execução de ordens.
 
 ## Períodos dos gráficos
 
 Os gráficos temporais iniciam em **3M**, com períodos **1M, 3M, 6M, 12M, 18M,
 24M e Tudo**. Os meses são contados até a última data disponível no gráfico.
-A exibição seleciona a última observação de cada semana de segunda a domingo,
-sem criar pontos em semanas ausentes. Selecionar 24M não reconstrói dois anos
-de dados: a ampliação do histórico continua dependendo de trabalho separado.
-
-As comparações de retorno das carteiras alinham as séries às mesmas datas e
-recalculam o retorno a partir do primeiro valor disponível no período. O cálculo
-híbrido preserva os intervalos intermediários de rebalanceamento antes de
-selecionar os pontos semanais para exibição.
-
+No modo de coletas, a exibição usa a última observação de cada semana de
+segunda a domingo, compondo também os intervalos intermediários. Na simulação,
+cada ponto segue a data de execução teórica. O CSV identifica a origem e
+a base de cada trecho. Se faltar uma das 20 posições, o intervalo fica
+indisponível. Cada trecho após uma lacuna recomeça em zero. Mesmo em **Tudo**,
+os resumos usam apenas o último trecho. Sem dois pontos comparáveis não há
+retorno medido. Consulte **Trechos, lacunas e fontes** para identificar as falhas.
 
 ### Datas de coleta e datas das séries
 
-A data do snapshot não substitui a data das observações. A híbrida exige
-histórico dos quatro componentes, mas o CDI não limita a data final: quando
-falta seu dado de segunda-feira, mantém o último acumulado conhecido até a
-composição. Ações, FIIs e IVVB11 continuam limitando o período disponível.
-Não se estimam juros após a última observação do CDI. Sua data original fica
-no JSON (`data_referencia`), na nota, no tooltip e no CSV do gráfico híbrido.
-Sem histórico suficiente de CDI, a carteira continua indisponível.
-Os comparativos mantêm o último registro disponível de cada benchmark e
-mostram sua data quando anterior ao fim do gráfico.
+Os comparativos exigem níveis na mesma base e na data comparada. A Híbrida
+usa intervalos comuns de ações e FIIs, com dados de CDI e IVVB11 nas datas
+exibidas quando esses blocos têm peso. O CDI compõe as taxas do SGS 12 do
+início inclusive ao fim exclusive. Não se estende o último nível conhecido
+para preencher uma data sem referência. O IVVB11 vem do COTAHIST na simulação
+e das cotações do snapshot nas coletas.
+
+As referências de IBOV, IFIX e CDI vêm de [indices.json](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/historico/indices.json).
+A série histórica de IMOB não foi validada. Campos antigos de snapshots
+podem conter preços mantidos e o ETF XFIX11. A rotina semanal atualiza
+intervalos observados, enquanto simulação e referências exigem revisão
+própria. Na [coleta de 28/12/2026](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/2026-12-28.json), ambas as
+classes tinham 20 posições comparáveis de 21 a 28/12, enquanto simulação,
+IBOV, IFIX e CDI continuavam com corte em 21/12. Veja a [auditoria das curvas](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/RETORNOS.md).
 
 No macro, o último valor registrado é alinhado às observações semanais em
 degraus, com a referência original no tooltip e em colunas adicionais do CSV.
 IPCA e IGP-M continuam mensais; não são criadas novas divulgações semanais.
-No ML, o eixo usa a data da previsão e o cartão informa a data do resultado
-realizado sete dias depois. O gráfico didático de diversificação é estático em
+No ML, o eixo mostra a data da previsão e o cartão, a primeira coleta da
+classe entre 7 e 13 dias depois, quando o resultado está disponível. O gráfico didático de diversificação é estático em
 relação às coletas; o histograma usa os scores do snapshot selecionado.
 
 ## Exportação CSV
@@ -170,40 +185,45 @@ parcela teórica de renda fixa; o site não escolhe um produto nem envia ordens.
 
 ## Rebalanceamento trimestral
 
-Em [Rebalancear minha carteira](https://italostatonato.github.io/stock-screener-automation/#rebalanceamento), informe o saldo dos quatro blocos, os pesos-alvo e o caixa do trimestre, composto pelos valores reservados e pelos proventos já recebidos. O simulador prioriza os blocos abaixo do alvo sem vender posições. Se o caixa não bastar, mostra a diferença. Isso não muda o simulador de aporte inicial nem transforma a curva histórica semanal em uma simulação trimestral.
+Em [Rebalancear minha carteira](https://italostatonato.github.io/stock-screener-automation/#rebalanceamento),
+informe os saldos dos quatro blocos, os pesos-alvo e o caixa do trimestre,
+incluindo aportes reservados e proventos líquidos já recebidos. O cálculo
+prioriza os menores quocientes entre saldo e peso-alvo positivo, aproximando
+esses quocientes sem vendas. O arredondamento cumulativo preserva o total
+em centavos. A tela indica quanto falta para chegar aos pesos ou quando
+isso exige vender um bloco com saldo positivo e meta zero. Essa distribuição
+não injeta caixa no gráfico histórico.
 
 ## Como interpretar as curvas
 
-A carteira histórica teórica é rebalanceada a cada nova composição semanal.
-Dentro dos blocos Top 20, os ativos têm pesos iguais. As curvas usam pesos
-fracionários; a lista de compras usa unidades inteiras. O desempenho mostrado
-não reproduz exatamente uma carteira executada com as quantidades simuladas.
-
-As séries Top 20 usam preços dos snapshots, **sem reinvestir proventos**.
-A carteira híbrida não inclui custos ou impostos. Ganho/perda estimado em reais
-e saldo teórico derivam do aporte e das contribuições históricas; não são
-previsões de resultado futuro.
-
-O desempenho da híbrida exige séries reais de todos os quatro blocos.
-Se uma delas estiver ausente, o painel exibe o motivo e deixa o gráfico sem
-observações, sem transformar a base 100 em um retorno de 100%.
-
-No Radar Semanal, **Ações + FIIs (50/50)** combina os retornos das duas classes
-com metade do peso em cada uma a cada observação semanal. Usa apenas o intervalo
-comum às duas séries; sem histórico comum, o painel aguarda dados. A curva é
-teórica e não inclui custos, impostos nem reinvestimento de proventos.
-
-O benchmark IFIX usa **XFIX11 como proxy**. Os scripts auditáveis de backtest
-têm outro motor, com entrada no pregão seguinte, preços ajustados e custos;
-suas premissas estão em [Backtests](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/BACKTEST_RETROATIVO.md).
+Os ativos do Top 20 têm pesos iguais a cada composição. A carteira 50/50
+restaura as duas metades semanalmente. A Híbrida aplica os pesos no início
+do trecho. Seu retorno é a soma dos retornos acumulados dos blocos vezes
+os pesos iniciais. Os pesos variam com o mercado, sem novos aportes ou
+vendas para restaurar a meta entre blocos. Cada bloco
+Top 20 continua girando internamente. O simulador trimestral usa o caixa
+informado. A curva assume um aporte inicial em frações ideais. A referência
+de DY anual da seleção atual fica fora da rentabilidade. As curvas são de
+preço, sem recebimentos em dinheiro, custos ou impostos. IFIX e IBOV são
+índices de retorno total. O [motor de pesquisa](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/BACKTEST_RETROATIVO.md)
+usa outras premissas de execução e custos.
 
 ## ML e qualidade de dados
 
-Uma projeção só é exibida com três janelas do mesmo modelo/classe/horizonte
-e magnitude de até 50%. A confiança usa mínimo de uma janela e meta de cinco.
-O treino principal usa 7d. Previsões antigas de 30d não são convertidas para
-7d. Sem previsão na data/horizonte do snapshot, aparece o baseline atual. Veja [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md) e
-[Confiabilidade ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_CONFIDENCE.md).
+A avaliação exige os 20 primeiros de cada modelo no universo interno,
+todos com retorno válido na mesma data. A ausência de um papel invalida a
+janela. O ranking público mostra um recorte, insuficiente para refazer a
+carteira de cada modelo. A confiança exige três janelas válidas e tem meta
+de cinco. A projeção exige três do mesmo modelo, classe e horizonte, além
+de valor finito de até 50% em módulo. A carteira campeã usa excesso mediano
+sobre o Score Top em pelo menos três janelas comuns. O painel distingue a
+carteira atual da última realizada.
+
+O treino principal usa 7d. Previsões antigas de 30d não são convertidas em
+7d. Sem previsão do horizonte e data do snapshot, aparece o baseline.
+A [auditoria das unidades](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/ML_AUDITORIA.md) reavalia as
+previsões originais sem substituí-las e só se aplica à mesma data.
+Veja [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md) e [Confiabilidade ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_CONFIDENCE.md).
 
 Quando uma fonte obrigatória falha, o pipeline interrompe a geração do novo
 snapshot. Um push ou uma republicação manual pode publicar dados já salvos. Passar no deploy não comprova uma nova coleta. Uma coleta malsucedida não atende à condição do workflow de publicação.

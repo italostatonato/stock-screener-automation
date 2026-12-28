@@ -2,11 +2,9 @@
 
 [Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
 
-Revisado em 10/12/2026 contra `main.py`, `src/dataset_builder.py`,
-`src/ml_models.py` e `src/exporter.py`.
-
-
-O ML permanece em modo sombra. A série recalculada de ações não alimenta o treino nem o baseline de produção.
+Revisado em 28/12/2026 sobre a implementação de `main` em `b61a187`.
+O treino usa os universos observados. O recálculo de coletas e a simulação
+retrospectiva de ações e FIIs ficam fora do treino e da referência do ML.
 
 ## Entradas e modo sombra
 
@@ -14,7 +12,7 @@ O ranking oficial continua sendo o Top N de `src/scorer.py` e `src/filters.py`.
 Os modelos geram rankings experimentais, previsões e métricas sem promover
 automaticamente um modelo ao lugar do score.
 
-O treino acompanha a execução semanal ou o acionamento manual. Os históricos
+O treino acompanha cada nova coleta, agendada ou manual. Os históricos
 acumulam snapshots por data de coleta. Os horizontes em dias abaixo indicam
 prazos de retorno futuro, não a frequência de coleta ou treinamento.
 
@@ -26,15 +24,25 @@ data/lake/snapshots/YYYY-MM-DD/
   → data/ml/dataset_acoes.parquet
 ```
 
-Os datasets contêm features numéricas e targets para 7, 30, 60 e 90 dias
-corridos. Para cada ativo, o target usa a primeira observação disponível em
-data igual ou posterior à data de origem mais o horizonte. Um retorno rotulado
-7d pode cobrir mais de sete dias quando há lacunas entre coletas.
-Sem observação futura, o target permanece nulo. Tickers ausentes/vazios e
-preços não positivos ou infinitos são descartados. A feature `Aprovado_Filtro`
-inclui tanto `Rank #N` quanto os aprovados fora do Top N. Históricos inválidos
-interrompem a construção para não reutilizar silenciosamente um dataset antigo. São retornos entre preços dos
-snapshots, diferentes da série ajustada do motor de backtest separado.
+Os datasets contêm atributos numéricos e alvos para 7, 30, 60 e 90 dias
+corridos. Para uma previsão em D e horizonte h, [o calendário da classe](https://github.com/italostatonato/stock-screener-automation/blob/main/src/ml_events.py)
+fixa a primeira coleta entre D+h e D+h+6, inclusive. Em 7d, a saída pode
+ocorrer de D+7 a D+13. Se faltar a coleta ou o papel naquela data, o alvo
+fica nulo. Não se adia a saída de um ativo isoladamente.
+
+O retorno de preço é `(preço final / preço inicial) × unidades novas / antigas − 1`.
+Os preços brutos são preservados. A coluna `ML_Multiplicador_Nd` registra
+a conversão por eventos conhecidos. Após a correção, saltos residuais de
+quatro vezes ou mais em qualquer sentido aguardam análise, salvo eventos já
+revisados. Alvos que cruzam a descontinuidade ficam indisponíveis. A triagem
+não limita o retorno legítimo e pode deixar passar mudanças menores.
+
+O cálculo exclui proventos em dinheiro, custos e impostos. Preços de tela
+podem estar defasados. Tickers ausentes e preços não positivos ou não
+finitos são descartados. O atributo `Aprovado_Filtro` inclui `Rank #N` e
+aprovados fora do Top N. Preços e datas futuros, alvos e colunas de auditoria
+não entram como atributos de treino. Históricos inválidos interrompem a
+construção para impedir o reúso de datasets desatualizados.
 
 ## Horizontes realmente executados
 
@@ -75,7 +83,7 @@ maturidade estatística.
 
 Modelos disponíveis quando suas bibliotecas carregam e o treino conclui:
 
-- Score Top, baseline;
+- Score Top, referência pelo score no universo de previsões antes dos pisos oficiais.
 - Ridge Regression;
 - Random Forest;
 - Extra Trees;
@@ -100,16 +108,51 @@ data/ml/model_predictions_acoes.parquet
 data/ml/model_performance.parquet
 ```
 
-A avaliação cruza previsões registradas com targets já observados. Uma janela
-é uma data de previsão com pelo menos **cinco ativos avaliáveis** para o modelo.
-O Top 20 dessa avaliação pode conter menos de 20 ativos se faltarem dados.
+O cálculo comum de [métricas](https://github.com/italostatonato/stock-screener-automation/blob/main/src/ml_metrics.py) elege os **20 primeiros
+de cada modelo** entre scores finitos, por nota decrescente e ticker em
+ordem alfabética. A seleção precede a consulta dos resultados. O universo
+interno pode conter papéis com liquidez não positiva. A tela recebe até 50 previsões
+por classe, ordenadas pelo Ensemble ou, quando este falta, pelo Score Top.
+Esse recorte é insuficiente para reconstruir o Top 20 de cada modelo.
 
-As métricas são retorno médio do Top 20, proporção de retornos positivos
-(`Hit_Rate_Top20`), correlação de postos (`Spearman_IC`), diferença de retorno
-contra Score Top (`Alpha_vs_Score_Top`) e `Janelas_Validas`.
-Janelas sobrepostas não constituem períodos independentes de uma carteira.
-`performance_historica` preserva data de previsão, data do resultado e número
-de ativos; essas janelas não devem ser compostas como retorno acumulado.
+Uma janela válida exige as **20 posições originais com retornos finitos
+na mesma data de saída**, até o corte da análise. Não se substitui um
+ausente pelo 21º. Descartar janelas incompletas ainda pode enviesar a amostra.
+
+| Métrica | Base de cálculo |
+|---|---|
+| `Retorno_Top20` | Média simples dos 20 retornos de preço daquela janela. |
+| `Hit_Rate_Top20` | Fração das 20 posições com retorno estritamente positivo. |
+| `Spearman_IC` | Correlação de postos entre score e retorno em todos os pares válidos da mesma saída, inclusive fora do Top 20. |
+| `Alpha_vs_Score_Top` | Diferença de retorno contra o Score Top com a mesma previsão e realização. Fica ausente sem par comparável. |
+| `Janelas_Validas`, `Janelas_Alpha` | Contagens por modelo, classe e horizonte de janelas completas e de janelas com referência, respectivamente. |
+
+O agregado usa médias das métricas disponíveis por janela. O histórico
+`performance_historica` registra previsão, resultado e cobertura.
+Janelas podem se sobrepor e não devem ser compostas como retorno acumulado.
+
+### Carteira campeã e revisões
+
+Por classe, concorrem modelos com pelo menos três janelas pareadas com
+Score Top. Exigem-se ao menos três janelas na interseção da referência e
+de todos esses concorrentes. Vence o maior excesso mediano nessa interseção,
+com desempate pelo nome. O painel separa a última carteira realizada da
+composição prevista para o corte, quando disponível. Liderar essa comparação
+não implica liderar o indicador de confiança ou a nota de um papel.
+
+Os snapshots originais ficam preservados. Para datas listadas no
+[índice de revisões](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/ml-audit/index.json), o navegador aplica
+`ml-audit/YYYY-MM-DD.json` somente se a data coincidir e a versão de
+auditoria for aceita. Falha no índice ou na revisão exigida bloqueia o
+painel ML desse snapshot. As novas coletas usam o cálculo comum no exporter. Por exemplo, o
+[snapshot de 28/12/2026](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/2026-12-28.json) contém a auditoria na
+própria seção de ML, com mínimo de três e meta de cinco janelas.
+
+Na janela de 02 a 09/11/2026, os grupamentos de SEQL3 e TCSA3 mudaram a
+unidade. Na mesma carteira do Random Forest, +823,83% passou a +5,00%.
+A [auditoria](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/ML_AUDITORIA.md) documenta os eventos,
+a decomposição, a reprodução e o treino experimental isolado. Novos treinos
+não substituem previsões registradas anteriormente.
 
 ## Status e proteção de projeções
 
@@ -118,7 +161,7 @@ Sem dados suficientes, a interface pode mostrar `Sem dados`, `Baseline` ou
 A exibição marca modelos supervisionados com menos de três janelas como
 `Em validação`.
 
-A confiabilidade começa em uma janela válida, com meta de cobertura de cinco.
+A confiabilidade exige três janelas válidas, com meta de cobertura de cinco.
 A projeção de retorno só é exibida com três janelas do mesmo modelo, classe e
 horizonte e valor finito dentro de ±50%. O ranking experimental pode permanecer
 visível enquanto a projeção está oculta. Fórmula e limites estão em

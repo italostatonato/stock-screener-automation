@@ -12,7 +12,7 @@ O site no Sites está público e inclui contador de visitantes únicos por naveg
 Veja [acesso, atualização dos dados e funcionamento do contador](docs/SITE.md)
 (informações do site verificadas em **05/10/2026**).
 
-Documentação auditada em **10/12/2026**. Veja o [registro da auditoria](docs/AUDITORIA.md) e o [procedimento de revisão](docs/DOCUMENTATION.md).
+Revisão documental de **28/12/2026** sobre a implementação da `main` em `b61a187` e a coleta `4b9a454`. Veja o [registro da auditoria](docs/AUDITORIA.md) e o [procedimento de revisão](docs/DOCUMENTATION.md).
 
 > Projeto educacional e analítico. Não constitui recomendação de investimento.
 
@@ -69,6 +69,10 @@ src/
   ml_storage.py                 Append dos históricos consolidados em Parquet
   dataset_builder.py            Feature engineering e targets futuros
   ml_models.py                  Modelos ML em modo sombra
+  ml_events.py                  Unidades de preço e saídas por calendário da classe
+  ml_metrics.py                 Janelas completas, métricas e carteiras campeãs
+  portfolio_intervals.py        Retornos das carteiras entre coletas comuns
+  ranking_history.py            Regra atual aplicada às coletas arquivadas
   ml_confidence.py              Maturidade, confiabilidade e janelas válidas
   ml_horizons.py                Identificação e isolamento de horizontes das previsões
   data_lake.py                  Camada incremental, manifesto e qualidade
@@ -130,7 +134,8 @@ tests/                          Testes automatizados
 8. Gera targets de 7, 30, 60 e 90 dias e executa os modelos sombra em **7d**.
 9. Gera o Excel formatado e exporta o JSON, o índice e o histórico compacto de KPIs.
 10. Verifica a qualidade e a presença do snapshot da execução.
-11. Copia o Excel para o destino local quando configurado.
+11. Atualiza as duas classes em `docs/data/historico/coletas.json` se a série já estiver inicializada.
+12. Copia o Excel para o destino local quando configurado.
 
 Falhas no lake, na reconstrução, na exportação ou checagens com `error`
 interrompem a execução. Indicadores, ML sombra e entrega opcional podem falhar
@@ -138,11 +143,9 @@ com registro em log. Um erro ao construir datasets impede treinar dados antigos.
 Reexecutar no mesmo dia substitui o ranking Excel daquela data.
 
 A coleta do BCB tenta até três vezes em falhas temporárias, com pausas de 1s
-e 2s. A Carteira Híbrida exige histórico real dos quatro blocos; sem ele,
-o gráfico informa a indisponibilidade e não representa um retorno fictício.
-Quando falta apenas o CDI da segunda-feira, mantém o último acumulado
-disponível, sem projetar juros, e informa a referência usada na nota, no
-tooltip e no CSV. Os outros três blocos continuam limitando o fim da curva.
+e 2s. A rotina semanal atualiza os intervalos entre coletas no snapshot.
+A simulação histórica e as referências de comparação têm cortes próprios.
+Veja [operação e diagnóstico](docs/OPERATIONS.md).
 
 O score é calculado no universo completo **antes** dos filtros. Cada classe usa
 sete indicadores com peso `1/7`; dados ausentes recebem percentil neutro 50.
@@ -185,9 +188,13 @@ O [site da Psyche](https://italostatonato.github.io/stock-screener-automation/) 
 - **Top 20:** ações, FIIs e recorrentes, com fichas por ativo quando há dados publicados.
 - **Indicadores:** macroeconomia, câmbio, cripto e benchmarks. A Frankfurter compara o câmbio com a referência anterior, com data, não com uma janela deslizante de 24h.
 
-O Radar usa os snapshots observados. Gráficos de desempenho mostram pontos semanais dentro do intervalo disponível, sem reinvestir proventos. IFIX usa XFIX11 como proxy. As fichas mostram capturas do ativo, não todos os pregões. Consulte [interface, premissas e CSV](docs/DASHBOARD.md).
+O ranking e as fichas usam as capturas do Radar. Os gráficos de desempenho abrem em **Simulação retrospectiva**, com rankings reconstruídos, dados revistos e execução teórica no fechamento do primeiro pregão da semana. **Coletas do Radar** mede variações de preços de tela das seleções publicadas. As duas origens permanecem separadas. Cada intervalo exige as 20 posições por classe. Após uma lacuna, a curva recomeça em zero e o resumo usa o último trecho.
 
-O [histórico recalculado de ações e FIIs](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) separa a regra aplicada às coletas do Radar da simulação retrospectiva com dados revistos. As coletas avançam com a rotina semanal. A simulação cobre 279 semanas de ações desde 23/08/2021 e 477 de FIIs desde 06/11/2017, até 21/12/2026. Há filtros de data, gráfico de corte, cobertura do DY e CSV por classe e origem. Veja a [auditoria e reprodução](research/radar/PUBLICACAO.md).
+Os Top 20 medem variação de preço com ajustes de quantidade conhecidos, sem proventos em dinheiro, custos ou impostos. A carteira 50/50 recompõe as metades por semana. A **Híbrida** aplica os pesos no início de cada trecho e deixa os blocos variarem, sem aportes posteriores ou vendas entre eles. A revisão trimestral usa o caixa informado em um simulador separado.
+
+As comparações usam IBOV e IFIX de retorno total e CDI acumulado do início inclusive ao fim exclusive. Não se prolonga o CDI ausente. XFIX11 é uma aproximação usada em campos antigos e no motor de pesquisa. Consulte [premissas e CSV](docs/DASHBOARD.md) e [auditoria das curvas](research/radar/RETORNOS.md).
+
+O [histórico recalculado de ações e FIIs](https://italostatonato.github.io/stock-screener-automation/historico-recalculado.html) separa a regra aplicada às coletas do Radar da simulação retrospectiva com dados revistos. As coletas avançam com a rotina semanal. Em 28/12/2026 eram 66 datas de ações e 70 de fundos. A simulação cobre 279 semanas de ações desde 23/08/2021 e 477 de FIIs desde 06/11/2017, até 21/12/2026. IBOV, IFIX e CDI nas curvas também têm corte em 21/12. Há filtros de data, gráfico de corte, cobertura do DY e CSV por classe e origem. Veja a [auditoria e reprodução](research/radar/PUBLICACAO.md).
 
 ## Camada de dados
 
@@ -239,7 +246,7 @@ Os JSONs são uma saída de apresentação. O lake conserva o universo normaliza
 
 ### 4. Histórico retroativo e backtests auditáveis
 
-O motor de backtest distingue duas naturezas sem misturá-las. A página de recálculo de ações é uma terceira consulta, separada dessas saídas:
+O motor de backtest distingue duas naturezas sem misturá-las. A página de recálculo de ações e FIIs e as curvas do dashboard têm critérios próprios.
 
 - `OBSERVADO`: carteira que foi efetivamente publicada na data registrada;
 - `SIMULADO_POINT_IN_TIME`: ranking reconstruído depois, usando apenas informação que já estava pública na data do sinal.
@@ -267,7 +274,7 @@ Os modelos rodam sem substituir o ranking oficial. Eles são usados para aprende
 
 Modelos atuais:
 
-- Score Top atual, usado como baseline;
+- Score Top, referência por nota no universo de previsões antes dos pisos do ranking oficial.
 - Ridge Regression;
 - Random Forest;
 - Extra Trees;
@@ -289,7 +296,7 @@ Métricas monitoradas:
 - retorno médio dos Top 20 escolhidos pelo modelo;
 - hit rate;
 - Spearman IC;
-- alpha contra o Score Top atual;
+- diferença de retorno contra o Score Top em janelas comparáveis.
 - número de janelas válidas;
 - status de maturidade.
 
@@ -299,10 +306,17 @@ seu `Horizonte`: previsões históricas de 30d não são reaproveitadas como 7d.
 O ranking ML usa a data do snapshot; sem previsão correspondente, mostra o
 baseline atual. O treino só usa targets realizados até a data da previsão.
 
-A confiabilidade começa com **1 janela válida** e usa **5 janelas** como meta
-de cobertura. Exibir uma projeção de retorno exige **3 janelas** do mesmo
-modelo, classe e horizonte, além de magnitude de no máximo **50%**. Sem dados
-suficientes, o ranking sombra pode continuar disponível com projeção oculta.
+A avaliação fixa os 20 primeiros de cada modelo no universo completo de previsões.
+A saída é a primeira coleta da classe entre D+7 e D+13 dias corridos.
+Exigem-se **20 retornos válidos na mesma data**, sem substituir ausentes.
+Comparam-se quantidades equivalentes após grupamentos e desdobramentos conhecidos.
+O recorte de até 50 linhas públicas não basta para refazer as carteiras de cada modelo.
+
+A confiança exige **3 janelas válidas** e tem meta de **5** para cobertura.
+Exibir uma projeção requer ao menos três janelas do mesmo modelo, classe e
+horizonte e valor finito de até **50%** em módulo. Os campeões usam o excesso
+mediano em pelo menos três janelas comuns. A [reavaliação de ML](research/radar/ML_AUDITORIA.md)
+preserva previsões originais e só é aplicada ao snapshot da mesma data.
 Detalhes em [Pipeline ML](docs/ML_PIPELINE.md) e
 [Confiabilidade ML](docs/ML_CONFIDENCE.md).
 
@@ -320,7 +334,10 @@ O [Publish Radar Dashboard](.github/workflows/publish_dashboard.yml) exige que o
 no GitHub Pages e verifica o índice e o conteúdo do snapshot no Pages e no Sites.
 Pushes relevantes na `main` também acionam esse caminho após os testes.
 
-A execução manual oferece a opção **Republicar a última coleta salva**.
+O disparo manual do Weekly preserva a coleta válida da semana e oferece
+a opção **Republicar a última coleta salva**. A verificação independente
+de segunda às 12h43 e 17h43 e terça às 09h37 acompanha snapshot, arquivo
+criptografado e paridade da publicação. Em modo manual, só consulta o estado.
 Consulte os procedimentos e a retenção de artefatos em
 [Operação do Radar](docs/OPERATIONS.md).
 
@@ -448,7 +465,7 @@ http://localhost:8000/docs/
 - Não sobrescrever a pasta `data/` em pacotes visuais.
 - Antes de mudanças estruturais, fazer backup de `data/`.
 - `data/lake/` é a fonte incremental oficial.
-- `data/ml/` e `data/backtest/` são derivados/cache e podem ser reconstruídos.
+- Preserve as previsões registradas em `data/ml/`. Reconstruir os datasets do lake ou simular outro treino não recupera as previsões emitidas na época.
 - `docs/data/` deve conter apenas payloads leves para o dashboard.
 - Parquets e Excel são binários; não revisar por diff textual.
 - Sempre rodar `pytest tests/ -v` e `python scripts/healthcheck_data.py` antes de subir mudanças estruturais.

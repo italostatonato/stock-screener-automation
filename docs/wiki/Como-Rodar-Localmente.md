@@ -1,6 +1,6 @@
 # Como Rodar Localmente
 
-Revisado em 10/12/2026. Use Git, Python 3.11 ou superior e Chrome para coletar
+Revisado em 28/12/2026. Use Git, Python 3.11 ou superior e Chrome para coletar
 FIIs. Node.js 24 permite executar os testes JavaScript do simulador e da renderização.
 
 ```bash
@@ -25,8 +25,9 @@ python -m pip install -r requirements.txt
 
 A coleta automática inicia segunda-feira às **10h07 de Brasília**. Os
 comandos abaixo permitem execução manual; datas nos arquivos não representam
-um agendamento diário. A revisão documental ocorre separadamente, segunda
-às **12h de Brasília**.
+um agendamento diário. O disparo manual do Weekly respeita a coleta válida
+da semana. Executar `main.py` diretamente não passa por essa verificação.
+A revisão da documentação é independente da coleta.
 
 ## Execução
 

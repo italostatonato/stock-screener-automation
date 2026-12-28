@@ -2,7 +2,7 @@
 
 [Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/OPERATIONS.md).
 
-Revisado em 10/12/2026.
+Revisado em 28/12/2026. Os horários abaixo são de Brasília. Um horário programado não comprova execução ou publicação.
 
 ## Preparar e executar
 
@@ -86,6 +86,11 @@ python -m pytest tests/ -v --basetemp=$TestRunDir -o cache_dir=.test-tmp/pytest-
 [Weekly FII Screener](https://github.com/italostatonato/stock-screener-automation/blob/main/.github/workflows/run_screener.yml) começa a coleta
 na segunda às **10h07 de São Paulo**. Há tentativas às **10h17 e 11h17**. Se já
 existe um snapshot válido da semana, a tentativa aproveita os dados salvos.
+A proteção também vale para `workflow_dispatch` do Weekly. Se o índice ou
+o snapshot estiver corrompido, corrija a inconsistência antes de solicitar
+nova coleta. Não apague a data para contornar a proteção. A execução direta
+de `python main.py` não passa pelo planejamento do Actions.
+
 O GitHub pode atrasar o início dos agendamentos.
 
 O job `test` valida Python e JavaScript. O job `screener` coleta os dados,
@@ -98,14 +103,42 @@ opcional por Telegram quando os secrets estão configurados.
 após o sucesso do screener e empacota `docs/` da revisão que acionou a
 publicação. O job usa `pages: write` e `id-token: write`. Confere o
 identificador da revisão, o índice e o conteúdo do snapshot no Pages e no Sites.
+Confere ainda os hashes das duas classificações e dos arquivos de auditoria
+incluídos no marcador de publicação. Na revisão das curvas, estes são
+`historico/retornos.json`, `historico/indices.json`, `historico/observados.json`,
+`ml-audit/index.json` e `ml-audit/2026-12-21.json` sob `docs/data/`.
 Uma revisão já confirmada nos dois endereços dispensa novo envio.
+
+O [procedimento de recálculo](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/PUBLICACAO.md) explica a atualização de coletas, a rodada retrospectiva separada, os testes e a reversão. O histórico de classificação atualizado entra no commit de `docs/data/`. A rotina semanal não precisa do acervo de pesquisa.
 
 Pushes que atendem aos filtros do workflow na `main`
 acionam os testes e a publicação dos dados salvos. Para recuperar uma
 publicação manualmente, abra **Actions → Weekly FII Screener → Run workflow**
-na `main` e marque **Republicar a última coleta salva**. Para uma nova coleta,
-deixe a opção desmarcada. O workflow `tests.yml` verifica também os pushes de
-código e pull requests.
+na `main` e marque **Republicar a última coleta salva**. Deixar desmarcada
+a opção apenas autoriza coletar se a semana estiver em aberto. O workflow
+`tests.yml` verifica também os pushes de código e pull requests.
+
+### Verificação independente e recuperação
+
+O fluxo **Conferir coleta semanal** (`check_weekly.yml`) roda na `main`
+às **12h43 e 17h43 de segunda** e às **09h37 de terça**. O disparo manual
+**desta verificação** é somente leitura. Apenas o agendamento chama
+`scripts/check_weekly.py --recover`. A semana começa à meia-noite da
+segunda-feira em Brasília.
+
+Quando já há uma coleta na semana, a verificação exige uma única tentativa
+com o par de arquivos não vazios `acoes.zip.cms` e `fiis.zip.cms`.
+Ela não descriptografa os brutos. Compara a data no índice, os marcadores
+de publicação e o hash do snapshot local com os arquivos no Pages e no
+Sites. O controle de hashes dos demais derivados cabe ao deploy.
+
+| Situação | Conduta |
+|---|---|
+| Semana sem coleta | O agendamento pode solicitar uma tentativa do Weekly na `main` somente se a consulta da fila estiver íntegra, sem execução pendente, sem nenhum `workflow_dispatch` do Weekly na semana e sem vestígios de gravação parcial. Até um disparo de republicação conta para esse bloqueio. |
+| Coleta ou publicação pendente | Acompanhe os jobs em Actions. Evite disparos sobrepostos. |
+| Índice inválido, snapshot inconsistente, arquivo protegido ausente ou gravação parcial | Preserve os originais e os logs. Confira o histórico de commits, o lake e os artefatos criptografados antes de reparar. Uma pasta de brutos ou JSON da semana sem atualização do índice impede a recuperação automática. |
+| Dados salvos íntegros e publicação divergente | Confira as duas origens. Para reenviar os dados existentes, use a opção de republicação do Weekly. |
+| Recuperação solicitada | A verificação ainda termina com erro por falta de coleta confirmada. Depois do processamento e da publicação, use uma nova verificação para confirmar os arquivos e as duas origens. |
 
 A revisão documental é separada da coleta. Consulte o [guia de manutenção](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/DOCUMENTATION.md).
 
@@ -132,18 +165,26 @@ responsabilidades de publicação, verificados em **05/10/2026**.
 
 ## Fonte indisponível ou seleção vazia
 
-Se a Carteira Híbrida informar falta de CDI, confira `benchmarks.CDI` no
-snapshot publicado e os logs da coleta BCB. O SGS usa timeout de 15s e até
-três tentativas para timeout, erro de conexão, HTTP 408/429 ou 5xx, com pausas
-de 1s e 2s. Isso também vale para IPCA, Selic e IGP-M na aba Indicadores.
-Outros erros HTTP encerram a consulta. Uma falha persistente
-continua explícita; não se inventa rentabilidade. Se existe histórico de CDI,
-mas falta a observação de segunda-feira, a híbrida mantém o último acumulado
-disponível até a composição, sem projetar juros. A data original acompanha
-os pontos do CDI no JSON e é exibida na nota, tooltip e CSV. Ações, FIIs e
-IVVB11 continuam limitando o fim da curva. Para reparar um snapshot,
-faça backup, recupere a série oficial e recalcule apenas o benchmark e seus
-comparativos e a híbrida, preservando rankings, preços e modelos ML.
+Se faltar CDI nas curvas, confira a origem escolhida e as datas de
+`docs/data/historico/indices.json`. Os níveis do SGS 12 acumulam do início
+inclusive ao fim exclusive. Falta de nível comparável deixa a referência
+indisponível. A Híbrida usa intervalos comuns de ações e FIIs e requer
+níveis de CDI e IVVB11 nas datas exibidas quando têm peso. Não extrapole
+o último nível ou recalcule uma seleção para preencher um gráfico.
+IBOV e IFIX vêm de índices de retorno total. XFIX11 é uma aproximação
+usada nos campos legados e no motor de pesquisa.
+
+Os intervalos observados entram nas novas coletas. Simulação e referências
+têm atualização separada, descrita na [auditoria das curvas](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/RETORNOS.md).
+Se a curva parou antes do snapshot, examine **Trechos, lacunas e fontes**,
+as 20 saídas da classe e o corte dos comparativos. Para falhas de métricas
+de ML, confira a versão e a data de `docs/data/ml-audit/` e a
+[auditoria de unidades](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/ML_AUDITORIA.md). Preserve as previsões emitidas.
+
+Para os indicadores e benchmarks do próprio snapshot, confira os logs
+da coleta BCB. O SGS usa timeout de 15s e até três tentativas para timeout,
+erro de conexão, HTTP 408/429 ou 5xx, com pausas de 1s e 2s. Isso também
+vale para IPCA, Selic e IGP-M. Outros erros HTTP encerram a consulta.
 
 Consulte o log e repita a execução quando a fonte estiver disponível.
 O Fundamentus limita a conexão a 10s (`fundamentus_connect_timeout`) e a

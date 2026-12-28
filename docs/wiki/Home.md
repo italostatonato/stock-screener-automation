@@ -3,7 +3,7 @@
 Boletim quantitativo semanal de ações e FIIs brasileiros, com dados públicos,
 score multifatorial, Excel, dashboard, histórico, backtests e ML em modo sombra.
 
-**Revisado em 10/12/2026.** Os guias acompanham as correções do pipeline,
+**Revisado em 28/12/2026.** Os guias acompanham as correções do pipeline,
 dos dados, do ML e do dashboard. Consulte o
 [estado da revisão](https://github.com/italostatonato/stock-screener-automation/wiki/Manutencao-da-Documentacao).
 Snapshots históricos podem refletir regras anteriores. Projeto educacional e analítico,
@@ -30,15 +30,15 @@ para saber como o contador funciona e como o site é atualizado.
 - Score no universo completo, com sete fatores de peso 1/7 por classe.
 - Pisos de elegibilidade, ordenação por score/ticker e até 20 ativos.
   Ações são deduplicadas por empresa. Não há seleção por quartis.
-- Dashboard com carteira híbrida configurável, cinco perfis e simulador de aporte.
+- A Híbrida mantém os pesos iniciais como base de cálculo, com os blocos variando livremente. Aporte inicial e rebalanceamento trimestral sem vendas têm simuladores separados.
+- As curvas abrem em simulação retrospectiva. A opção de coletas usa os preços de tela das carteiras originais. Cada intervalo exige as 20 posições por classe. Lacunas separam trechos com base zero. IFIX e IBOV são índices de retorno total e o CDI não é extrapolado.
 - Arquivo bruto criptografado, lake observado e saídas Parquet, Excel e JSON por data.
-- Histórico recalculado de ações e FIIs com coletas arquivadas e simulação histórica separadas, gráfico de corte e CSV.
+- Em 28/12/2026, o histórico recalculado tinha 66 datas de ações e 70 de FIIs. A simulação histórica e as referências das curvas permaneciam em 21/12/2026.
 - Pesquisa point-in-time de FIIs em uma camada separada.
-- ML em modo sombra: mínimo de uma janela para confiança, meta de cinco e
-  três janelas para liberar projeções dentro dos limites de exibição.
+- O ML em modo sombra exige 20 retornos válidos na mesma data para cada janela. A confiança começa com três janelas válidas e tem meta de cinco. Projeções exigem três janelas do mesmo modelo, classe e horizonte e valor finito até ±50%.
 
 A coleta é agendada semanalmente, segunda-feira às **10h07 de São Paulo**,
-ou pode ser acionada manualmente. O novo ranking é publicado após o processamento.
+com contingências às 10h17 e 11h17. O Weekly manual também preserva a coleta válida da semana. A [verificação independente](https://github.com/italostatonato/stock-screener-automation/wiki/Troubleshooting) acompanha os dados e a publicação. O novo ranking é publicado após o processamento.
 Datas dos snapshots e indicadores diários não implicam coleta diária do screener.
 A revisão documental não altera a coleta. Consulte o [registro de auditoria](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/AUDITORIA.md).
 
