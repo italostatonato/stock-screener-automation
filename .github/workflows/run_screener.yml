@@ -133,6 +133,13 @@ jobs:
           python scripts/healthcheck_data.py
           python scripts/dashboard_release.py validate --minimum-date "$MINIMUM_DATE"
 
+      - name: Auditar disponibilidade de insumos para quatro fatores
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        env:
+          MINIMUM_DATE: ${{ steps.plan.outputs.minimum_date }}
+        run: python scripts/psyche15_readiness.py --weekly --minimum-date "$MINIMUM_DATE" --json "$RUNNER_TEMP/psyche15-readiness.json"
+
       - name: Salvar Excel e relatórios como artefato
         if: steps.plan.outputs.collect == 'true'
         uses: actions/upload-artifact@v4

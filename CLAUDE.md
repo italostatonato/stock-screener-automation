@@ -1,6 +1,6 @@
 # Radar Semanal — Contexto para assistentes de IA
 
-Revisado em 10/12/2026 contra a implementação da main.
+Revisado em 28/12/2026 contra a implementação da `main` em `b61a187`.
 Consulte [o procedimento de revisão](docs/DOCUMENTATION.md).
 
 ## Projeto e documentação
@@ -63,20 +63,20 @@ no Pages chega pelo espelhamento sem nova publicação no Sites.
 - Não há filtro de quartis nem fallback automático para completar Top 20.
 - `Volume Diário Médio (3 meses)` recebe a liquidez de dois meses do
   Fundamentus; `RPL` é ROE e `ROInvC` é ROIC.
-- IFIX é representado pela proxy XFIX11.
+- Nos comparativos de desempenho, IFIX e IBOV vêm dos índices de retorno total. XFIX11 é a aproximação dos campos legados e do motor de pesquisa.
 - A data oficial dos snapshots e logs usa `America/Sao_Paulo`.
 
 A carteira híbrida possui quatro blocos, cinco perfis, pesos editáveis com
 total de 100% e simulação de compras em unidades inteiras. Aporte padrão
 R$ 10.000 e mínimo R$ 1.000. Os gráficos temporais iniciam em 3M.
-O histórico teórico usa pesos fracionários; as séries Top 20 não reinvestem
-proventos e a simulação híbrida não inclui custos/impostos.
+A curva da Híbrida usa frações ideais e pesos iniciais de cada trecho.
+Os blocos oscilam sem novos aportes ou vendas entre blocos. Os Top 20
+giram internamente. A carteira mista restaura 50/50 por semana. O simulador
+trimestral distribui aportes e proventos líquidos já recebidos sem vendas.
 
 A coleta BCB de indicadores e benchmarks tenta até três vezes em falhas
-temporárias, com pausas de 1s e 2s.
-Sem histórico dos quatro componentes, a híbrida informa a indisponibilidade
-e não plota um retorno fictício. Reparos de benchmark preservam os rankings
-e os demais campos do snapshot, com backup anterior fora do Git.
+temporárias, com pausas de 1s e 2s. As referências das curvas de desempenho
+são outro conjunto de dados, em `docs/data/historico/indices.json`.
 
 O dashboard tem sete abas: Sobre a Psyche (a inicial), Comece Aqui, Radar
 Semanal, Carteira Híbrida, Modelos ML, Top 20 e Indicadores. O Top 20 reúne
@@ -98,23 +98,27 @@ estimar risco dos ativos reais. Tem controle de 1–100 ativos, referência em 2
 Ao explicar indicadores,
 diferencie referências de produtos, preço de proventos e histórico de previsão.
 
-Os períodos são 1M, 3M, 6M, 12M, 18M, 24M e Tudo, com a última observação de
-cada semana e sem criar dados ausentes. O cálculo híbrido conserva os intervalos
-intermediários. A data da coleta é distinta das observações: a híbrida informa
-o corte e os componentes defasados. Quando falta CDI na composição, mantém
-o último acumulado conhecido sem estimar juros; ações, FIIs e IVVB11 continuam
-limitando o fim da curva. Cada ponto alinhado do CDI guarda `data_referencia`,
-exibida na nota, no tooltip e no CSV. A ausência de histórico suficiente de
-CDI continua indisponível. Comparativos indicam benchmarks anteriores ao fim da janela. O macro alinha o último valor em degraus, preserva
-a referência mensal no tooltip e CSV e não antecipa registros. No ML, o eixo
-mostra a data da previsão e o cartão a data do resultado sete dias depois. Baixar CSV está disponível em tabelas, gráficos e na distribuição
-da carteira: esta última exporta perfil, componente e alocação em percentuais.
+Os períodos são 1M, 3M, 6M, 12M, 18M, 24M e Tudo.
+[Curvas de desempenho](docs/assets/psyche/retornos.js) têm duas origens.
+A simulação retrospectiva, padrão, usa rankings revistos e negociação
+teórica no fechamento do primeiro pregão da semana. Coletas do Radar usa
+preços de tela das seleções observadas. Ambas exigem as 20 posições
+comparáveis de cada classe envolvida, com ajuste de quantidade quando
+identificado. Os Top 20 excluem proventos em dinheiro, custos e impostos.
+Lacunas separam trechos com nova base zero. O resumo usa o último trecho.
+
+O CDI da curva compõe o SGS 12 de início inclusive a fim exclusive.
+Não extrapole a série nem copie a última taxa. A Híbrida exige intervalos
+de ações e FIIs em comum e níveis do CDI e IVVB11 nas datas exibidas
+quando têm peso. O macro pode alinhar em degraus mantendo a referência
+mensal. No ML distinga data de previsão e data de resultado. Há CSV nas
+tabelas, gráficos e na distribuição da carteira.
 
 ## Pipeline e dados
 
 `main.py`: configuração → FIIs → ações → indicadores/benchmarks → carteira
 histórica → lake → reconstrução de consolidados → datasets/ML → Excel/JSON
-→ qualidade → entrega opcional.
+→ qualidade → atualização de `historico/coletas.json` se inicializado → entrega opcional.
 
 Top vazio ou falha de ações interrompe antes das escritas de histórico.
 Falhas de lake, reconstrução, exportação ou qualidade com `error` interrompem
@@ -154,24 +158,35 @@ Não apresente métricas de horizontes diferentes como equivalentes.
 Modelos: Score Top, Ridge, Random Forest, Extra Trees, XGBoost, LightGBM,
 CatBoost e Ensemble. O mínimo de treino é 20 linhas e uma data anterior.
 
-Confiabilidade: mínimo de uma janela, meta de cinco. Projeção visível:
-três janelas do mesmo modelo/classe/horizonte e magnitude de até 50%.
-`modelo_lider` por ativo não é promoção automática do modelo à estratégia.
+Cada saída usa a primeira coleta da classe em D+h a D+h+6 dias corridos.
+Fixe os 20 primeiros por score e ticker no universo completo de previsões.
+Sem 20 retornos válidos na mesma data, descarte a janela sem reposição.
+O Score Top de referência precede os pisos oficiais. Consulte
+[unidades e métricas](research/radar/ML_AUDITORIA.md) antes de tratar
+saltos de preço. Preserve as previsões originais. As revisões em
+`docs/data/ml-audit/` valem só para o snapshot da mesma data.
+
+A confiança exige **três janelas válidas**, com meta de cinco. A projeção
+exige três do mesmo modelo, classe e horizonte e valor finito até ±50%.
+O campeão por classe usa excesso mediano em pelo menos três janelas
+comuns. Nem o campeão nem `modelo_lider` substituem o ranking oficial.
 
 ## Workflow e manutenção
 
-Não publique a chave privada nem o bruto em claro. O workflow arquiva ações e FIIs antes dos filtros e do score em dois envelopes criptografados. O [arquivo bruto](RAW_ARCHIVE.md), o lake observado e o histórico recalculado não são substitutos entre si. A consulta de ações e FIIs em `docs/data/historico/` mantém o recálculo das coletas e a simulação retrospectiva separados do treino, do histórico observado e das curvas de retorno.
+Não publique a chave privada nem o bruto em claro. O workflow arquiva ações e FIIs antes dos filtros e do score em dois envelopes criptografados. O [arquivo bruto](RAW_ARCHIVE.md), o lake observado e o histórico recalculado não são substitutos entre si. Em `docs/data/historico/`, `coletas.json` reaplica a regra às bases arquivadas. `simulacao.json` contém rankings reconstruídos usados na curva retrospectiva de `retornos.json`. As duas séries ficam fora do treino e do lake observado.
 
 
 `Weekly FII Screener` roda às segundas-feiras, às 10h07 de Brasília, com
-tentativas às 10h17 e 11h17. A coleta automática reaproveita um snapshot válido
-da mesma semana. Pushes relevantes na `main` e a opção manual de republicação
+tentativas às 10h17 e 11h17. O Weekly automático ou manual reaproveita um snapshot válido
+da mesma semana e bloqueia índice inválido. A verificação independente
+de segunda às 12h43 e 17h43 e terça às 09h37 confere coleta, envelopes e
+paridade. O modo manual de verificação é somente leitura. Pushes relevantes na `main` e a opção manual de republicação
 executam os testes e usam os dados salvos. A coleta commita os dados e retém
 artefatos de saída por 90 dias e logs de falha por 30 dias.
 
 `Publish Radar Dashboard` usa `workflow_run` para publicar o `GITHUB_SHA`
 da execução de publicação. O job compara o identificador da revisão, o índice e
-o hash do snapshot no Pages e no Sites. O workflow `tests.yml` valida pushes de
+os hashes do snapshot, das classificações e dos arquivos de auditoria indicados no marcador de publicação em Pages e Sites. O workflow `tests.yml` valida pushes de
 código e pull requests. Os testes usam Python 3.11 e Node 24.
 
 O Radar Semanal mostra até 20 ativos por classe em cartões uniformes com posição,

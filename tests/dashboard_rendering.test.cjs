@@ -202,3 +202,29 @@ test('nota das fontes da híbrida distingue CDI coletado e CDI mantido', () => {
   payload.benchmarks.CDI.push({data:'2026-10-26',valor:116});
   assert.equal(context.hybridCoverageNote(payload),'');
 });
+
+
+test('a comparação do ML aguarda o snapshot semanal e atualiza a tabela já visível', async () => {
+  const prev = {Tipo:'ACAO',Ticker:'TEST3',rank_modelo:9};
+  const rec = {...prev,rank_modelo:3};
+  const day='2026-12-28', prior='2026-12-21';
+  let renders=0;
+  const context=vm.createContext({
+    state:{data:{data:day},selectedDate:day,allDates:[prior,'2026-12-24',day],
+      snapshotCache:{'2026-12-24':{data:'2026-12-24'}}},
+    fetch:async url=>{assert.equal(url,'data/'+prior+'.json');
+      return {ok:true,json:async()=>({data:prior,modelos_ml:{ranking:{acoes:[prev]}}})};},
+    renderOverviewChanges(){},renderMlModelsTables(){renders++;},
+  });
+  for(const name of ['dateMinus','closestDateOnOrBefore','previousSnapshot','mlRankMovement','preloadOverviewComparison']){
+    vm.runInContext(source(name),context);
+  }
+  assert.match(context.mlRankMovement(rec),/>s\/d</);
+  await context.preloadOverviewComparison();
+  assert.equal(renders,1);
+  assert.match(context.mlRankMovement(rec),/>↑6</);
+  assert.match(context.mlRankMovement({...rec,rank_modelo:10}),/>↓1</);
+  assert.match(context.mlRankMovement(prev),/>=</);
+  assert.match(context.mlRankMovement({...rec,Ticker:'TEST4'}),/>fora</);
+  assert.match(context.mlRankMovement({...rec,Tipo:'FII'}),/>s\/d</);
+});

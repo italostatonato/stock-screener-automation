@@ -1,6 +1,6 @@
 # Fontes de Dados
 
-Revisado em 10/12/2026.
+Revisado em 28/12/2026.
 
 ## Frequência e indicadores
 
@@ -38,10 +38,21 @@ separadamente para enriquecer nomes de ativos.
 fallback Frankfurter, que compara à cotação anterior e exibe a data de referência; cinco maiores criptomoedas por valor de mercado via
 CoinGecko, em BRL.
 
-**Benchmarks:** Yahoo/yfinance para IBOV (`^BVSP`), IMOB (`IMOB.SA`) e
-IVVB11 (`IVVB11.SA`). A série rotulada IFIX usa **XFIX11.SA como proxy**.
-CDI usa a série 12 do SGS/BCB; as variações de CDI, IPCA e IGP-M são acumuladas
-conforme `src/benchmark.py`.
+**Referências de desempenho.** Nas curvas de ações, FIIs, mista e Híbrida,
+[indices.json](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/historico/indices.json) contém IBOV e IFIX de retorno
+total da B3 via G20 e CDI acumulado do SGS 12, com início incluído e fim
+excluído. Compara-se somente quando há níveis nas datas necessárias.
+IVVB11 usa preço em reais do COTAHIST na simulação e cotações do snapshot
+nas coletas. IMOB não tem série diária histórica validada. O IPCA permanece
+mensal nos indicadores. Os Top 20 medem preço sem proventos em dinheiro,
+logo o excesso contra índices de retorno total tem essa limitação.
+Consulte a [auditoria das curvas](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/RETORNOS.md).
+
+**Campos de benchmark do snapshot.** `src/benchmark.py` usa Yahoo/yfinance
+para IBOV (`^BVSP`), IMOB (`IMOB.SA`) e IVVB11 (`IVVB11.SA`). Nessa saída
+legada, XFIX11.SA aproxima IFIX. CDI, IPCA e IGP-M seguem os acumulados
+calculados para os campos do snapshot. A publicação desses campos não
+prolonga as referências de desempenho.
 
 **Pesquisa retroativa:** informes mensais de FIIs da CVM, com data de entrega,
 e COTAHIST da B3 para negociação. O motor de retorno ajustado usa Yahoo e

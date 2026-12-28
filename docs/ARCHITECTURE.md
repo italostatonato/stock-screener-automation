@@ -1,6 +1,6 @@
 # Arquitetura técnica
 
-Revisado em 10/12/2026. O Radar Semanal executa uma coleta semanal de FIIs e
+Revisado em 28/12/2026. O Radar Semanal executa uma coleta semanal de FIIs e
 ações, gera rankings e derivados e publica um dashboard estático. A coleta
 tem início agendado para segunda-feira às 10h07 de Brasília e também pode ser
 acionada manualmente. A revisão documental não executa coletas.
@@ -61,12 +61,30 @@ para reconstruir os históricos de `data/ml/` e a carteira de `data/backtest/`.
 
 `src/dataset_builder.py` cria features e targets de 7, 30, 60 e 90 dias.
 `src/ml_models.py` treina e calcula previsões em modo sombra.
-`src/ml_confidence.py` resume maturidade e desempenho validado.
-Treino e previsão ainda acontecem juntos, em 7d no pipeline e no rebuild.
-Previsões são identificadas por horizonte e o treino exige targets realizados
-até a data prevista. Leia [Pipeline ML](ML_PIPELINE.md).
+`src/ml_events.py` trata unidades e fixa a primeira coleta da classe em
+D+h a D+h+6. `src/ml_metrics.py` exige os 20 ativos originais de cada modelo
+com retorno válido na mesma data. `src/ml_confidence.py` mede confiança a
+partir de três janelas válidas, com meta de cinco. Treino e previsão ainda
+acontecem juntos, em 7d no pipeline e no rebuild. O treino usa apenas alvos
+realizados até o corte. Leia [Pipeline ML](ML_PIPELINE.md).
 
-A página de histórico recalculado lê duas séries de ações e FIIs em `docs/data/historico/`. A execução semanal atualiza apenas `coletas.json` depois das verificações de qualidade. A simulação retrospectiva em `simulacao.json` é gerada separadamente em ambiente de pesquisa. Nenhuma das séries alimenta o lake, as curvas ou o ML.
+### Séries de classificação e desempenho
+
+Os arquivos em `docs/data/historico/` têm ciclos distintos.
+
+| Arquivo | Finalidade e atualização |
+|---|---|
+| `coletas.json` | Regra reaplicada aos universos arquivados das duas classes. Após o controle de qualidade, `src/ranking_history.py` atualiza a série já inicializada e confere a seleção com o snapshot. |
+| `simulacao.json` | Rankings retrospectivos com dados revistos e cobertura parcial. Atualização separada em pesquisa. |
+| `retornos.json` | Intervalos teóricos da simulação processados por `research/radar/retornos.py`, com preços e eventos de quantidade. |
+| `observados.json` | Corte preservado de intervalos entre coletas. Quando existe no snapshot, `carteira_vs.intervalos_observados` gerado por `src/portfolio_intervals.py` tem precedência. |
+| `indices.json` | Referências de IBOV, IFIX e CDI normalizadas nas datas de comparação. Atualização própria por `research/radar/referencias.py`. |
+
+A rotina semanal não estende automaticamente simulações ou referências.
+Os recálculos ficam fora do lake observado e do treinamento. A [auditoria
+das curvas](../research/radar/RETORNOS.md) explica os cortes, quebras e custos
+excluídos. As [revisões de ML](../research/radar/ML_AUDITORIA.md) ficam
+em `docs/data/ml-audit/` e só podem complementar o snapshot da mesma data.
 
 Outros caminhos de pesquisa:
 
@@ -91,7 +109,7 @@ o diretório de saída do dashboard. O Excel conserva células numéricas.
 Metadados externos são escapados ao inserir texto em HTML e tooltips usam
 `textContent`. Os testes de rendering cobrem markup, aspas e entidades.
 
-`docs/index.html` concentra HTML, CSS e JavaScript da aplicação. O navegador
+`docs/index.html` carrega o módulo [retornos.js](assets/psyche/retornos.js) para as curvas e as revisões de ML. O navegador
 consome os snapshots e calcula a alocação, as quantidades inteiras e as curvas
 da carteira híbrida com os pesos selecionados. A máscara IMask é distribuída
 localmente em `docs/assets/vendor/`. Não há backend de ordens ou autenticação
@@ -100,7 +118,7 @@ própria no dashboard. O link de apresentação abre um recurso externo de leitu
 ```text
 Coleta → Normalização → Score → Elegibilidade/Top N
        → Históricos e lake → Reconstrução → Datasets/ML
-       → Excel e JSON → Qualidade → Entrega local opcional
+       → Excel e JSON → Qualidade → Coletas recalculadas → Entrega local opcional
 
 Lake/JSON/Excel observados → Histórico observado → Motor de backtest
 CVM/B3 → Histórico point-in-time isolado → Motor de backtest
@@ -113,7 +131,7 @@ de recuperação, não a fonte primária da coleta.
 
 ## Orquestração e limites
 
-[Weekly FII Screener](../.github/workflows/run_screener.yml) roda às segundas às 10h07, com contingências às 10h17 e 11h17 (Brasília). Agendamentos com um snapshot válido da semana não coletam novamente. No disparo manual, **Republicar a última coleta salva** testa e republica os dados existentes sem consultar as fontes. Pushes que atendem aos filtros do workflow testam, mas não coletam.
+[Weekly FII Screener](../.github/workflows/run_screener.yml) roda às segundas às 10h07, com contingências às 10h17 e 11h17 (Brasília). Os agendamentos e o disparo manual do Weekly preservam a coleta válida da semana. A [verificação independente](OPERATIONS.md) acompanha coleta, arquivo protegido e paridade nas publicações. No disparo manual, **Republicar a última coleta salva** testa e republica os dados existentes sem consultar as fontes. Pushes que atendem aos filtros do workflow testam, mas não coletam.
 
 [Publish Radar Dashboard](../.github/workflows/publish_dashboard.yml) é separado e exige conclusão bem-sucedida do workflow Weekly. Verifica a revisão testada e publica só o diretório docs. Confere revisão, data e hash no Pages e na réplica Sites. O workflow Tests testa pushes relevantes e pull requests, sem publicar.
 

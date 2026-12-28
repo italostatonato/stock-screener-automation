@@ -1,6 +1,6 @@
 # Manutenção da documentação e da wiki
 
-Revisão editorial: **10/12/2026**. Estado do código e evidências: [Auditoria](AUDITORIA.md).
+Revisão editorial de **28/12/2026**. Estado do código e evidências: [Auditoria](AUDITORIA.md).
 
 ## Agendamento e publicação atuais
 
@@ -20,8 +20,14 @@ evidência em código, configuração ou teste verificável.
   limites estritos e deduplicação por empresa.
 - `src/scraper.py`, `src/market_data.py` e `src/benchmark.py`: fontes,
   aliases, proxies e alternativas.
-- `src/dataset_builder.py`, `src/ml_models.py`, `src/ml_confidence.py` e
-  `src/exporter.py`: targets, horizontes, maturidade e proteção de projeções.
+- Confira em `src/dataset_builder.py`, `src/ml_events.py`, `src/ml_models.py`,
+  `src/ml_metrics.py`, `src/ml_confidence.py` e `src/exporter.py` as datas,
+  os ajustes de quantidade, os 20 retornos na mesma saída, as três janelas
+  mínimas e os limites de exibição.
+- Compare `src/portfolio_intervals.py`, `src/ranking_history.py`,
+  `research/radar/retornos.py`, `research/radar/referencias.py` e
+  `docs/assets/psyche/retornos.js` para separar rankings, origens de retorno,
+  cortes das referências, rupturas e revisões de ML por data.
 - `docs/index.html`: telas, perfis híbridos, limites do aporte, premissas e
   textos sobre frequência de atualização.
 - Docstrings, comentários de configuração, aba Premissas do Excel e
@@ -29,8 +35,9 @@ evidência em código, configuração ou teste verificável.
 - `src/data_lake.py`, `src/delivery.py`, `src/backtest_engine.py`,
   `src/observed_history.py`, `src/point_in_time.py` e `scripts/`: dados,
   entrega, reconstrução, backtests e comandos.
-- `.github/workflows/run_screener.yml`: cron, jobs, gatilhos, artefatos,
-  arquivos commitados e publicação.
+- Cruze `run_screener.yml`, `check_weekly.yml`, `publish_dashboard.yml`
+  e `scripts/dashboard_release.py` com o guia de operação para distinguir
+  coleta, verificação, recuperação, republicação e permissões.
 
 Apresentações, planos e relatórios de QA com data são registros de entregas.
 Não devem ser reescritos como documentação operacional nem incluídos por
@@ -44,7 +51,7 @@ Interpretar cada ocorrência antes de alterar:
 
 - coleta e ranking: semanais, segunda-feira às 10h07 de Brasília, ou manuais;
 - históricos: por data de execução, sem pressupor um registro por dia;
-- tendências dos cards: entre coletas disponíveis; a Visão geral busca
+- tendências dos cards entre coletas disponíveis. O Radar Semanal busca
   uma referência de pelo menos sete dias antes;
 - indicadores de mercado: a frequência da métrica permanece a da fonte;
 - horizontes ML: dias corridos de retorno futuro, não agenda de execução;
