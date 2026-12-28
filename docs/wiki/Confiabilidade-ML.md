@@ -2,10 +2,11 @@
 
 [Versão canônica no repositório](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_CONFIDENCE.md).
 
-Revisado em 10/12/2026 contra `src/ml_confidence.py` e `src/exporter.py`.
+Revisado em 28/12/2026 contra [métricas](https://github.com/italostatonato/stock-screener-automation/blob/main/src/ml_metrics.py),
+[confiança](https://github.com/italostatonato/stock-screener-automation/blob/main/src/ml_confidence.py) e [exportação](https://github.com/italostatonato/stock-screener-automation/blob/main/src/exporter.py).
 
-
-O ML permanece em modo sombra. A série recalculada de ações não alimenta o treino nem o baseline de produção.
+O ML permanece em modo sombra. Os rankings recalculados de ações e FIIs
+e as simulações retrospectivas ficam fora do treino e do Score Top do ML.
 
 ## Três medidas distintas
 
@@ -13,18 +14,28 @@ O ML permanece em modo sombra. A série recalculada de ações não alimenta o t
 o último snapshot divididos pelo horizonte, limitada a 100%. O exporter usa
 sete dias nesse cálculo. Ter 100% de maturidade não comprova capacidade preditiva.
 
+O cálculo lê o índice disponível antes da gravação do snapshot. Por isso,
+na [coleta de 28/12/2026](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/data/2026-12-28.json), a contagem de 76 snapshots
+termina em 21/12, embora `performance_historica` já inclua resultados de
+28/12. A extensão do histórico e as janelas efetivamente avaliadas são
+medidas distintas.
+
 **Confiabilidade preditiva** é uma pontuação heurística de cobertura e desempenho.
-O mínimo atual é **uma janela válida**, e a meta de cobertura é **cinco janelas**.
+O mínimo é **três janelas válidas** e a meta de cobertura é **cinco**.
+Cada janela exige os 20 ativos originais do modelo com retornos válidos
+na mesma data de saída. Usa-se a primeira coleta da classe entre D+h e
+D+h+6, sem repor ativos ausentes. Janelas sobrepostas podem compartilhar dados.
 O valor fica em zero quando não há a janela mínima. Ele não é uma probabilidade
 calibrada de acerto nem uma autorização para substituir o ranking oficial.
 
-**Exibição da projeção de retorno** usa outra regra: pelo menos **três janelas**
-do mesmo modelo, tipo de ativo e horizonte; retorno finito e magnitude de até
-**50%**. Uma confiabilidade positiva não libera por si só a projeção.
+**Exibição da projeção de retorno** exige **três janelas** do mesmo modelo,
+tipo de ativo e horizonte, além de retorno finito com magnitude de até **50%**. Uma confiabilidade positiva não libera por si só a projeção.
 
 ## Fórmula implementada
 
-Para cada linha de performance com uma ou mais janelas:
+Abaixo de três janelas, a nota é zero e o nível é `Não mensurável`.
+O componente de cobertura mostra progresso até o mínimo (janelas / 3).
+Ao atingir o mínimo, aplica-se a fórmula com meta de cinco janelas.
 
 ```text
 clip(x) = limitar x ao intervalo [0, 1]
@@ -44,7 +55,9 @@ adicional. O resultado é arredondado a duas casas decimais.
 Os níveis são `Não mensurável` sem janela mínima ou com pontuação zero,
 `Baixa` abaixo de 40%, `Média` de 40% até menos de 70%, e `Alta` a partir de 70%.
 O resumo global usa o maior score entre as linhas elegíveis, incluindo o
-baseline; não é a média de todos os modelos.
+baseline. Já a carteira campeã de cada classe compara o excesso mediano
+de retorno nas janelas comuns aos candidatos e à referência. As duas
+medidas podem apontar modelos diferentes.
 
 ## Horizontes e limites
 
@@ -55,7 +68,7 @@ e a contagem de janelas. `por_modelo` conserva todas as linhas com seu próprio
 Detalhes em [Pipeline ML](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/ML_PIPELINE.md).
 
 O bloqueio de projeções é definido em `src/exporter.py` por
-`ML_MIN_VALID_WINDOWS = 3` e `ML_MAX_ABS_EXPECTED_RETURN = 0.50`. O valor bruto
+`ML_MIN_VALID_WINDOWS` (3, herdado de `src/ml_metrics.py`) e `ML_MAX_ABS_EXPECTED_RETURN = 0.50`. O valor bruto
 é mantido para auditoria; `retorno_esperado_exibicao` recebe `null` quando a
 regra não é atendida. O JSON informa `retorno_esperado_horizonte`,
 `projecao_confiavel`, `projecao_outlier`, `janelas_validas_modelo`,

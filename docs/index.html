@@ -1964,6 +1964,7 @@
     .mini-note details p{font-size:inherit;margin:6px 0}
     .mini-note summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
     @media(max-width:440px){.returns-source button{flex:auto;font-size:13px;min-height:44px;padding:5px 7px}}
+    #indicadores .panel{min-width:0}
   </style>
 </head>
 <body>
@@ -2601,7 +2602,7 @@
       </div>
       <div class="panel wide">
         <h3>Performance dos modelos</h3>
-        <p>Métricas acumuladas das janelas realizadas de 7 dias. A quantidade de janelas varia por modelo.</p>
+        <p>Métricas acumuladas das janelas realizadas de D+7 a D+13. A quantidade de janelas varia por modelo.</p>
         <div class="rec-table-wrap">
           <table class="table rec-table ml-table">
             <caption class="sr-only">Métricas de performance histórica dos modelos</caption>
@@ -2613,7 +2614,7 @@
       </div>
       <div class="panel wide" aria-labelledby="mlChampionTitle">
         <h3 id="mlChampionTitle">Carteiras dos modelos campeões</h3>
-        <p>Um líder por classe, escolhido pela maior mediana de excesso de retorno sobre o Score Top. A comparação usa as mesmas janelas realizadas de 7 dias e 20 ativos com pesos iguais.</p>
+        <p>Um líder por classe, escolhido pela maior mediana de excesso de retorno sobre o Score Top. A comparação usa as mesmas janelas realizadas de D+7 a D+13 e 20 ativos com pesos iguais.</p>
         <div id="mlChampionPortfolios" class="ml-champion-grid"></div>
         <div class="chart-explain">Carteiras de teste em modo sombra. O resultado realizado usa a composição da janela anterior indicada, com variação de preço e sem custos ou proventos.</div>
       </div>
@@ -2775,17 +2776,21 @@
       const latestDate=state.data?.data || state.selectedDate;
       const previousDate=closestDateOnOrBefore(dateMinus(latestDate,7));
       if(!previousDate){ renderOverviewChanges(); return; }
-      if(state.snapshotCache[previousDate]){ renderOverviewChanges(); return; }
+      if(state.snapshotCache[previousDate]){ renderOverviewChanges(); renderMlModelsTables(); return; }
       state.overviewComparisonLoading=true;
       try{
         const response=await fetch(`data/${previousDate}.json`,{cache:'no-store'});
         if(!response.ok) throw new Error(`HTTP ${response.status}`);
-        state.snapshotCache[previousDate]=await response.json();
+        const earlier=await response.json();
+        if(earlier.data!==previousDate) throw Error('Data anterior divergente');
+        state.snapshotCache[previousDate]=earlier;
       }catch(error){
         console.warn('Comparação semanal indisponível',error);
       }finally{
         state.overviewComparisonLoading=false;
+        if(latestDate!==state.selectedDate){ preloadOverviewComparison(); return; }
         renderOverviewChanges();
+        renderMlModelsTables();
       }
     }
     function dateMinus(dateStr,days){ const d=new Date(`${dateStr}T12:00:00`); d.setDate(d.getDate()-days); return d.toISOString().slice(0,10); }
@@ -2997,7 +3002,7 @@
       return 'delta-neu';
     }
     const ML_PERFORMANCE_METRICS={
-      Retorno_Top20:{label:'Retorno realizado do Top 20',axis:'Retorno realizado em 7 dias (%)',scale:100,format:value=>`${Number(value)>=0?'+':''}${fmtNum(value,2)}%`},
+      Retorno_Top20:{label:'Retorno realizado do Top 20',axis:'Retorno realizado (%)',scale:100,format:value=>`${Number(value)>=0?'+':''}${fmtNum(value,2)}%`},
       Hit_Rate_Top20:{label:'Hit rate',axis:'Escolhas positivas (%)',scale:100,format:value=>`${fmtNum(value,1)}%`},
       Alpha_vs_Score_Top:{label:'Alpha vs Score Top',axis:'Alpha (p.p.)',scale:100,format:value=>`${Number(value)>=0?'+':''}${fmtNum(value,2)} p.p.`},
       Spearman_IC:{label:'Spearman IC',axis:'Correlação de ranking',scale:1,format:value=>fmtNum(value,3)}
@@ -3098,7 +3103,7 @@
       const minWindows=supervised.length?Math.min(...supervised.map(dataset=>dataset.data.filter(finite).length)):0;
       if(note) note.innerHTML=realized
         ? `<span class="warning-dot"${minWindows>=5?' style="background:var(--good)"':''}></span>${minWindows} ${minWindows===1?'janela realizada':'janelas realizadas'} por modelo supervisionado. O Score Top possui histórico anterior porque já existia antes da ativação do ML.`
-        : '<span class="warning-dot"></span>Exibindo temporariamente resumos acumulados; a série realizada de 7 dias ainda não foi exportada neste snapshot.';
+        : '<span class="warning-dot"></span>Exibindo temporariamente resumos acumulados; a série realizada do horizonte de 7 dias ainda não foi exportada neste snapshot.';
       if(note&&state.data.modelos_ml?.auditoria&&state.mlChartType==='ACAO'&&labels.includes('2026-11-02')){
         note.append(' Na janela de 02 a 09/11/2026 foram aplicados os grupamentos de SEQL3 (150 para 1) e TCSA3 (10 para 1).');
       }
@@ -3130,7 +3135,7 @@
             }}
           },
           scales:{
-            x:{title:axisTitle('Data da previsão · resultado 7 dias depois'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
+            x:{title:axisTitle('Data da previsão · saída de D+7 a D+13'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
             y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.scale===100?fmtNum(value,1)+(metric.axis.includes('p.p.')?' p.p.':'%'):metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
           }
         })
@@ -3138,23 +3143,24 @@
     }
     function previousSnapshot(){
       const current=state.data?.data || state.selectedDate;
-      const dates=(state.allDates||[]).filter(date=>date<current && state.snapshotCache[date]).sort();
-      return dates.length ? state.snapshotCache[dates[dates.length-1]] : null;
+      const previous=closestDateOnOrBefore(dateMinus(current,7));
+      return previous ? state.snapshotCache[previous]||null : null;
     }
     function mlRankMovement(rec){
       const previous=previousSnapshot();
-      if(!previous) return '<span class="rank-movement same" title="Sem processamento anterior carregado">—</span>';
+      if(!previous) return '<span class="rank-movement same" title="Sem processamento anterior carregado">s/d</span>';
       const prevRanking=previous.modelos_ml?.ranking||{};
-      const prevRows=[...(prevRanking.acoes||[]),...(prevRanking.fiis||[])];
+      const prevRows=rec.Tipo==='ACAO'?prevRanking.acoes:prevRanking.fiis;
+      if(!prevRows?.length) return '<span class="rank-movement same" title="Classe sem comparação disponível">s/d</span>';
       const key=`${String(rec.Tipo||'').toUpperCase()}:${String(rec.Ticker||'').toUpperCase()}`;
       const prior=prevRows.find(item=>`${String(item.Tipo||'').toUpperCase()}:${String(item.Ticker||'').toUpperCase()}`===key);
-      if(!prior) return '<span class="rank-movement new" title="Novo no ranking desde o último processamento">novo</span>';
+      if(!prior) return '<span class="rank-movement new" title="Sem posição na lista pública da semana anterior">fora</span>';
       const currentRank=Number(rec.rank_modelo), previousRank=Number(prior.rank_modelo);
-      if(!finite(currentRank)||!finite(previousRank)) return '<span class="rank-movement same" title="Posição anterior indisponível">—</span>';
+      if(!Number.isInteger(currentRank)||currentRank<=0||!Number.isInteger(previousRank)||previousRank<=0) return '<span class="rank-movement same" title="Posição anterior indisponível">—</span>';
       const delta=previousRank-currentRank;
-      if(delta>0) return `<span class="rank-movement up" title="Subiu ${delta} ${delta===1?'posição':'posições'} desde o último processamento">↑${delta}</span>`;
-      if(delta<0) return `<span class="rank-movement down" title="Desceu ${Math.abs(delta)} ${Math.abs(delta)===1?'posição':'posições'} desde o último processamento">↓${Math.abs(delta)}</span>`;
-      return '<span class="rank-movement same" title="Manteve a posição desde o último processamento">—</span>';
+      if(delta>0) return `<span class="rank-movement up" title="Subiu ${delta} ${delta===1?'posição':'posições'} na semana">↑${delta}</span>`;
+      if(delta<0) return `<span class="rank-movement down" title="Desceu ${Math.abs(delta)} ${Math.abs(delta)===1?'posição':'posições'} na semana">↓${Math.abs(delta)}</span>`;
+      return '<span class="rank-movement same" title="Manteve a posição na comparação semanal">=</span>';
     }
     function renderMlChampionPortfolios(portfolios){
       const target=document.getElementById('mlChampionPortfolios');

@@ -16,6 +16,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.ranking_history import FILES, check_release
+from src.psyche15_store import BUNDLE, LIVE, VERSION, health
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "docs" / "data"
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -73,6 +74,13 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
             if served != expected:
                 actual = served.get("commit") if isinstance(served, dict) else None
                 raise ValueError(f"revisão esperada {expected['commit']}, recebida {actual}")
+            for filename, digest in expected.get("psyche15_sha256", {}).items():
+                if snapshot_digest(fetch(f"{data_url}/{BUNDLE}/{filename}")) != digest:
+                    raise ValueError(f"artefato Top 15 divergente em {filename}")
+            if expected.get("metodo") == VERSION:
+                if not expected.get("psyche15_sha256", {}).get("coletas.json"):
+                    raise ValueError("Sem confirmação das coletas efetivas v2")
+                continue
             index = fetch(f"{data_url}/index.json")
             current = index[0] if isinstance(index, list) and index else None
             if current != snapshot:
@@ -86,7 +94,7 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
             for filename, digest in expected.get("audit_sha256", {}).items():
                 if snapshot_digest(fetch(f"{data_url}/{filename}")) != digest:
                     raise ValueError(f"auditoria divergente em {filename}")
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"{origin}: {exc}")
     return errors
 
@@ -94,6 +102,7 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--psyche15", action="store_true", help="Contrato v2 independente")
     subcommands = parser.add_subparsers(dest="command", required=True)
 
     plan = subcommands.add_parser("plan")
@@ -116,7 +125,7 @@ def main() -> int:
             today = datetime.now(TIMEZONE).date()
             try:
                 latest, _ = latest_snapshot(args.data_dir)
-            except (OSError, ValueError) as exc:
+            except (OSError, ValueError, KeyError, TypeError) as exc:
                 print(f"Será feita uma nova coleta. Snapshot atual indisponível: {exc}")
                 latest = None
             collect = collection_required(args.event, today, latest)
@@ -139,18 +148,33 @@ def main() -> int:
                     return 1
                 time.sleep(min(15, remaining))
 
-        day, payload = latest_snapshot(args.data_dir)
+        v2 = args.data_dir / BUNDLE
+        if args.psyche15 or v2.exists():
+            stats = health(args.data_dir, require_live=args.psyche15)
+        if args.psyche15:
+            day = date.fromisoformat(stats[LIVE]["fim"])
+        else:
+            day, payload = latest_snapshot(args.data_dir)
         minimum = args.minimum_date if args.command == "validate" else None
         if args.command == "prepare" and args.scheduled_at:
             started = datetime.fromisoformat(args.scheduled_at)
             minimum = monday(started.astimezone(TIMEZONE).date())
         if minimum is not None and day < minimum:
             raise ValueError(f"Snapshot {day} anterior à data esperada {minimum}.")
-        histories = check_release(args.data_dir, payload)
+        if not args.psyche15:
+            histories = check_release(args.data_dir, payload)
         if args.command == "prepare":
-            marker = {"commit": args.commit, "snapshot": day.isoformat(), "snapshot_sha256": snapshot_digest(payload)}
-            marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}
-            if (args.data_dir / "historico/retornos.json").exists():
+            marker = {"commit": args.commit, "snapshot": day.isoformat()}
+            if v2.exists():
+                marker["psyche15_sha256"] = {
+                    p.name: snapshot_digest(json.loads(p.read_bytes())) for p in sorted(v2.glob("*.json"))
+                }
+            if args.psyche15:
+                marker["metodo"] = VERSION
+            else:
+                marker["snapshot_sha256"] = snapshot_digest(payload)
+                marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}
+            if not args.psyche15 and (args.data_dir / "historico/retornos.json").exists():
                 paths = ["historico/retornos.json", "historico/indices.json",
                          "historico/observados.json", "ml-audit/index.json", "ml-audit/2026-12-21.json"]
                 marker["audit_sha256"] = {
@@ -159,7 +183,7 @@ def main() -> int:
             (args.data_dir / MARKER).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
         print(f"Snapshot validado: {day}.")
         return 0
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         print(exc, file=sys.stderr)
         return 1
 
