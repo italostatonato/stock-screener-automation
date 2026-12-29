@@ -3135,7 +3135,7 @@
             }}
           },
           scales:{
-            x:{title:axisTitle('Data da previsão · saída de D+7 a D+13'),ticks:{autoSkip:true,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
+            x:{title:axisTitle('Data da previsão · saída de D+7 a D+13'),ticks:{autoSkip:true,autoSkipPadding:28,maxTicksLimit:chartMaxTicks('mlPerformanceChart'),maxRotation:0,minRotation:0}},
             y:{title:axisTitle(metric.axis),ticks:{callback:value=>metric.scale===100?fmtNum(value,1)+(metric.axis.includes('p.p.')?' p.p.':'%'):metric.format(Number(value))},grid:{color:context=>Number(context.tick.value)===0?'rgba(31,53,82,.28)':'rgba(31,53,82,.10)',lineWidth:context=>Number(context.tick.value)===0?2:1}}
           }
         })

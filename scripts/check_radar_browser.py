@@ -55,6 +55,32 @@ def check(origin, images=None):
                 dimensions = js("return [innerWidth,document.documentElement.scrollWidth]")
                 assert dimensions[0] >= dimensions[1], (label, dimensions)
 
+            def ml_dates(cls, metric, duration):
+                # A largura da página não revela colisões entre textos dentro do canvas.
+                info = js("""
+                    const chart = state.charts.mlPerformanceChart;
+                    const x = chart.scales.x;
+                    const ctx = chart.ctx;
+                    ctx.save();
+                    const dates = x.getLabelItems().map(({label, font, options}) => {
+                        ctx.font = font.string;
+                        const center = options.translation[0];
+                        const half = ctx.measureText(label).width / 2;
+                        return [label, center - half, center + half];
+                    });
+                    ctx.restore();
+                    return {dates, width: chart.width, title: x.options.title.text,
+                            count: chart.data.labels.length};
+                """)
+                dates = info["dates"]
+                case = (width, cls, metric, duration, info)
+                assert info["title"].startswith("Data da previsão"), case
+                assert len(dates) >= min(2, info["count"]) > 0, case
+                assert dates[0][1] >= 0 and dates[-1][2] <= info["width"], case
+                gaps = [right[1] - left[2] for left, right in zip(dates, dates[1:])]
+                assert all(gap >= 4 for gap in gaps), (case, gaps)
+                return min(gaps, default=float("inf"))
+
             try:
                 b.get(origin + "/")
                 wait("typeof state!=='undefined' && state.charts.proxyAcoesChart && !state.data.erroAuditoria")
@@ -125,14 +151,20 @@ def check(origin, images=None):
                         if tab == "modelos":
                             for cls in ("FII", "ACAO"):
                                 click(f"[data-ml-type={cls}]")
+                                gaps = []
                                 for name in ("Hit_Rate_Top20", "Alpha_vs_Score_Top", "Spearman_IC", "Retorno_Top20"):
                                     click(f"[data-ml-metric={name}]")
-                                    period("mlPerformanceChart")
+                                    for duration in ("1M", "3M", "6M", "12M", "18M", "24M", "ALL"):
+                                        period("mlPerformanceChart", duration)
+                                        gaps.append(ml_dates(cls, name, duration))
+                                print(width, cls, f"menor intervalo entre datas do ML: {min(gaps):.1f} px", flush=True)
+                                image("ml-fiis" if cls == "FII" else "ml", "#mlPerformanceChart")
+                            note = js("return document.getElementById('mlEvolutionNote').textContent")
+                            assert "SEQL3" in note and "TCSA3" in note, note
                             values = js("const d=state.charts.mlPerformanceChart.data;"
                                         "return Object.fromEntries(d.datasets.map(s=>[s.label,s.data[d.labels.indexOf('2026-11-02')]]))")
                             print(width, values, flush=True)
                             assert sum(1 for v in values.values() if v is not None and 1.65 < v < 5.01) >= 4
-                            image("ml", "#mlPerformanceChart")
                         if tab == "top20":
                             for mode in ("acoes", "fiis"):
                                 click(f"[data-top20-type={mode}]")
