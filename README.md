@@ -10,9 +10,9 @@ Boletim quantitativo semanal de **FIIs** e **ações brasileiras**, com coleta d
 
 O site no Sites está público e inclui contador de visitantes únicos por navegador.
 Veja [acesso, atualização dos dados e funcionamento do contador](docs/SITE.md)
-(informações do site verificadas em **05/10/2026**).
+(informações do site verificadas em **29/12/2026**).
 
-Revisão documental de **28/12/2026** sobre a implementação da `main` em `b61a187` e a coleta `4b9a454`. Veja o [registro da auditoria](docs/AUDITORIA.md) e o [procedimento de revisão](docs/DOCUMENTATION.md).
+Revisão de **29/12/2026** sobre a implementação em `d55bac7` e a coleta `4b9a454`. O ranking público continua Top 20. O [diagnóstico semanal da CVM](research/radar/PSYCHE_CVM_SEMANAL.md) mede a cobertura contábil para a revisão de quatro fatores em um fluxo independente. Veja o [registro da auditoria](docs/AUDITORIA.md) e o [procedimento de revisão](docs/DOCUMENTATION.md).
 
 > Projeto educacional e analítico. Não constitui recomendação de investimento.
 

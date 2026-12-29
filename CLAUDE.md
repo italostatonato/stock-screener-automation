@@ -1,6 +1,7 @@
 # Radar Semanal — Contexto para assistentes de IA
 
-Revisado em 28/12/2026 contra a implementação da `main` em `b61a187`.
+Revisado em 29/12/2026 contra a implementação da `main` em `d55bac7`.
+O [diagnóstico CVM](research/radar/PSYCHE_CVM_SEMANAL.md) roda em paralelo. Ele não aprova a classificação Top 15. Preserve a série Top 20 e seus brutos. A verificação dos dois endereços inclui o gráfico e os avisos do ML na réplica, além dos dados.
 Consulte [o procedimento de revisão](docs/DOCUMENTATION.md).
 
 ## Projeto e documentação
