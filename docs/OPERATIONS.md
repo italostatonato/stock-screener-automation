@@ -8,8 +8,9 @@ O [diagnóstico CVM](https://github.com/italostatonato/stock-screener-automation
 
 - Confira o resumo por classe e a data de referência. Um job verde mede a execução. Preços, eventos, versões originais e a autorização de uso continuam sendo requisitos para os quatro fatores.
 - O [ensaio de 28/12](https://github.com/italostatonato/stock-screener-automation/actions/runs/52447647962) foi executado depois do sinal. Ações tiveram 227 de 295 emissores com qualidade e solidez, e os FIIs tiveram 352 de 1.103. Em 338 desses fundos as cinco datas de entrega também coincidiram. Esses universos contábeis diferem dos candidatos reconstruídos e da seleção final.
-- Em produção os ZIPs da CVM são cifrados em memória por classe. Os artefatos da verificação semanal ou manual ficam no Actions por 14 dias. A validação do PR não envia os pacotes. O arquivo maior ultrapassou 100 MiB. Não versionar nem publicar os pacotes, não expor chaves e não confundir essa retenção com backup permanente.
-- Na virada de ano, confira a existência do FCA anual e das novas competências. Se faltar arquivo, a rotina deve falhar e indicar a origem. O Weekly continua independente. Para reverter a verificação, desative somente o diagnóstico CVM.
+- O [Top 15 em paralelo](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/PSYCHE_SOMBRA.md) registra em envelopes privados a conferência do lake e, no diagnóstico vinculado, os pré-scores disponíveis, documentos CVM, triagem IPE, erros e versões. A seleção continua indisponível até comprovar os quatro fatores. Para 04/01/2027 antes do fechamento, a sessão esperada é 30/12/2026. Nunca assumir que os preços da V1 pertencem a essa sessão.
+- Na virada, ausência HTTP 404 do FCA ou do IPE corrente gera diagnóstico parcial com alerta. A versão anterior não comprova o ano novo. Uma tentativa sem novos envelopes não valida a semana. As falhas do diagnóstico são independentes da publicação oficial.
+- Os novos artefatos cifrados ficam 14 dias no Actions. O PR não os envia. Verificar no log o índice `PSYCHE15_CMS=` por run e tentativa, incluindo todos os sufixos de `cvm-cifrada-`. Cada CMS de FIIs pode ser aberto separadamente. A cópia externa permanece pendente até conferir os hashes no Drive privado. Retentar a transferência sem rodar o screener. Não publicar brutos nem expor chaves.
 
 ## Conferência dos sites
 
