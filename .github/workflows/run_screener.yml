@@ -98,6 +98,7 @@ jobs:
         if: steps.plan.outputs.collect == 'true'
 
       - name: Rodar screener
+        id: coleta
         if: steps.plan.outputs.collect == 'true'
         env:
           SCREENER_RAW_ARCHIVE_DIR: data/raw-archive
@@ -106,6 +107,8 @@ jobs:
         run: |
           set -o pipefail
           export SCREENER_SOURCE_SHA="$(git rev-parse HEAD)"
+          echo "inicio=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
+          echo "origem=$SCREENER_SOURCE_SHA" >> "$GITHUB_OUTPUT"
           mkdir -p logs
           python -u main.py 2>&1 | tee logs/pipeline.log
 
@@ -128,6 +131,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Healthcheck dos dados
+        id: integridade
         if: steps.plan.outputs.collect == 'true'
         env:
           MINIMUM_DATE: ${{ steps.plan.outputs.minimum_date }}
@@ -135,12 +139,33 @@ jobs:
           python scripts/healthcheck_data.py
           python scripts/dashboard_release.py validate --minimum-date "$MINIMUM_DATE"
 
-      - name: Auditar disponibilidade de insumos para quatro fatores
-        if: steps.plan.outputs.collect == 'true'
+      - name: Cifrar verificação semanal privada do lake para o Top 15
+        id: prontidao
+        if: always() && steps.plan.outputs.collect == 'true' && steps.coleta.outputs.inicio != ''
         continue-on-error: true
         env:
-          MINIMUM_DATE: ${{ steps.plan.outputs.minimum_date }}
-        run: python scripts/psyche15_readiness.py --weekly --minimum-date "$MINIMUM_DATE" --json "$RUNNER_TEMP/psyche15-readiness.json"
+          ORIGIN_START: ${{ steps.coleta.outputs.inicio }}
+          ORIGIN_SHA: ${{ steps.coleta.outputs.origem }}
+          WEEKLY_OK: ${{ steps.coleta.outcome == 'success' && steps.integridade.outcome == 'success' }}
+        run: python -m scripts.psyche15_shadow --fase lake --arquivo "$RUNNER_TEMP/psyche15"
+
+      - name: Guardar evidência cifrada mesmo com falha de fonte
+        id: evidencias
+        if: always() && steps.prontidao.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: top15-lake-cifrada-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/psyche15/top15/**/*.zip.cms
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+      - name: Informar falha paralela sem interromper a coleta oficial
+        if: always() && (steps.prontidao.outcome == 'failure' || steps.evidencias.outcome == 'failure')
+        run: |
+          echo "::warning::Top 15 sem diagnóstico completo. Conferir envelopes e falhas de fonte."
+          echo "### Top 15 pendente de verificação ou de backup" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Salvar Excel e relatórios como artefato
         if: steps.plan.outputs.collect == 'true'
