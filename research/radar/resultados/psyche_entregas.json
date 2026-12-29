@@ -1,0 +1,1102 @@
+{
+  "fontes": {
+    "fi_entrega_documento_2021.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_2021.zip",
+      "coleta": "2026-12-28T11:18:50.906308+00:00",
+      "sha256": "c85f532adb09980309f9c8f7fa85f847d98be41e78f1cd985aeed07e9bf0aba5",
+      "modificado": "Fri, 09 Jan 2026 14:14:17 GMT",
+      "bytes": 155209932
+    },
+    "fi_entrega_documento_2022.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_2022.zip",
+      "coleta": "2026-12-28T11:18:55.609404+00:00",
+      "sha256": "391a34e0310f6bbeeab7d0709ae2e0266a5851fbb5f3865c28559bed4466ddef",
+      "modificado": "Fri, 09 Jan 2026 15:41:17 GMT",
+      "bytes": 252197629
+    },
+    "fi_entrega_documento_2023.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_2023.zip",
+      "coleta": "2026-12-28T11:18:59.900529+00:00",
+      "sha256": "4d654a185d9193b622c572be4088783fd92f60c5a2e6dad203e5789e09c904a9",
+      "modificado": "Fri, 09 Jan 2026 16:49:17 GMT",
+      "bytes": 230685140
+    },
+    "fi_entrega_documento_2024.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/HIST/fi_entrega_documento_2024.zip",
+      "coleta": "2026-12-28T11:18:47.845387+00:00",
+      "sha256": "743e02f021f8f1e91ba665fafd91531163812c65f083c3aed46cb789b77057eb",
+      "modificado": "Fri, 09 Jan 2026 19:07:53 GMT",
+      "bytes": 236918890
+    },
+    "fi_entrega_documento_202501.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202501.zip",
+      "coleta": "2026-12-28T11:18:40.864674+00:00",
+      "sha256": "0fb464d74fadb685f0df7506cd1e1d353a1aebf17d8ef85edf3d99172d227244",
+      "modificado": "Mon, 05 Jan 2026 17:48:45 GMT",
+      "bytes": 19458787
+    },
+    "fi_entrega_documento_202502.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202502.zip",
+      "coleta": "2026-12-28T11:19:00.865920+00:00",
+      "sha256": "799993f5987b446257391d00af0e16d388645df7bbf39f46c57aa337896c4fdf",
+      "modificado": "Sat, 31 Jan 2026 14:38:20 GMT",
+      "bytes": 17930599
+    },
+    "fi_entrega_documento_202503.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202503.zip",
+      "coleta": "2026-12-28T11:19:01.855349+00:00",
+      "sha256": "bbfc6bde14f910dc00f92b3081ee119f9a29d6b6b6a27e0515b4b03a63ebe6cc",
+      "modificado": "Sat, 28 Feb 2026 14:33:51 GMT",
+      "bytes": 18643589
+    },
+    "fi_entrega_documento_202504.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202504.zip",
+      "coleta": "2026-12-28T11:18:41.939857+00:00",
+      "sha256": "4635c507b1a6a051f90ac03836052eda659acc4f31b1e50422ac49ae77595629",
+      "modificado": "Sat, 28 Mar 2026 14:53:19 GMT",
+      "bytes": 25448785
+    },
+    "fi_entrega_documento_202505.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202505.zip",
+      "coleta": "2026-12-28T11:18:42.972021+00:00",
+      "sha256": "371e64963d21e8ecfac0a7b1b06812192dc7d15a7f740aaa272bf5476a0f5ad2",
+      "modificado": "Sat, 25 Apr 2026 15:52:13 GMT",
+      "bytes": 21773420
+    },
+    "fi_entrega_documento_202506.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202506.zip",
+      "coleta": "2026-12-28T11:19:02.834750+00:00",
+      "sha256": "1f6fa31dff14fc9b482c7ddf2998a41a03690cb3e489920ce5fb6884de97045a",
+      "modificado": "Sat, 30 May 2026 15:50:41 GMT",
+      "bytes": 18921174
+    },
+    "fi_entrega_documento_202507.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202507.zip",
+      "coleta": "2026-12-28T11:19:03.855490+00:00",
+      "sha256": "dbce7502a738a9675daa48ce9dfa6de4546ca7e7a06c9c1f7453a7209858df9d",
+      "modificado": "Sat, 27 Jun 2026 14:51:23 GMT",
+      "bytes": 22323587
+    },
+    "fi_entrega_documento_202508.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202508.zip",
+      "coleta": "2026-12-28T11:19:05.044501+00:00",
+      "sha256": "98c176fba0999b64474f6bc286b42df40a0e97d6633d211aa035f1aec7491c82",
+      "modificado": "Sat, 25 Jul 2026 15:36:00 GMT",
+      "bytes": 21401630
+    },
+    "fi_entrega_documento_202509.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202509.zip",
+      "coleta": "2026-12-28T11:19:06.068397+00:00",
+      "sha256": "1db1764ae00279e441088350fe7c4c73c69f933ad0cee40c5ffebb8693e14cbb",
+      "modificado": "Sat, 29 Aug 2026 15:39:34 GMT",
+      "bytes": 22051128
+    },
+    "fi_entrega_documento_202510.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202510.zip",
+      "coleta": "2026-12-28T11:19:07.094329+00:00",
+      "sha256": "e52c98b859f555f8c3a7720d3a179a03f00e0eae73863614ef5de104620c83e2",
+      "modificado": "Sat, 26 Sep 2026 16:00:31 GMT",
+      "bytes": 22727160
+    },
+    "fi_entrega_documento_202511.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202511.zip",
+      "coleta": "2026-12-28T11:19:08.238681+00:00",
+      "sha256": "c154ed456dc6af3737544f13b7c4f28d6c711c5eb7d54e1b9aae29799673dc6a",
+      "modificado": "Sat, 31 Oct 2026 16:01:19 GMT",
+      "bytes": 18804393
+    },
+    "fi_entrega_documento_202512.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202512.zip",
+      "coleta": "2026-12-28T11:19:09.261812+00:00",
+      "sha256": "9a4bb48174b4adb7712a473dcc3b2ab8db7d295c8add9003abbc3a663150e207",
+      "modificado": "Sat, 28 Nov 2026 16:04:41 GMT",
+      "bytes": 22832016
+    },
+    "fi_entrega_documento_202601.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202601.zip",
+      "coleta": "2026-12-28T11:19:10.252502+00:00",
+      "sha256": "9ff8bbe48e341b6a7232b2aef5ef7794132bb41f62ac49e01389d616576ba46f",
+      "modificado": "Sat, 26 Dec 2026 17:27:33 GMT",
+      "bytes": 21946396
+    },
+    "fi_entrega_documento_202602.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202602.zip",
+      "coleta": "2026-12-28T11:19:11.254408+00:00",
+      "sha256": "a76998bb690948e6b2b8e6809a52fa3124ceefd099803d77ba601eef8a6dfbb8",
+      "modificado": "Sat, 26 Dec 2026 17:19:24 GMT",
+      "bytes": 18666691
+    },
+    "fi_entrega_documento_202603.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202603.zip",
+      "coleta": "2026-12-28T11:19:12.282459+00:00",
+      "sha256": "df9d930adb485de1622b8e7803ce26db2d88433163cd461fc264de4fe8e6382c",
+      "modificado": "Sat, 26 Dec 2026 17:11:13 GMT",
+      "bytes": 24467940
+    },
+    "fi_entrega_documento_202604.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202604.zip",
+      "coleta": "2026-12-28T11:19:13.283159+00:00",
+      "sha256": "642b6994389bf7e90c2ecd06b98c8892044b81c8fec7a51ec5b9cd58ebb302a4",
+      "modificado": "Sat, 26 Dec 2026 16:58:34 GMT",
+      "bytes": 22063503
+    },
+    "fi_entrega_documento_202605.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202605.zip",
+      "coleta": "2026-12-28T11:19:14.349257+00:00",
+      "sha256": "59604446f4607b6d465ca6621ea80ab88f50aeaf65acec35efa6f943ea076718",
+      "modificado": "Sat, 26 Dec 2026 16:50:25 GMT",
+      "bytes": 26945284
+    },
+    "fi_entrega_documento_202606.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202606.zip",
+      "coleta": "2026-12-28T11:19:15.385519+00:00",
+      "sha256": "50dde506fbcaf06a7e4b8cd1dc127659cb32f4bdae707750c2819110367e93cb",
+      "modificado": "Sat, 26 Dec 2026 16:39:37 GMT",
+      "bytes": 23974076
+    },
+    "fi_entrega_documento_202607.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202607.zip",
+      "coleta": "2026-12-28T11:19:16.416077+00:00",
+      "sha256": "06652d4025ed8086c772f3a2e540e628170e4f15af4aa14a59e9879e511e0ac8",
+      "modificado": "Sat, 26 Dec 2026 16:29:01 GMT",
+      "bytes": 22911681
+    },
+    "fi_entrega_documento_202608.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202608.zip",
+      "coleta": "2026-12-28T11:19:17.414000+00:00",
+      "sha256": "eff0f584a0c7066672b3ddfec2c47632ae3e34401ffe0460c3bae803a5112fd7",
+      "modificado": "Sat, 26 Dec 2026 16:17:56 GMT",
+      "bytes": 21854602
+    },
+    "fi_entrega_documento_202609.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202609.zip",
+      "coleta": "2026-12-28T11:19:18.402589+00:00",
+      "sha256": "0a32c37ab0234d00897172c1569586ad50a04cafcef434aa2160c2730b1fee20",
+      "modificado": "Sat, 26 Dec 2026 16:09:29 GMT",
+      "bytes": 20970426
+    },
+    "fi_entrega_documento_202610.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202610.zip",
+      "coleta": "2026-12-28T11:19:19.395598+00:00",
+      "sha256": "bbfacce8801e39c2d17d58e2e41ff732b131ef2752b65763713d7f47f77ee853",
+      "modificado": "Sat, 26 Dec 2026 16:01:15 GMT",
+      "bytes": 20924982
+    },
+    "fi_entrega_documento_202611.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202611.zip",
+      "coleta": "2026-12-28T11:19:20.412101+00:00",
+      "sha256": "6c19088dae54bac5b01e79887d881616027d1e902391924671a428c0b5217835",
+      "modificado": "Mon, 28 Dec 2026 04:55:59 GMT",
+      "bytes": 24072664
+    },
+    "fi_entrega_documento_202612.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202612.zip",
+      "coleta": "2026-12-28T11:19:21.364345+00:00",
+      "sha256": "019afc85bfb28d44ae6c550a9b2c0336abcb292e4e6ada7b980a22817aa57b30",
+      "modificado": "Mon, 28 Dec 2026 04:46:08 GMT",
+      "bytes": 13650531
+    },
+    "inf_trimestral_fii_2021.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2021.zip",
+      "coleta": "2026-12-28T11:23:36.916585+00:00",
+      "sha256": "a099a3504addc22228b0c20a8ba591f7f6dbe3414626c0161f159409288df600",
+      "modificado": "Sat, 27 Dec 2025 15:24:10 GMT",
+      "bytes": 1577763
+    },
+    "inf_trimestral_fii_2023.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2023.zip",
+      "coleta": "2026-12-28T13:03:31.509718+00:00",
+      "sha256": "bc9bd84acfe2fe881e7ba8e9ac9bdf9adccfa603b65a81c2d3cf7cb8175b1eda",
+      "modificado": "Sat, 26 Dec 2026 20:22:02 GMT",
+      "bytes": 1960843
+    },
+    "inf_trimestral_fii_2024.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_2024.zip",
+      "coleta": "2026-12-28T11:23:37.760292+00:00",
+      "sha256": "11673bc019d71eb5ed2f10a8011d8148101ebc36bb17dbcabebd50efca66db89",
+      "modificado": "Sat, 26 Dec 2026 20:13:06 GMT",
+      "bytes": 2276887
+    },
+    "inf_mensal_fii_2024.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2024.zip",
+      "coleta": "2026-12-28T13:03:32.347960+00:00",
+      "sha256": "471794dbf929d572a73263d9825110f7187ce919631b69e0adcb5592b0e59598",
+      "modificado": "Sat, 26 Dec 2026 19:36:02 GMT",
+      "bytes": 1346792
+    },
+    "inf_mensal_fii_2025.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2025.zip",
+      "coleta": "2026-12-28T11:23:38.612270+00:00",
+      "sha256": "9ec9dc51e9b9a23088308ca16f426271efba559ed2baf05677da1c844a1fd727",
+      "modificado": "Sat, 26 Dec 2026 19:32:09 GMT",
+      "bytes": 1523905
+    },
+    "inf_mensal_fii_2026.zip": {
+      "url": "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip",
+      "coleta": "2026-12-28T11:23:39.447800+00:00",
+      "sha256": "560adc15b4ac316057b70ec9200816fb4ffcc244004582e5ad9707fafd81c91d",
+      "modificado": "Sat, 26 Dec 2026 19:27:37 GMT",
+      "bytes": 1542318
+    }
+  },
+  "totais": {
+    "mensal": {
+      "ids": 73720,
+      "chaves": 67070,
+      "cnpjs": 1727,
+      "reapresentacoes": 6527,
+      "inativos": 6709,
+      "chaves_com_multiplos_ids": 5960,
+      "primeira_ja_reapresentada": 46,
+      "ultimo_inativo": 61,
+      "mesmo_horario": 0,
+      "ultima_entrega": "2026-12-23 18:02:37.720"
+    },
+    "trimestral": {
+      "ids": 23868,
+      "chaves": 21666,
+      "cnpjs": 1672,
+      "reapresentacoes": 2145,
+      "inativos": 2221,
+      "chaves_com_multiplos_ids": 1927,
+      "primeira_ja_reapresentada": 5,
+      "ultimo_inativo": 19,
+      "mesmo_horario": 0,
+      "ultima_entrega": "2026-12-17 15:15:26.577"
+    }
+  },
+  "por_competencia": {
+    "mensal": {
+      "202101": 640,
+      "202102": 652,
+      "202103": 662,
+      "202104": 661,
+      "202105": 667,
+      "202106": 718,
+      "202107": 713,
+      "202108": 717,
+      "202109": 726,
+      "202110": 747,
+      "202111": 743,
+      "202112": 864,
+      "202201": 820,
+      "202202": 799,
+      "202203": 785,
+      "202204": 796,
+      "202205": 810,
+      "202206": 855,
+      "202207": 853,
+      "202208": 830,
+      "202209": 814,
+      "202210": 826,
+      "202211": 847,
+      "202212": 981,
+      "202301": 908,
+      "202302": 971,
+      "202303": 894,
+      "202304": 886,
+      "202305": 879,
+      "202306": 932,
+      "202307": 922,
+      "202308": 909,
+      "202309": 952,
+      "202310": 954,
+      "202311": 937,
+      "202312": 1121,
+      "202401": 1089,
+      "202402": 1077,
+      "202403": 1076,
+      "202404": 1106,
+      "202405": 1041,
+      "202406": 1140,
+      "202407": 1149,
+      "202408": 1102,
+      "202409": 1076,
+      "202410": 1111,
+      "202411": 1123,
+      "202412": 1306,
+      "202501": 1242,
+      "202502": 1214,
+      "202503": 1180,
+      "202504": 1200,
+      "202505": 1193,
+      "202506": 1267,
+      "202507": 1234,
+      "202508": 1241,
+      "202509": 1201,
+      "202510": 1217,
+      "202511": 1242,
+      "202512": 1452,
+      "202601": 1402,
+      "202602": 1388,
+      "202603": 1370,
+      "202604": 1392,
+      "202605": 1389,
+      "202606": 1454,
+      "202607": 1460,
+      "202608": 1463,
+      "202609": 1433,
+      "202610": 1458,
+      "202611": 1441,
+      "202612": 0
+    },
+    "trimestral": {
+      "202101": 0,
+      "202102": 0,
+      "202103": 642,
+      "202104": 0,
+      "202105": 0,
+      "202106": 702,
+      "202107": 0,
+      "202108": 0,
+      "202109": 723,
+      "202110": 0,
+      "202111": 0,
+      "202112": 806,
+      "202201": 0,
+      "202202": 0,
+      "202203": 827,
+      "202204": 0,
+      "202205": 0,
+      "202206": 950,
+      "202207": 0,
+      "202208": 0,
+      "202209": 877,
+      "202210": 0,
+      "202211": 0,
+      "202212": 949,
+      "202301": 1,
+      "202302": 0,
+      "202303": 985,
+      "202304": 0,
+      "202305": 0,
+      "202306": 959,
+      "202307": 0,
+      "202308": 0,
+      "202309": 932,
+      "202310": 0,
+      "202311": 0,
+      "202312": 1035,
+      "202401": 0,
+      "202402": 0,
+      "202403": 1030,
+      "202404": 0,
+      "202405": 0,
+      "202406": 1108,
+      "202407": 0,
+      "202408": 0,
+      "202409": 1074,
+      "202410": 0,
+      "202411": 0,
+      "202412": 1153,
+      "202501": 0,
+      "202502": 0,
+      "202503": 1153,
+      "202504": 0,
+      "202505": 0,
+      "202506": 1202,
+      "202507": 0,
+      "202508": 0,
+      "202509": 1196,
+      "202510": 0,
+      "202511": 0,
+      "202512": 1365,
+      "202601": 1,
+      "202602": 0,
+      "202603": 1370,
+      "202604": 0,
+      "202605": 0,
+      "202606": 1405,
+      "202607": 0,
+      "202608": 0,
+      "202609": 1423,
+      "202610": 0,
+      "202611": 0,
+      "202612": 0
+    }
+  },
+  "chaves_cnpj_sem_tipo": 88666,
+  "primeira_ja_reapresentada_sem_tipo": 7,
+  "chaves_com_fundo_e_classe": 70,
+  "amostras": [
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "11728688000147",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFO TRIM FII",
+        "Data_Inicio_Competencia": "2021-03-31",
+        "Data_Fim_Competencia": "2021-06-30"
+      },
+      "particao": "fi_entrega_documento_202106.csv",
+      "eventos": [
+        {
+          "id": "202715",
+          "entrega": "2021-08-11 18:43:29.750",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Apresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=202715",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "11728688000147-IFP11082021V01-000202715.xml",
+            "sha256": "45fc72002fbe6ec9edaf41c4edcdad6d36ac06252dc478a90c22076e70083a95",
+            "isin": "BRHGLGCTF004",
+            "competencia_xml": "2/2021",
+            "encerramento_xml": "2021-06-30",
+            "campos": {
+              "Rendimentos_Declarados": "73379129.2",
+              "Taxa_Administracao_Contabil": "-4639845.8",
+              "Taxa_Desempenho_Contabil": null
+            }
+          },
+          "captura_utc": "2026-12-28T11:20:57.376590+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "207111",
+          "entrega": "2021-08-17 18:26:35.530",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=207111",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "11728688000147-IFP17082021V02-000207111.xml",
+            "sha256": "bd979a13e09191cdfa6f6bfc59b4ba79e44149fea63c2af9c8fc8f03bb4e5415",
+            "isin": "BRHGLGCTF004",
+            "competencia_xml": "2/2021",
+            "encerramento_xml": "2021-06-30",
+            "campos": {
+              "Rendimentos_Declarados": "116521631.8",
+              "Taxa_Administracao_Contabil": "-4639845.8",
+              "Taxa_Desempenho_Contabil": null
+            }
+          },
+          "captura_utc": "2026-12-28T11:21:00.370737+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2021-08-10": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2021-08-12": {
+          "estado": "conteudo_recuperado",
+          "versao": 1,
+          "sha256": "45fc72002fbe6ec9edaf41c4edcdad6d36ac06252dc478a90c22076e70083a95",
+          "isin": "BRHGLGCTF004",
+          "encerramento_xml": "2021-06-30",
+          "campos": {
+            "Rendimentos_Declarados": "73379129.2",
+            "Taxa_Administracao_Contabil": "-4639845.8",
+            "Taxa_Desempenho_Contabil": null
+          },
+          "id": "202715",
+          "entrega": "2021-08-11 18:43:29.750"
+        },
+        "2021-08-18": {
+          "estado": "conteudo_recuperado",
+          "versao": 2,
+          "sha256": "bd979a13e09191cdfa6f6bfc59b4ba79e44149fea63c2af9c8fc8f03bb4e5415",
+          "isin": "BRHGLGCTF004",
+          "encerramento_xml": "2021-06-30",
+          "campos": {
+            "Rendimentos_Declarados": "116521631.8",
+            "Taxa_Administracao_Contabil": "-4639845.8",
+            "Taxa_Desempenho_Contabil": null
+          },
+          "id": "207111",
+          "entrega": "2021-08-17 18:26:35.530"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_trimestral_fii_2021.zip",
+        "linhas": 1,
+        "referencia": "2021-06-30",
+        "entrega": "2021-08-17",
+        "versao": 2,
+        "candidatos": [
+          {
+            "id": "207111",
+            "iguais": 3,
+            "campos": 3
+          }
+        ]
+      }
+    },
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "08924783000101",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFO TRIM FII",
+        "Data_Inicio_Competencia": "2024-01-01",
+        "Data_Fim_Competencia": "2024-03-31"
+      },
+      "particao": "fi_entrega_documento_202403.csv",
+      "eventos": [
+        {
+          "id": "657590",
+          "entrega": "2024-05-10 20:20:45.537",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Apresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=657590",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "08924783000101-IFP10052024V01-000657590.xml",
+            "sha256": "2857cee7192691bc9a1fa75853df5faf42f3452d6d04d68c6d11ec52f4cbfebd",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "1/2024",
+            "encerramento_xml": "2024-03-31",
+            "campos": {
+              "Rendimentos_Declarados": "71370136.61",
+              "Taxa_Administracao_Contabil": "-1003666.74",
+              "Taxa_Desempenho_Contabil": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T11:20:39.511136+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "706511",
+          "entrega": "2024-07-29 18:07:10.863",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=706511",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "08924783000101-IFP29072024V02-000706511.xml",
+            "sha256": "52be259ff7f22b490a0c31b82f4aae561f6ef164a4d6b41ada7d13c4196fee33",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "1/2024",
+            "encerramento_xml": "2024-03-28",
+            "campos": {
+              "Rendimentos_Declarados": "71370136.61",
+              "Taxa_Administracao_Contabil": "-1003666.74",
+              "Taxa_Desempenho_Contabil": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T11:20:42.575483+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2024-05-09": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2024-05-11": {
+          "estado": "conteudo_recuperado",
+          "versao": 1,
+          "sha256": "2857cee7192691bc9a1fa75853df5faf42f3452d6d04d68c6d11ec52f4cbfebd",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": "2024-03-31",
+          "campos": {
+            "Rendimentos_Declarados": "71370136.61",
+            "Taxa_Administracao_Contabil": "-1003666.74",
+            "Taxa_Desempenho_Contabil": "0"
+          },
+          "id": "657590",
+          "entrega": "2024-05-10 20:20:45.537"
+        },
+        "2024-07-30": {
+          "estado": "conteudo_recuperado",
+          "versao": 2,
+          "sha256": "52be259ff7f22b490a0c31b82f4aae561f6ef164a4d6b41ada7d13c4196fee33",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": "2024-03-28",
+          "campos": {
+            "Rendimentos_Declarados": "71370136.61",
+            "Taxa_Administracao_Contabil": "-1003666.74",
+            "Taxa_Desempenho_Contabil": "0"
+          },
+          "id": "706511",
+          "entrega": "2024-07-29 18:07:10.863"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_trimestral_fii_2024.zip",
+        "linhas": 1,
+        "referencia": "2024-03-31",
+        "entrega": "2024-07-29",
+        "versao": 2,
+        "candidatos": [
+          {
+            "id": "706511",
+            "iguais": 3,
+            "campos": 3
+          }
+        ]
+      }
+    },
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "08924783000101",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFORM MENSAL",
+        "Data_Inicio_Competencia": "2025-02-01",
+        "Data_Fim_Competencia": "2025-02-28"
+      },
+      "particao": "fi_entrega_documento_202502.csv",
+      "eventos": [
+        {
+          "id": "860804",
+          "entrega": "2025-03-17 21:09:46.727",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Apresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=860804",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "08924783000101-IFP17032025V01-000860804.xml",
+            "sha256": "df732158b5135f82c0835612554deb3a30fe9d2941b4fb7e4800ae7e5e85346b",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "2025-02-28",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "2316665455.94",
+              "VPA": "86.967786",
+              "NUM. COTISTAS": "126476",
+              "Cotas_Emitidas": "26638202.0000",
+              "despesa_adm": "0.000148",
+              "RENTAB. PERÍODO": "0.016543",
+              "DY_CVM": "0.007553"
+            }
+          },
+          "captura_utc": "2026-12-28T11:21:14.153481+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "863265",
+          "entrega": "2025-03-24 09:39:45.103",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=863265",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "08924783000101-IFP24032025V02-000863265.xml",
+            "sha256": "b5fc5f41d024cf51ca0bedb81e9080d0b87dd7f2ff857df508e93ef58b256a85",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "2025-02-28",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "2312041738.97",
+              "VPA": "86.794212",
+              "NUM. COTISTAS": "125967",
+              "Cotas_Emitidas": "26638202.0000",
+              "despesa_adm": "0.000146",
+              "RENTAB. PERÍODO": "0.002473",
+              "DY_CVM": "0.004469"
+            }
+          },
+          "captura_utc": "2026-12-28T11:21:17.635627+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2025-03-16": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2025-03-18": {
+          "estado": "conteudo_recuperado",
+          "versao": 1,
+          "sha256": "df732158b5135f82c0835612554deb3a30fe9d2941b4fb7e4800ae7e5e85346b",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": null,
+          "campos": {
+            "PATRIMÔNIO LÍQUIDO": "2316665455.94",
+            "VPA": "86.967786",
+            "NUM. COTISTAS": "126476",
+            "Cotas_Emitidas": "26638202.0000",
+            "despesa_adm": "0.000148",
+            "RENTAB. PERÍODO": "0.016543",
+            "DY_CVM": "0.007553"
+          },
+          "id": "860804",
+          "entrega": "2025-03-17 21:09:46.727"
+        },
+        "2025-03-25": {
+          "estado": "conteudo_recuperado",
+          "versao": 2,
+          "sha256": "b5fc5f41d024cf51ca0bedb81e9080d0b87dd7f2ff857df508e93ef58b256a85",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": null,
+          "campos": {
+            "PATRIMÔNIO LÍQUIDO": "2312041738.97",
+            "VPA": "86.794212",
+            "NUM. COTISTAS": "125967",
+            "Cotas_Emitidas": "26638202.0000",
+            "despesa_adm": "0.000146",
+            "RENTAB. PERÍODO": "0.002473",
+            "DY_CVM": "0.004469"
+          },
+          "id": "863265",
+          "entrega": "2025-03-24 09:39:45.103"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_mensal_fii_2025.zip",
+        "linhas": 1,
+        "referencia": "2025-02-01",
+        "entrega": "2025-03-24",
+        "versao": 2,
+        "candidatos": [
+          {
+            "id": "863265",
+            "iguais": 7,
+            "campos": 7
+          }
+        ]
+      }
+    },
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "08924783000101",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFORM MENSAL",
+        "Data_Inicio_Competencia": "2026-07-01",
+        "Data_Fim_Competencia": "2026-07-31"
+      },
+      "particao": "fi_entrega_documento_202607.csv",
+      "eventos": [
+        {
+          "id": "1294433",
+          "entrega": "2026-08-14 20:14:51.023",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Apresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1294433",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "08924783000101-IFP14082026V01-001294433.xml",
+            "sha256": "085403fbfa69050095e0896ed5c57d6e854c68002c1ce3275874b7cddd2218a6",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "2026-07-31",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "2157913144.80",
+              "VPA": "81.008213",
+              "NUM. COTISTAS": "110207",
+              "Cotas_Emitidas": "26638202.0000",
+              "despesa_adm": "0.00015",
+              "RENTAB. PERÍODO": "0.018154",
+              "DY_CVM": "0.004485"
+            }
+          },
+          "captura_utc": "2026-12-28T11:20:32.117917+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "1304875",
+          "entrega": "2026-08-31 11:29:46.560",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=1304875",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "08924783000101-IFP31082026V02-001304875.xml",
+            "sha256": "b32fd0fb6efd3c3458d27e58b07b758b55cce391660f7bceaec83702023a24cf",
+            "isin": "BRBRCRCTF000",
+            "competencia_xml": "2026-07-31",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "2149981350.53",
+              "VPA": "80.710453",
+              "NUM. COTISTAS": "110207",
+              "Cotas_Emitidas": "26638202.0000",
+              "despesa_adm": "0.000151",
+              "RENTAB. PERÍODO": "0.016259",
+              "DY_CVM": "0.006316"
+            }
+          },
+          "captura_utc": "2026-12-28T11:20:35.639815+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2026-08-13": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2026-08-15": {
+          "estado": "conteudo_recuperado",
+          "versao": 1,
+          "sha256": "085403fbfa69050095e0896ed5c57d6e854c68002c1ce3275874b7cddd2218a6",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": null,
+          "campos": {
+            "PATRIMÔNIO LÍQUIDO": "2157913144.80",
+            "VPA": "81.008213",
+            "NUM. COTISTAS": "110207",
+            "Cotas_Emitidas": "26638202.0000",
+            "despesa_adm": "0.00015",
+            "RENTAB. PERÍODO": "0.018154",
+            "DY_CVM": "0.004485"
+          },
+          "id": "1294433",
+          "entrega": "2026-08-14 20:14:51.023"
+        },
+        "2026-09-01": {
+          "estado": "conteudo_recuperado",
+          "versao": 2,
+          "sha256": "b32fd0fb6efd3c3458d27e58b07b758b55cce391660f7bceaec83702023a24cf",
+          "isin": "BRBRCRCTF000",
+          "encerramento_xml": null,
+          "campos": {
+            "PATRIMÔNIO LÍQUIDO": "2149981350.53",
+            "VPA": "80.710453",
+            "NUM. COTISTAS": "110207",
+            "Cotas_Emitidas": "26638202.0000",
+            "despesa_adm": "0.000151",
+            "RENTAB. PERÍODO": "0.016259",
+            "DY_CVM": "0.006316"
+          },
+          "id": "1304875",
+          "entrega": "2026-08-31 11:29:46.560"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_mensal_fii_2026.zip",
+        "linhas": 1,
+        "referencia": "2026-07-01",
+        "entrega": "2026-08-31",
+        "versao": 2,
+        "candidatos": [
+          {
+            "id": "1304875",
+            "iguais": 7,
+            "campos": 7
+          }
+        ]
+      }
+    },
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "30230870000118",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFO TRIM FII",
+        "Data_Inicio_Competencia": "2023-10-01",
+        "Data_Fim_Competencia": "2023-12-31"
+      },
+      "particao": "fi_entrega_documento_202312.csv",
+      "eventos": [
+        {
+          "id": "603365",
+          "entrega": "2024-02-14 21:12:52.557",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=603365",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "30230870000118-IFP14022024V01-000603365.xml",
+            "sha256": "ab7bc1589457c9a4f5bd76b9a0aade55cca9c2ca5054416c06242f4eec392d02",
+            "isin": "BRTORDCTF015",
+            "competencia_xml": "4/2023",
+            "encerramento_xml": "2023-12-31",
+            "campos": {
+              "Rendimentos_Declarados": "0",
+              "Taxa_Administracao_Contabil": "54148.64",
+              "Taxa_Desempenho_Contabil": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T13:02:43.868999+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "761615",
+          "entrega": "2024-10-21 10:26:12.233",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=761615",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "30230870000118-IFP21102024V02-000761615.xml",
+            "sha256": "141ac9262facaeb801c63d45d17208205a105a35c952fa6bcccfa7ccb76185d2",
+            "isin": "BRTORDCTF015",
+            "competencia_xml": "4/2023",
+            "encerramento_xml": "2023-12-31",
+            "campos": {
+              "Rendimentos_Declarados": "0",
+              "Taxa_Administracao_Contabil": "-269378.37",
+              "Taxa_Desempenho_Contabil": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T13:02:47.457020+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "761618",
+          "entrega": "2024-10-21 10:26:23.383",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=761618",
+          "conteudo": {
+            "versao": 2,
+            "arquivo": "30230870000118-IFP21102024V02-000761618.xml",
+            "sha256": "141ac9262facaeb801c63d45d17208205a105a35c952fa6bcccfa7ccb76185d2",
+            "isin": "BRTORDCTF015",
+            "competencia_xml": "4/2023",
+            "encerramento_xml": "2023-12-31",
+            "campos": {
+              "Rendimentos_Declarados": "0",
+              "Taxa_Administracao_Contabil": "-269378.37",
+              "Taxa_Desempenho_Contabil": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T13:02:51.407457+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2024-02-13": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2024-02-15": {
+          "estado": "cronologia_nao_comprovada",
+          "id": "603365",
+          "entrega": "2024-02-14 21:12:52.557"
+        },
+        "2024-10-21T10:26:17.808000": {
+          "estado": "cronologia_nao_comprovada",
+          "id": "761615",
+          "entrega": "2024-10-21 10:26:12.233"
+        },
+        "2024-10-22": {
+          "estado": "cronologia_nao_comprovada",
+          "id": "761618",
+          "entrega": "2024-10-21 10:26:23.383"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_trimestral_fii_2023.zip",
+        "linhas": 1,
+        "referencia": "2023-12-31",
+        "entrega": "2024-10-21",
+        "versao": 2,
+        "candidatos": [
+          {
+            "id": "761615",
+            "iguais": 3,
+            "campos": 3
+          },
+          {
+            "id": "761618",
+            "iguais": 3,
+            "campos": 3
+          }
+        ]
+      }
+    },
+    {
+      "chave": {
+        "Sistema_Origem": "FNET",
+        "Tipo_Fundo_Classe": "CLASSES - FII",
+        "CNPJ_Fundo_Classe": "39863059000149",
+        "ID_Subclasse": "",
+        "Tipo_Documento": "INFORM MENSAL",
+        "Data_Inicio_Competencia": "2024-09-01",
+        "Data_Fim_Competencia": "2024-09-30"
+      },
+      "particao": "fi_entrega_documento_202409.csv",
+      "eventos": [
+        {
+          "id": "758187",
+          "entrega": "2024-10-15 12:03:22.493",
+          "ativo_na_extracao": "N",
+          "apresentacao": "Reapresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=758187",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "39863059000149-IFP15102024V01-000758187.xml",
+            "sha256": "8651fc2aba97dbebfac78f7e5f8587a851b770445a043f9a94c1e28344aa69fb",
+            "isin": "BRDVFFCTF006",
+            "competencia_xml": "2024-09-30",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "94349889.73",
+              "VPA": "8.569861",
+              "NUM. COTISTAS": "1",
+              "Cotas_Emitidas": "11009500",
+              "despesa_adm": "0.000734",
+              "RENTAB. PERÍODO": "-0.03623858",
+              "DY_CVM": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T13:02:55.164383+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        },
+        {
+          "id": "759554",
+          "entrega": "2024-10-16 11:42:00.363",
+          "ativo_na_extracao": "S",
+          "apresentacao": "Apresentação",
+          "url": "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=759554",
+          "conteudo": {
+            "versao": 1,
+            "arquivo": "39863059000149-IFP16102024V01-000759554.xml",
+            "sha256": "e2d196f4a554d692ba195a3e77a6e4ce9ae828228d7c5f7fdc61788fcca4649e",
+            "isin": "BRDVFFCTF006",
+            "competencia_xml": "2024-09-30",
+            "encerramento_xml": null,
+            "campos": {
+              "PATRIMÔNIO LÍQUIDO": "94349889.73",
+              "VPA": "8.569861",
+              "NUM. COTISTAS": "1734",
+              "Cotas_Emitidas": "11009500",
+              "despesa_adm": "0.000734",
+              "RENTAB. PERÍODO": "-0.03623858",
+              "DY_CVM": "0"
+            }
+          },
+          "captura_utc": "2026-12-28T13:02:58.631904+00:00",
+          "metodo": "download_individual",
+          "http": 200
+        }
+      ],
+      "cortes": {
+        "2024-10-14": {
+          "estado": "sem_entrega_ate_corte"
+        },
+        "2024-10-15T23:52:41.428000": {
+          "estado": "cronologia_nao_comprovada",
+          "id": "758187",
+          "entrega": "2024-10-15 12:03:22.493"
+        },
+        "2024-10-17": {
+          "estado": "cronologia_nao_comprovada",
+          "id": "759554",
+          "entrega": "2024-10-16 11:42:00.363"
+        }
+      },
+      "consolidado": {
+        "arquivo": "inf_mensal_fii_2024.zip",
+        "linhas": 1,
+        "referencia": "2024-09-01",
+        "entrega": "2024-10-16",
+        "versao": 1,
+        "candidatos": [
+          {
+            "id": "759554",
+            "iguais": 7,
+            "campos": 7
+          }
+        ]
+      }
+    }
+  ]
+}

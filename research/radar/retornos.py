@@ -73,10 +73,12 @@ def interval_return(start, end, factors):
     return end / start * math.prod(factors) - 1
 
 
-def simulate(data, prices, days, factors):
+def simulate(data, prices, days, factors, *, next_sessions=None):
     # D já usa dados anteriores ao dia civil do sinal. Feriados não têm preço.
-    signals = sorted(data.sinal.unique())
-    entries = days.searchsorted(pd.DatetimeIndex(signals))
+    # Na versão 2 o calendário inclui até os sinais com seleção vazia.
+    v2 = next_sessions is not None
+    signals = list(next_sessions) if v2 else sorted(data.sinal.unique())
+    entries = days.searchsorted(pd.DatetimeIndex(signals), side="right" if v2 else "left")
     if entries[-1] >= len(days) or (entries[1:] <= entries[:-1]).any():
         raise ValueError("Calendário sem sessão de execução")
     dates = days[entries]
@@ -94,7 +96,9 @@ def simulate(data, prices, days, factors):
     flags = prices[changed & prices.ESPECI.str.contains(r"\bE[A-Z]*[GBX]", na=False)
                    | (prices[lac.p.PRICE] / before - 1).abs().ge(.5)]
     marks = set(zip(flags.ISIN, flags.Data))
-    for (signal, g), a, b in zip(data.groupby("sinal"), dates, dates[1:]):
+    groups = dict(tuple(data.groupby("sinal")))
+    for signal, a, b in zip(signals, dates, dates[1:]):
+        g = groups.get(signal, data.iloc[:0])
         row = dict(sinal=signal, inicio=str(a.date()), fim=str(b.date()))
         values, missing, adjustments = [], [], []
         between = days[(days > a) & (days <= b)]
@@ -103,6 +107,14 @@ def simulate(data, prices, days, factors):
             if isin == "BRARCTCTF008" and a < pd.Timestamp("2023-01-26") <= b:
                 end = ("BRRZATCTF009", b)
                 adjustments.append("ARCT11 → RZAT11")
+            if v2 and isin == "BRNCHBCTF000" and a < pd.Timestamp("2025-03-17") <= b:
+                end = ("BRFYTOCTF008", b)
+                adjustments.append("NCHB11 → FYTO11")
+            if v2 and isin == "BRNCHBCTF000" and signal == "2025-03-17":
+                # O sinal usa a última cotação de NCHB11. Ambas as execuções são de FYTO11.
+                ticker, isin = "FYTO11", "BRFYTOCTF008"
+                start, end = (isin, a), (isin, b)
+                adjustments.append("NCHB11 → FYTO11")
             changes = {d: f for d, f in events.get(isin, {}).items() if a <= d < b}
             for day, factor in changes.items():
                 if factor is not None:
@@ -116,8 +128,11 @@ def simulate(data, prices, days, factors):
                 missing.append(ticker)
             else:
                 values.append(value)
-        row.update(cobertura=len(values), retorno=round(math.fsum(values)/20, 12)
-                   if len(values) == 20 else None)
+        expected = len(g) if v2 else 20
+        if v2:
+            row["posicoes"] = expected
+        row.update(cobertura=len(values), retorno=round(math.fsum(values)/expected, 12)
+                   if expected and len(values) == expected else None)
         if missing:
             row["falhas"] = missing
         if adjustments:

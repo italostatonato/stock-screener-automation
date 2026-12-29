@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1f3552">
+  <title>Radar Semanal · Top 15 | Psyche</title>
+  <link rel="icon" href="assets/psyche/psyche-symbol.png">
+  <link rel="stylesheet" href="assets/psyche/psyche15.css">
+  <script defer src="assets/psyche/psyche15.js"></script>
+</head>
+<body>
+<header><div class="wrap brand"><img alt="" width="42" height="42" src="assets/psyche/psyche-symbol.png">
+ <div><strong>Psyche</strong><small>Finanças pessoais</small></div><span>Radar Semanal</span>
+ <a href="index.html#overview">Acervo Top 20 ↗</a></div>
+ <nav class="wrap" aria-label="Abas do Radar">
+  <a href="#psyche">Sobre a Psyche</a><a href="#introducao">Comece aqui</a>
+  <a href="#overview">Radar Semanal</a><a href="#hibrida">Carteira Híbrida</a>
+  <a href="#modelos">Modelos ML</a><a href="#top15">Top 15</a><a href="#indicadores">Indicadores</a>
+ </nav></header>
+<main class="wrap">
+ <div class="top">
+  <div><span class="eyebrow" id="mode">Método de quatro fatores</span><h1 id="title">Radar Semanal</h1></div>
+  <div class="toggle" aria-label="Origem das seleções" role="group">
+   <button data-source="simulacao">Simulação retrospectiva</button><button data-source="coletas">Coletas Top 15</button>
+  </div>
+ </div>
+ <div id="notice" role="status">Carregando o histórico…</div>
+ <noscript>Ative JavaScript para consultar o Radar.</noscript>
+ <section class="controls" aria-label="Consulta do histórico">
+   <div class="toggle" role="group" aria-label="Classe"><button data-kind="acoes">Ações</button><button data-kind="fiis">FIIs</button></div>
+   <label>Sinal<select id="date"></select></label>
+   <div class="arrows"><button id="prev" aria-label="Sinal anterior">←</button><button id="next" aria-label="Sinal seguinte">→</button></div>
+   <label>Período<select id="period"><option value="4">4 semanas</option><option value="13">13 semanas</option><option value="26">26 semanas</option><option value="52">1 ano</option><option value="104">2 anos</option><option value="0" selected>Tudo</option></select></label>
+ </section>
+ <div id="content"></div>
+ <footer>Fonte e método em <a href="#introducao">Comece aqui</a>. Material educativo. O histórico não garante resultados futuros.</footer>
+</main>
+<dialog id="asset"><form method="dialog"><button>Fechar ×</button></form><div id="assetContent"></div></dialog>
+</body>
+</html>

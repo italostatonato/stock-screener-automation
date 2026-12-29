@@ -22,7 +22,12 @@ from src.data_lake import run_data_quality_checks
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--read-only", action="store_true", help="Verifica sem alterar manifesto, índice ou relatório.")
+    parser.add_argument("--psyche15", type=Path, help="Valida o histórico v2 isolado, somente leitura")
     args = parser.parse_args()
+    if args.psyche15:
+        from src.psyche15_store import health
+        print(json.dumps(health(args.psyche15, require_live=True), ensure_ascii=False))
+        return 0
     data_dir = PROJECT_ROOT / "data"
     dashboard_dir = PROJECT_ROOT / "docs" / "data"
 
