@@ -1,6 +1,19 @@
 # Operação e troubleshooting
 
-Revisado em 28/12/2026. Os horários abaixo são de Brasília. Um horário programado não comprova execução ou publicação.
+Revisado em 29/12/2026. Os horários abaixo são de Brasília. Um horário programado não comprova execução ou publicação.
+
+## Verificação contábil semanal
+
+O [diagnóstico CVM](https://github.com/italostatonato/stock-screener-automation/actions/workflows/diagnostico_cvm.yml) é separado do ranking Top 20. Após o Weekly, exige a pasta da data mais recente com os dois envelopes do mesmo run e tentativa. Uma republicação ou repetição sem coleta não inicia a leitura contábil. O diagnóstico também pode ser acionado isoladamente para o último sinal salvo. Não dispara o screener.
+
+- Confira o resumo por classe e a data de referência. Um job verde mede a execução. Preços, eventos, versões originais e a autorização de uso continuam sendo requisitos para os quatro fatores.
+- O [ensaio de 28/12](https://github.com/italostatonato/stock-screener-automation/actions/runs/52447647962) foi executado depois do sinal. Ações tiveram 227 de 295 emissores com qualidade e solidez, e os FIIs tiveram 352 de 1.103. Em 338 desses fundos as cinco datas de entrega também coincidiram. Esses universos contábeis diferem dos candidatos reconstruídos e da seleção final.
+- Em produção os ZIPs da CVM são cifrados em memória por classe. Os artefatos da verificação semanal ou manual ficam no Actions por 14 dias. A validação do PR não envia os pacotes. O arquivo maior ultrapassou 100 MiB. Não versionar nem publicar os pacotes, não expor chaves e não confundir essa retenção com backup permanente.
+- Na virada de ano, confira a existência do FCA anual e das novas competências. Se faltar arquivo, a rotina deve falhar e indicar a origem. O Weekly continua independente. Para reverter a verificação, desative somente o diagnóstico CVM.
+
+## Conferência dos sites
+
+Em 29/12 o Pages e o Sites exibiram os mesmos dados de 28/12. A versão 18 da réplica preserva o gráfico do Pages e a cópia de contingência com essa coleta. Além de conferir os hashes, rode `python scripts/check_radar_browser.py --origin URL` em ambos os domínios. Confirme o eixo de previsão com saída de D+7 a D+13 e a nota dos grupamentos de SEQL3 e TCSA3 na janela de 02/11. Uma revisão exclusivamente visual pode avançar o commit servido sem criar um novo snapshot.
 
 ## Preparar e executar
 
