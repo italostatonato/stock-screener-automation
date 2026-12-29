@@ -1,6 +1,6 @@
 # Site no Sites e contador de visitantes
 
-Arquitetura da réplica verificada em 05/10/2026. Em 10/12/2026, a página de histórico recalculado respondeu também no endereço Sites. O contador não integra o Pages.
+Arquitetura da réplica revisada em 29/12/2026. Em 10/12/2026, a página de histórico recalculado respondeu também no endereço Sites. O contador não integra o Pages.
 
 ## Endereços e acesso
 
@@ -46,6 +46,12 @@ Worker, contador, adaptações próprias e cópia de contingência continuam ten
 código e publicação no Sites. Essa cópia só muda quando seus arquivos são
 atualizados e o site é publicado novamente. Ela não é atualizada pela consulta
 automática à origem.
+
+## Paridade do ML
+
+A revisão do painel de dezembro usa a data da previsão, a primeira coleta entre D+7 e D+13 e a nota sobre os grupamentos de SEQL3 e TCSA3 na janela de 02/11/2026. A réplica deve conservar o renderizador do Pages. Uma adaptação em `sites-dashboard.js` chegou a substituir a nota e o eixo mesmo com o mesmo `publication.json` e os mesmos dados.
+
+Execute `python scripts/check_radar_browser.py --origin URL` em cada endereço. A regressão mede o espaço entre os rótulos das datas no canvas das duas classes, em quatro métricas e sete períodos, nas larguras 1360, 390 e 320. Verifique também o número da versão publicada no Sites e o indicador de uso da cópia local.
 
 ## Contador de visitantes únicos
 
