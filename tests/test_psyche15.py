@@ -1,6 +1,7 @@
 """Contrato da nova série. Cenários controlados não são gravados em docs/."""
 from copy import deepcopy
-from datetime import date
+from hashlib import sha256
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +13,7 @@ import pytest
 from src.psyche15 import (KEYS, LIVE, VERSION, digest, fingerprint, screen,
                           validate_result)
 from src.psyche15_store import collect
+from src.psyche15_market import valid_isin
 from scripts.dashboard_release import ORIGINS, publication_errors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,13 +72,31 @@ def test_fii_direction_ties_and_fewer_than_fifteen():
 
 def inputs(folder, day, zero=False):
     folder.mkdir(exist_ok=True)
-    session = "2026-12-23" if day == DAY else "2026-12-30"
+    session = {DAY: "2026-12-23", "2027-01-04": "2026-12-30", "2027-01-11": "2027-01-08"}[day]
+    from tests.test_psyche15_documents import documents
+    first = date(2025, 12, 1)
+    end = date.fromisoformat(session)
+    dates = [first + timedelta(days=i) for i in range((end-first).days+1)]
+    dates = [t for t in dates if t.weekday() < 5 and str(t) not in {"2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"}]
+    (folder/"originais").mkdir(exist_ok=True)
+    def original(data):
+        raw = json.dumps(data, ensure_ascii=False, sort_keys=True).encode()
+        key = sha256(raw).hexdigest()
+        (folder/"originais"/key).write_bytes(raw)
+        return key
+    source = dict(fonte="controle", consulta=day+"T10:06:00-03:00")
+    calendar = dict(**source, completo=True, inicio=str(first),
+                    fim=str(date.fromisoformat(day)-timedelta(days=1)),
+                    fechamentos=[str(d)+"T18:00:00-03:00" for d in dates])
+    calendar["sha256_original"] = original(calendar)
     manifest = dict(tipo=LIVE, versao=VERSION, metodo=fingerprint(), data=day,
-                    instante=day+"T10:07:00-03:00", ultimo_pregao=session, sha256_calendario="f"*64)
+                    instante=day+"T10:07:00-03:00", ultimo_pregao=session, calendario=calendar,
+                    sha256_calendario=digest(calendar))
     for key, n in [("acoes", 15), ("fiis", 12)]:
         rows = candidates(n, day)
-        for r in rows:
-            r.update(pregao="2026-12-23" if day == DAY else "2026-12-30",
+        for idx, r in enumerate(rows):
+            r["isin"] = f"BRTEST{idx:05d}0"
+            r.update(pregao=session,
                      vigente_ate=day, negocios=10, sha256_documento="a"*64,
                      sha256_eventos="b"*64, eventos_conferidos=True, proventos_12m=.1)
             if key == "fiis":
@@ -85,13 +105,35 @@ def inputs(folder, day, zero=False):
                          trimestres_consecutivos=4, entrega_tri="2026-11-10")
             else:
                 r.update(dl=100000000, pl=500000000, ebit=500000000,
-                         capital_investido=2500000000, grupo="nao_financeira")
+                         capital_investido=2500000000, grupo="nao_financeira",
+                         fator_acoes=1, escala=1, acoes_declaradas=40000000)
         if key == "fiis" and zero:
             for r in rows:
                 r.update(dy=0, proventos_12m=0, origem_dy="zero_confirmado")
         for r in rows:
-            r["consulta_eventos"] = dict(id=r["id"], ticker=r["ticker"], isin=r["isin"],
-                consulta=day+"T10:06:00-03:00", status="ok", escopo="todos_os_avisos",
+            r["isin"] = next(c for i in range(10) if valid_isin(c := r["isin"][:-1]+str(i)))
+            documents(r, key)
+            r["originais_contabeis"] = [
+                dict(protocolo=d["protocolo"], versao=d["versao"], sha256_original=original(d))
+                for d in r["documentos"]
+            ]
+            identity = {k:r[k] for k in ("id", "ticker", "isin")}
+            start = (date(2026, 11 if end.month==1 else 10, end.day)
+                     if key=="acoes" else end - timedelta(days=120))
+            records = [dict(data=str(d), preco=10, financeiro=1000000, negocios=10) for d in dates if d>start]
+            r["mercado"] = dict(**identity, **source, vinculo_conferido=True, moeda="BRL", sessoes=records)
+            r["mercado"]["sha256_original"] = original(r["mercado"])
+            r["sha256_mercado"] = digest(r["mercado"])
+            r["eventos"] = [] if not r["dy"] else [dict(**identity, fonte="controle",
+                direito="parcela1", versao=1, protocolo="teste", status="ativo", data_com="2026-12-02",
+                publicacao="2026-12-01T10:00:00-03:00", captura="2026-12-01T10:20:00-03:00",
+                tipo="rendimento" if key=="fiis" else "dividendo", pagamento="2026-12-30", valor_bruto=.1)]
+            for event in r["eventos"]:
+                event["sha256_original"] = original(event)
+            r["sha256_eventos"] = digest(r["eventos"])
+            r["consulta_eventos"] = dict(**identity, **source, zero_verificado=r["dy"]==0,
+                ajustes_completos=True, status="ok", escopo="todos_os_avisos",
+                sha256_original=original(dict(**identity, eventos=r["eventos"], status="ok")),
                 paginas_completas=True, vinculo_conferido=True, versoes_conferidas=True,
                 inicio="2025-12-01", fim=session, sha256=r["sha256_eventos"], quantidade=int(r["dy"]>0))
         (folder/f"{key}.json").write_text(json.dumps(rows))
@@ -141,9 +183,41 @@ def test_two_collections_archive_health_release_and_missing_source(tmp_path, mon
         bad["datas"][day]["acoes"]["fatores"]["valor"]["corte"] = -1
         assert len(publication_errors(marker, mirrors.__getitem__)) == 1
     assert len(list(vault.rglob("*.cms"))) == 8
+    # Um pacote de simulação não pode entrar acidentalmente no deploy do Top 20.
+    with pytest.raises(subprocess.CalledProcessError) as caught:
+        command("scripts/dashboard_release.py", "--data-dir", root, "prepare", "--commit", "a"*40)
+    assert b"Top 15" in caught.value.stderr
     assert all((old/file).read_bytes() == body for file, body in before.items())
     assert not (root/"psyche15/simulacao.json").exists()
     day = "2027-01-11"
+    inputs(src, day)
+    # Corrupção economicamente relevante continua bloqueada mesmo com o hash externo refeito.
+    for change in ("calendario", "entrega", "mercado", "dy", "grupamento", "original"):
+        inputs(src, day)
+        meta = json.loads((src/"manifesto.json").read_bytes())
+        data = json.loads((src/"acoes.json").read_bytes())
+        row = data[0]
+        if change == "calendario":
+            meta["calendario"]["fechamentos"].pop()
+            meta["sha256_calendario"] = digest(meta["calendario"])
+        if change == "entrega":
+            row["documentos"][-1]["entrega"] = day
+            row["sha256_documento"] = digest(row["documentos"])
+        if change == "mercado":
+            row["mercado"]["sessoes"][-1]["preco"] = 100
+            row["sha256_mercado"] = digest(row["mercado"])
+        if change == "dy":
+            row["origem_dy"] = "zero_confirmado"
+        if change == "original":
+            (src/"originais"/row["consulta_eventos"]["sha256_original"]).write_bytes(b"alterado")
+        if change == "grupamento":
+            row["fator_acoes"] = 1/150
+        meta["acoes"]["sha256"] = digest(data)
+        (src/"manifesto.json").write_text(json.dumps(meta))
+        (src/"acoes.json").write_text(json.dumps(data))
+        with pytest.raises(ValueError):
+            main.run_psyche15(args)
+        assert target.read_bytes() == record
     inputs(src, day)
     (src/"fiis.json").write_text("[]")
     with pytest.raises(ValueError, match="ausente"):

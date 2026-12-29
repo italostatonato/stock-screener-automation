@@ -147,8 +147,10 @@ def main() -> int:
                 time.sleep(min(15, remaining))
 
         v2 = args.data_dir / BUNDLE
-        if args.psyche15 or v2.exists():
-            stats = health(args.data_dir, require_live=args.psyche15)
+        if v2.exists() and not args.psyche15:
+            raise ValueError("Pacote Top 15 isolado na publicação legada. Separe os diretórios de homologação.")
+        if args.psyche15:
+            stats = health(args.data_dir, require_live=True)
         if args.psyche15:
             day = date.fromisoformat(stats[LIVE]["fim"])
         else:

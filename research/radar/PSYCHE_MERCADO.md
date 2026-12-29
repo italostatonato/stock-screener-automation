@@ -2,6 +2,28 @@
 
 **Decisão.** Não ligar uma coleta semanal de mercado com as fontes avaliadas. A CVM oferece verificações independentes de identidade e uma fila de anúncios para revisão. Nenhuma dessas bases comprovou fechamento, financeiro negociado, número de pregões com negócios e direitos por instrumento em 28/12. A comparação usa as listas do [snapshot](../../docs/data/2026-12-28.json) como amostra, sem tratar a data do processamento como pregão confirmado ou os selecionados como universo completo.
 
+## Verificador offline
+
+[Código de diagnóstico](psyche_identidades.py) e [testes sem rede](../../tests/test_psyche_identidades.py). Executar da raiz com os ZIPs previamente arquivados. A saída é JSON agregado no terminal, sem tabelas de ativos.
+
+```sh
+python -m pytest -q tests/test_psyche_identidades.py
+python -m research.radar.psyche_identidades --corte 2026-12-28
+python -m research.radar.psyche_identidades --corte 2026-12-28 --acoes .radar-cache/psyche15/pit
+python -m research.radar.psyche_identidades --corte 2026-12-28 --acoes .radar-cache/psyche15/pit --competencia 2026-10
+```
+
+O corte é exclusivo, à meia-noite em São Paulo. A competência padrão é o mês anterior. O arquivo em `docs/data/AAAA-MM-DD.json`, ou em `--snapshot`, precisa ter a mesma data interna. O verificador lê o CDA da competência e o informe anual correspondente em `--pit` (padrão `.radar-cache/psyche15/pit`). Lê a FCA do ano do sinal em `--acoes` (padrão `.radar-cache/acoes`). Aceita `nome.zip` e `nome.meta` com os campos JSON `url`, `coleta` com fuso e `sha256`, ou `nome.json` e `<sha256>.zip` com `retrieved` no lugar de `coleta`. Não usa o horário local do arquivo. Sem o par, registra ausência. Divergência de hash ou URL interrompe a execução. Captura no dia ou após o corte produz somente `retrospectivo`, com `admissivel` nulo. Esse controle se aplica à cópia analisada, sem concluir que o conteúdo era desconhecido em todos os canais.
+
+O teste confronta correspondências literais e relações filtradas. Para os documentos entregues antes do corte, prevalecem a última referência, versão e entrega. A FCA exige documento identificável, mercado Bolsa, entidade B3 e início da negociação comprovado. No CDA exige-se início de vigência. Em ambos o fim, quando informado, é exclusivo. Posições repetidas com o mesmo par contam uma vez. Um ticker com identidades divergentes é excluído. O ISIN brasileiro precisa respeitar formato e dígito verificador e não pode apontar para várias chaves no conjunto filtrado. No FCA, várias espécies podem compartilhar o CNPJ. Verifica-se o formato do CNPJ, sem certificar sua situação cadastral. A análise dos informes considera as classes marcadas para bolsa e não cria tickers. A cobertura de identidade não atesta pregão, preço nem elegibilidade.
+
+| Cópia efetivamente testada | Resultado após filtros sobre a amostra de 28/12 | Disponibilidade antes do corte |
+|---|---|---|
+| CDA outubro e novembro, captura 29/12 | Em cada mês, 20/20 ações Top e 43/50 ML. No conjunto dos instrumentos, 3.318 e 3.592 códigos unívocos respectivamente | Ambas bloqueadas |
+| FCA modificada em 27/12, captura 29/12 | 19/20 ações Top e 47/50 ML, 451 códigos unívocos no arquivo | Bloqueada |
+| FCA modificada em 20/12, captura 23/12, SHA-256 `4fbe3bcc7d248df49162a1d30e9a9e08aead495bc59988b9fd8e1b2426d86e27` | 19/20 ações Top e 47/50 ML, 452 códigos unívocos no arquivo | Admissível apenas para cotejo de identidade |
+| Informes de outubro e novembro, captura 28/12 às 08h23 de São Paulo | Em outubro 696/719 classes de bolsa unívocas, quatro com ISIN inválido ou ausente. Em novembro 693/714 unívocas, 21 ligadas aos dez ISINs compartilhados | Ambos bloqueados |
+
 ## Por que o canal importa
 
 A [mudança da B3](https://www.b3.com.br/pt_br/noticias/dados-do-site-b3.htm) reuniu Dados Públicos e Boletim Diário e previu retirar a página antiga em 19/01/2026. A [descrição do BDI](https://clientes.b3.com.br/w/novo-boletim-de-mercados-b3-bd/bdi-automatizado) prevê PDF e CSV. Tanto o [Hub](https://b3.com.br/pt_br/dados/hub-de-dados-publicos/) como o [Boletim](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/consultas/boletim-diario/boletim-diario-do-mercado/) vedam coleta automatizada, inclusive sem fim comercial. Não executei download programático da B3 nem consultei rotas internas. Não confirmei licença aberta separada para os arquivos de cadastro de instrumentos ou de negociação. Exigir canal que autorize a ingestão e o uso público dos derivados antes de conectar. Custo, limites e disponibilidade de 28/12 por tal canal continuam indeterminados.

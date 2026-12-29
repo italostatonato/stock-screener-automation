@@ -1,5 +1,6 @@
 """Contrato público V2 separado. Nenhum arquivo V1 é escrito ou reutilizado como V2."""
 from datetime import date, timedelta, datetime
+from hashlib import sha256
 from zoneinfo import ZoneInfo
 import json
 import os
@@ -9,6 +10,8 @@ import re
 from src.psyche15 import (DIRECTION, FIRST, LIVE, TRIAL, VERSION, digest, fingerprint,
                           numeric, screen, validate_result)
 from src.ranking_history import read, write
+from src.psyche15_documents import validate_documents
+from src.psyche15_market import calendar, distributions, trading
 
 FILES = {LIVE: "coletas.json", TRIAL: "simulacao.json"}
 BUNDLE = "psyche15"
@@ -168,6 +171,43 @@ def validate_receipts(manifest, rows):
             raise ValueError("Consulta de eventos sem comprovação até o sinal")
 
 
+def capture_originals(archive, source, manifest, rows):
+    """O extrato normalizado sozinho não substitui a resposta original do fornecedor."""
+    originals = source / "originais"
+    if originals.is_symlink() or originals.resolve().parent != source.resolve():
+        raise ValueError("Pasta de originais inválida")
+    hashes = set()
+
+    def remember(proof):
+        key = proof.get("sha256_original")
+        if not isinstance(key, str) or not SHA.fullmatch(key):
+            raise ValueError("Falta o hash do original")
+        hashes.add(key)
+
+    remember(manifest["calendario"])
+    for row in rows:
+        for name in ("consulta_eventos", "mercado"):
+            if row.get(name) is not None:
+                remember(row[name])
+        for event in row.get("eventos", []):
+            remember(event)
+        docs = row.get("documentos", [])
+        if len(row.get("originais_contabeis", [])) != len(docs):
+            raise ValueError("Cada extrato exige um original correspondente")
+        for doc, proof in zip(docs, row.get("originais_contabeis", [])):
+            if doc["protocolo"] != proof["protocolo"] or doc["versao"] != proof["versao"]:
+                raise ValueError("Protocolo ou versão divergente do original")
+            remember(proof)
+    for key in sorted(hashes):
+        path = originals / key
+        if not path.is_file() or path.is_symlink() or path.resolve().parent != originals.resolve():
+            raise ValueError("Original ausente ou fora do cofre de entrada")
+        raw = path.read_bytes()
+        if not raw or sha256(raw).hexdigest() != key:
+            raise ValueError("Original vazio ou alterado")
+        archive.capture("original-" + key, raw)
+
+
 def collect(source, directory, archive_dir, recipient, *, expected_day=None):
     """Consome um par pré-score e manifesto de aquisição. Não aceita arquivo de simulação."""
     import pandas as pd
@@ -201,6 +241,7 @@ def collect(source, directory, archive_dir, recipient, *, expected_day=None):
             raise ValueError(f"Fonte ausente em {cls}")
         archive.capture("manifesto-fonte.json", raw_manifest)
         archive.capture("universo.json", raw)
+        capture_originals(archive, source, manifest, rows)
         archive.save(cls, VERSION, pd.DataFrame(rows), required_input="universo.json")
         if (not spec["fonte"] or spec["status"] != "ok" or spec["linhas"] != len(rows)
                 or spec["sha256"] != digest(rows) or spec["janela_dy_verificada"] is not True
@@ -208,7 +249,14 @@ def collect(source, directory, archive_dir, recipient, *, expected_day=None):
             raise ValueError(f"Fonte inválida ou em quarentena em {cls}")
         inputs[cls] = rows
         stamp[cls] = digest(rows)
+    ctx = calendar(manifest)
     for cls, rows in inputs.items():
         validate_receipts(manifest, rows)
+        for row in rows:
+            if row["motivo"] or not all(numeric(row[k]) for k in ("valor", "qualidade", "solidez", "dy")):
+                continue
+            validate_documents(row, cls, day)
+            trading(row, cls, ctx)
+            distributions(row, cls, ctx)
         collection[cls] = screen(rows, cls, day, live=True)
     return append(directory, day, collection)
