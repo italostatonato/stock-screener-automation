@@ -33,7 +33,7 @@ para saber como o contador funciona e como o site é atualizado.
 - A Híbrida mantém os pesos iniciais como base de cálculo, com os blocos variando livremente. Aporte inicial e rebalanceamento trimestral sem vendas têm simuladores separados.
 - As curvas abrem em simulação retrospectiva. A opção de coletas usa os preços de tela das carteiras originais. Cada intervalo exige as 20 posições por classe. Lacunas separam trechos com base zero. IFIX e IBOV são índices de retorno total e o CDI não é extrapolado.
 - Arquivo bruto criptografado, lake observado e saídas Parquet, Excel e JSON por data.
-- Em 28/12/2026, o histórico recalculado tinha 66 datas de ações e 70 de FIIs. A simulação histórica e as referências das curvas permaneciam em 21/12/2026.
+- Em 28/12/2026, o histórico recalculado tinha 66 datas de ações e 70 de FIIs. A simulação, o IBOV e o IFIX permanecem em 21/12/2026. O CDI foi conciliado posteriormente até 28/12 e tem atualização semanal condicionada à integridade das taxas.
 - Pesquisa point-in-time de FIIs em uma camada separada.
 - O ML em modo sombra exige 20 retornos válidos na mesma data para cada janela. A confiança começa com três janelas válidas e tem meta de cinco. Projeções exigem três janelas do mesmo modelo, classe e horizonte e valor finito até ±50%.
 

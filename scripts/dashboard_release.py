@@ -17,6 +17,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.ranking_history import FILES, check_release
+from src.cdi_reference import validate_archive
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "docs" / "data"
 TIMEZONE = ZoneInfo("America/Sao_Paulo")
@@ -173,6 +174,7 @@ def main() -> int:
         if minimum is not None and day < minimum:
             raise ValueError(f"Snapshot {day} anterior à data esperada {minimum}.")
         histories = check_release(args.data_dir, payload)
+        validate_archive(args.data_dir, args.data_dir.parents[1] / "data/reference-archive", day.isoformat())
         if args.command == "prepare":
             marker = {"commit": args.commit, "snapshot": day.isoformat(), "snapshot_sha256": snapshot_digest(payload)}
             marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}

@@ -126,11 +126,18 @@ e das cotações do snapshot nas coletas.
 
 As referências de IBOV, IFIX e CDI vêm de [indices.json](data/historico/indices.json).
 A série histórica de IMOB não foi validada. Campos antigos de snapshots
-podem conter preços mantidos e o ETF XFIX11. A rotina semanal atualiza
-intervalos observados, enquanto simulação e referências exigem revisão
-própria. Na [coleta de 28/12/2026](data/2026-12-28.json), ambas as
-classes tinham 20 posições comparáveis de 21 a 28/12, enquanto simulação,
-IBOV, IFIX e CDI continuavam com corte em 21/12. Veja a [auditoria das curvas](../research/radar/RETORNOS.md).
+podem conter preços mantidos e o ETF XFIX11. A rotina semanal usa a resposta original do
+[BCB, SGS 12](https://www3.bcb.gov.br/sgspub/detalhes?ids=12) para calcular o CDI
+das coletas. A Taxa DI é da B3 (Cetip). O nível de cada data exclui a taxa desse dia.
+A carteira permanece por preço e os índices de bolsa por retorno total.
+
+Em 02/11/2026, Finados, faltam pregão e dia útil financeiro. A curva das carteiras
+preserva os preços de tela daquela coleta. Os cartões de IFIX, IBOV e CDI ficam
+sem valor na saída, sem recuar as referências para 30/10 ou avançar para 03/11.
+Em 28/12, o acumulado do CDI desde 30/11 é de 0,9694%, exibido como +1,0%.
+A conferência posterior usou as taxas já refletidas no snapshot original.
+IBOV e IFIX permanecem em 21/12 até haver fonte comprovadamente reutilizável.
+Veja a [auditoria das curvas](../research/radar/RETORNOS.md).
 
 No macro, o último valor registrado é alinhado às observações semanais em
 degraus, com a referência original no tooltip e em colunas adicionais do CSV.

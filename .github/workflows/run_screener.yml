@@ -11,6 +11,8 @@ on:
       - "src/ranking_history.py"
       - "main.py"
       - "src/raw_archive.py"
+      - "src/cdi_reference.py"
+      - "src/benchmark.py"
       - "src/scraper.py"
       - "config-data/raw-archive-recipient.pem"
       - "docs/assets/**"
@@ -199,6 +201,11 @@ jobs:
             exit 1
           fi
           git add -- "${raw[@]}"
+
+          # Referência opcional. Nunca mover o SGS para a pasta do par de originais.
+          for cdi in data/reference-archive/????-??-??/"${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"/sgs12.zip.cms; do
+            if [[ -f "$cdi" ]]; then git add -- "$cdi"; fi
+          done
 
           if git diff --cached --quiet; then
             echo "Sem alterações de dados para commitar."

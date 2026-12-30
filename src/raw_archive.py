@@ -42,12 +42,23 @@ class RawArchive:
             orient="split", force_ascii=False, double_precision=15,
             date_format="iso",
         ).encode("utf-8"))
+        return self._seal(asset, source, len(frame))
+
+    def save_sgs12(self, body: bytes, provenance: dict):
+        """Dedicated directory. The pair of equity/fund inputs is never modified."""
+        if self.pending or not body or sha256(body).hexdigest() != provenance.get("sha256"):
+            raise ValueError("Resposta SGS 12 sem integridade")
+        self.capture("sgs12.json", body)
+        self.capture("consulta.json", json.dumps(provenance, ensure_ascii=False).encode())
+        return self._seal("sgs12", "BCB SGS 12", len(json.loads(body)))
+
+    def _seal(self, asset, source, count):
         metadata = {
             "schema": 1, "data_referencia": self.date, "tipo": asset,
             "fonte": source, "execucao": self.target.name,
             "commit": os.getenv("SCREENER_SOURCE_SHA") or os.getenv("GITHUB_SHA") or None,
             "config_sha256": sha256(Path("config.yaml").read_bytes()).hexdigest(),
-            "linhas_entrada": len(frame),
+            "linhas_entrada": count,
             "arquivos": [
                 {"nome": name, "sha256": sha256(data).hexdigest(), "bytes": len(data),
                  "capturado_em_utc": when}

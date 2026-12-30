@@ -20,6 +20,7 @@ from src.market_data import get_market_indicators
 from src.exporter import export_dashboard_json
 from src.scorer import score_fiis, score_acoes
 from src.benchmark import get_benchmarks
+from src.cdi_reference import update_cdi
 from src.backtest import run_backtest, save_portfolio_snapshot
 from src.ml_storage import append_historical_data
 from src.dataset_builder import build_all_datasets
@@ -334,6 +335,8 @@ def main():
         )
         benchmarks = {}
 
+    sgs12 = benchmarks["CDI"].attrs.pop("sgs12", None) if "CDI" in benchmarks else None
+
     # ── Backtest legado FIIs ──────────────────────────────────────────────
 
     try:
@@ -544,6 +547,18 @@ def main():
             "fiis": (top_fiis, fii_base, "local" if os.path.exists(local_file) else "fundsexplorer"),
         })
         logger.info("Histórico de rankings conferido e atualizado em %s.", data_hoje)
+        if (dashboard / "historico/indices.json").is_file():
+            try:
+                result = update_cdi(
+                    dashboard, data_hoje, sgs12, Path(data_dir) / "reference-archive",
+                    os.getenv("SCREENER_RAW_RECIPIENT", "config-data/raw-archive-recipient.pem"),
+                )
+                logger.info("Referência CDI de %s · %s", data_hoje, result)
+            except Exception as exc:
+                # CDI is an optional comparator. Never replace a missing point or retry a collection.
+                logger.warning("CDI sem novo nível em %s · %s", data_hoje, exc)
+                if os.getenv("GITHUB_ACTIONS"):
+                    print("::warning::CDI sem atualização. Conferir a referência SGS 12 no log.")
 
     # ── Entrega Excel ─────────────────────────────────────────────────────
 

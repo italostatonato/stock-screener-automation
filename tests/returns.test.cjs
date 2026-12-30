@@ -218,7 +218,7 @@ test('CSV da híbrida mantém a origem, os componentes visíveis e a natureza de
   const [header, ...rows] = engine.csv(v);
   assert.deepEqual(header.slice(5), [
     'Carteira Híbrida · exemplo · retorno teórico (%)', 'Top 20 Ações · retorno de preço (%)',
-    'CDI · taxa acumulada (%)', 'IFIX · retorno total (%)', 'IVVB11 · retorno de preço (%)'
+    'CDI · taxa acumulada (%) · BCB SGS 12 / Psyche', 'IFIX · retorno total (%)', 'IVVB11 · retorno de preço (%)'
   ]);
   assert.equal(rows.length, v.active.points.length);
   assert.equal(rows.at(-1)[1], 'Simulação retrospectiva');
@@ -242,4 +242,25 @@ test('falha no arquivo retrospectivo preserva a coleta e respeita a extensão do
   assert.equal(view({origin:'coletas', data: older}).active.end, '2026-12-21');
   const early = view({origin:'coletas', data: older, cutoff: '2026-11-30'});
   assert.ok(early.active.end <= '2026-11-30');
+});
+
+
+test('FIIs • feriado não é pregão. CDI de 28/12 usa taxas reais até 24/12', () => {
+  const options={kind:'fiis',origin:'coletas',names:['IFIX','CDI']};
+  const holiday=view({...options,period:'ALL'});
+  assert.equal(holiday.active.end, '2026-11-02');
+  assert.deepEqual(holiday.options.map(s=>s.values.at(-1)),[null,null]);
+  assert.deepEqual(engine.csv(holiday).at(-1).slice(-2),['','']);
+  const live=view({...options,period:'1M'});
+  assert.equal(live.active.start,'2026-11-30');
+  assert.equal(live.active.end,'2026-12-28');
+  assert.equal(live.total.toFixed(4),"-3.2227");
+  const rate=1+0.050788/100;
+  near(live.options[1].values.at(-1),100*(rate**19-1));
+  assert.equal(live.options[0].values.at(-1),null);
+  const csv=engine.csv(live);
+  assert.equal(csv.at(-1)[6],'');
+  near(csv.at(-1)[7],100*(rate**19-1));
+  near(view({...options,period:'3M'}).options[1].values.at(-1),100*(rate**33-1));
+  assert.equal(view({...options,period:'1M',cutoff:'2026-12-21'}).active.end,'2026-12-21');
 });

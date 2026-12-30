@@ -91,6 +91,15 @@ const ReturnPanel=(()=>{
     p.slider.setAttribute('aria-valuetext',[date,...texts].join(', '));
   }
 
+  // Explanations do not create price observations or change a segment.
+  const holidays={'2026-09-07':'Independência','2026-10-12':'Nossa Senhora Aparecida','2026-11-02':'Finados'};
+  function unavailable(label,end){
+    if(holidays[end]) return label==='CDI'?'Dia não útil':'Sem pregão';
+    const rows=state.returns.indices?.series?.[label];
+    const last=Array.isArray(rows)&&rows.at(-1)?.data;
+    return last&&last<end?'Série até '+day(last):'Sem valor na data';
+  }
+
   function stats(p){
     const {view:v,get,select}=p,s=v.active,spans=v.spans;
     const count=spans.length;
@@ -120,7 +129,9 @@ const ReturnPanel=(()=>{
     function metric(name,label,n){
       const card=el('div'),amount=el('b',percent(n));
       card.dataset.kpi=name;card.dataset.value=n??'';
-      card.append(el('span',label),amount);metrics.append(card);
+      card.append(el('span',label),amount);
+      if(n==null) card.append(el('small',unavailable(name,s.end)));
+      metrics.append(card);
     }
     metric('return',v.kind==='hibrida'?'Retorno teórico':'Retorno de preço',v.total);
     metric('drawdown','Pior queda',v.drawdown);
@@ -162,8 +173,25 @@ const ReturnPanel=(()=>{
     if(v.active && (v.active.end<v.window.end||v.window.end<v.cutoff)){
       line('O trecho termina em '+day(v.active.end)+'. A coleta selecionada é de '+day(v.cutoff)+'.',true);
     }
-    const incomplete=(v.options||[]).filter(o=>o.on&&o.values.at(-1)==null);
-    if(incomplete.length) line('Sem valor no fim do trecho para '+incomplete.map(o=>o.label).join(', ')+'.',true);
+    if(v.active){
+      const end=v.active.end,holiday=holidays[end];
+      const references=(v.options||[]).filter(o=>o.on||!o.available);
+      const missing=references.filter(o=>o.values.at(-1)==null&&['CDI','IFIX','IBOV'].includes(o.label));
+      if(holiday&&missing.length){
+        line(day(end)+' foi feriado de '+holiday+'. Não houve pregão nem dia útil de CDI. A carteira usa preços da coleta e as referências ficam em branco.',true);
+      }else{
+        const indexes=missing.filter(o=>o.label!=='CDI').map(o=>o.label);
+        if(indexes.length) line(indexes.join(' e ')+' sem comparação em '+day(end)+'. Só usamos o índice real nas datas do trecho.',true);
+        if(missing.some(o=>o.label==='CDI')) line('CDI sem base ou fim confirmado. Nenhuma taxa foi repetida.',true);
+      }
+      const cdi=references.find(o=>o.label==='CDI'&&o.on);
+      if(cdi||v.kind==='hibrida'&&hybridSettings.weights.cdi>0){
+        const updates=state.returns.indices?.metadados?.CDI?.atualizacoes||[];
+        const stamp=updates.find(r=>r.fim===end);
+        line('CDI calculado pela Psyche com a Taxa DI da B3 via BCB (SGS 12). A taxa da data final não entra no cálculo.'+
+          (stamp?' Última taxa de '+day(stamp.ultima_taxa)+(stamp.modo==='reconciliacao_posterior'?', conferida após a coleta.':'.'):''));
+      }
+    }
     const trial=p.origin==='simulacao';
     line((trial?'Simulação com dados revisados. Algumas informações podem ter sido divulgadas após o sinal. ':
       'Preços de tela das coletas, sujeitos a defasagens. ')+

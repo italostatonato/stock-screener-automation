@@ -235,6 +235,7 @@ def run(browser, origin, shots, downloads):
         return view
 
     for width in (1360, 390, 320):
+        checked_month = False
         browser.execute_cdp_cmd("Emulation.setDeviceMetricsOverride",
                                 dict(width=width, height=1000, mobile=width<1000, deviceScaleFactor=1))
         for tab, chart, kinds in (("overview", OVERVIEW, ("acoes", "fiis", "misto")),
@@ -251,6 +252,23 @@ def run(browser, origin, shots, downloads):
                     for period in PERIODS:
                         click(f'.chart-periodbar[data-chart={chart}] [data-period="{period}"]')
                         view = validate(period)
+                        if (selected == "2026-12-28" and tab == "overview" and
+                                kind == "fiis" and mode == "coletas" and period in ("1M", "ALL")):
+                            note = js("return document.querySelector(arguments[0]+' .mini-note').textContent", panel)
+                            curves = dict(view["series"])
+                            assert curves["IFIX"][-1] is None
+                            if period == "ALL":
+                                assert view["end"] == "2026-11-02" and "Finados" in note
+                                assert curves["CDI"][-1] is None
+                            else:
+                                assert view["end"] == "2026-12-28" and "24/12/2026" in note
+                                equal(curves["CDI"][-1], 100*((1+.050788/100)**19-1), "CDI 1M")
+                                if not checked_month:
+                                    js("document.querySelector(arguments[0]+' .rr-summary')"
+                                       ".scrollIntoView({block:'center',behavior:'instant'})", panel)
+                                    shot("fiis-cdi-1m")
+                                    export(view)
+                                    checked_month = True
                     desc = f"{chart}-{kind}-{mode}"
                     print(width, desc, view["n"], view["start"], view["end"], view["ret"], flush=True)
                     if mode == "simulacao" and kind == "misto":

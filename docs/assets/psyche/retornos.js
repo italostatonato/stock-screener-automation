@@ -203,7 +203,7 @@ const RadarReturns = (() => {
 
   function csv(v){
     if(!v.active||v.error) return [];
-    return [['Data','Origem','Base do trecho','Fim do trecho','Método',...v.series.map(s=>s.label+' · '+basis(s.label)+' (%)')],
+    return [['Data','Origem','Base do trecho','Fim do trecho','Método',...v.series.map(s=>s.label+' · '+basis(s.label)+' (%)'+(s.label==='CDI'?' · BCB SGS 12 / Psyche':''))],
       ...v.active.points.map((p,i)=>[p.date,v.origin,v.active.start,v.active.end,v.method,
         ...v.series.map(s=>s.values[i]==null?'':Number(s.values[i].toFixed(12)))])];
   }

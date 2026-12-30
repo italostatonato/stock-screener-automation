@@ -66,6 +66,17 @@ def build():
                         nota="Somente por competência mensal. Veja Indicadores macroeconômicos.")
     meta["IMOB"] = dict(fonte="B3 · Índice Imobiliário", frequencia="diária",
                         nota="Sem série diária validada. As coletas contêm só 40 datas isoladas entre 26/06 e 28/08/2026.")
+    # The offline reconstruction ends at 21/12. Keep later weekly CDI levels
+    # only if the entire original prefix still reconciles, including the base.
+    target = OUT / "indices.json"
+    if target.exists():
+        published = json.loads(target.read_bytes())
+        old = published["series"]["CDI"]
+        if len(old) > len(series["CDI"]):
+            if old[:len(series["CDI"])] != series["CDI"] or not published["metadados"]["CDI"].get("atualizacoes"):
+                raise ValueError("Não substituir a extensão semanal do CDI sem conciliar a base")
+            series["CDI"] = old
+            meta["CDI"] = published["metadados"]["CDI"]
     return {"versao": 1, "series": series, "metadados": meta}
 
 

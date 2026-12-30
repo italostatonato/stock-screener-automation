@@ -17,7 +17,7 @@ gravou os dois envelopes, a partição do lake e o snapshot do Top 20
 na [revisão de dados 4b9a454](https://github.com/italostatonato/stock-screener-automation/commit/4b9a4544ce6ca6c55e79d8f9e83c78d60bcba8c7).
 A consulta passou a 66 datas de ações e 70 de fundos. Há 61 intervalos
 observados por classe, com 20 retornos válidos por classe no intervalo mais
-recente. Simulação e referências ainda têm corte em 21/12. A contagem de
+recente. Simulação, IBOV e IFIX ainda têm corte em 21/12. O CDI foi conciliado em 29/12 para a saída de 28/12. A contagem de
 datas da [maturidade do ML](ML_CONFIDENCE.md) também encerra em 21/12,
 por usar o índice disponível antes da exportação. A execução manual não
 comprova funcionamento dos disparos agendados.
