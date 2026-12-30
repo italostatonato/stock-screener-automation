@@ -60,3 +60,27 @@ def test_publication_requires_the_new_revision_and_data_on_both_origins():
     errors = publication_errors(expected, public.__getitem__)
     assert len(errors) == 1
     assert mirror in errors[0] and "diverge do arquivo local" in errors[0]
+
+def test_return_scripts_css_and_html_must_match_both_sites():
+    from pathlib import Path
+    from scripts.dashboard_release import return_assets
+
+    root = Path(__file__).resolve().parents[1] / "docs"
+    assets = return_assets(root)
+    day = "2026-12-28"
+    marker = dict(snapshot=day, snapshot_sha256=snapshot_digest({}), return_assets_sha256=assets)
+
+    def fetch(url):
+        return marker if url.endswith("publication.json") else [day] if url.endswith("index.json") else {}
+
+    data = {origin + "/" + path: (root / path.split("?")[0]).read_bytes()
+            for path in assets for origin in ORIGINS}
+    for origin in ORIGINS:
+        data[origin + "/"] = (root / "index.html").read_bytes()
+    assert len(assets) == 3
+    assert not publication_errors(marker, fetch, data.__getitem__)
+    data[ORIGINS[1] + "/" + next(iter(assets))] = b"stale"
+    data[ORIGINS[0] + "/"] = b"old"
+    errors = publication_errors(marker, fetch, data.__getitem__)
+    assert len(errors) == 2
+    assert "HTML" in errors[0] and "recurso divergente" in errors[1]

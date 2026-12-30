@@ -88,9 +88,10 @@ Na aba Radar Semanal, o [histórico recalculado](https://italostatonato.github.i
 | Opção | Composição e datas |
 |---|---|
 | **Simulação retrospectiva** (padrão) | Rankings reconstruídos de ações desde 23/08/2021 e de FIIs desde 06/11/2017. Corte de preços anterior à segunda, compra teórica no fechamento do primeiro pregão em ou após a segunda, saída no fechamento de execução seguinte. Insumos revistos podem conter informação posterior ao sinal. |
-| **Coletas do Radar** | Carteira efetivamente registrada na coleta de entrada, comparada pelos preços de tela em duas coletas consecutivas comuns às classes. Os preços podem ser intradiários ou defasados. A carteira é a original, sem aplicar retroativamente a seleção da página de recálculo. |
+| **Coletas do Radar** | Carteiras conciliadas desde 31/08/2026. A variação usa os preços de tela em coletas consecutivas comuns às classes. Podem ser intradiários ou defasados. |
+| **Carteiras legadas** | Composições originais de 04/07 a 30/08/2026, com última saída em 31/08. Nas 39 datas comuns as carteiras diferem dos rankings recalculados. |
 
-Ambas medem variação de preço em unidades comparáveis. Para cada posição,
+As três medem variação de preço em unidades comparáveis. Para cada posição,
 calcula-se `preço final × fator de quantidade / preço inicial − 1`. A média
 dos 20 ativos dá o retorno da classe. Não há registro de execução de ordens.
 
@@ -100,11 +101,21 @@ Os gráficos temporais iniciam em **3M**, com períodos **1M, 3M, 6M, 12M, 18M,
 24M e Tudo**. Os meses são contados até a última data disponível no gráfico.
 No modo de coletas, a exibição usa a última observação de cada semana de
 segunda a domingo, compondo também os intervalos intermediários. Na simulação,
-cada ponto segue a data de execução teórica. O CSV identifica a origem e
-a base de cada trecho. Se faltar uma das 20 posições, o intervalo fica
-indisponível. Cada trecho após uma lacuna recomeça em zero. Mesmo em **Tudo**,
-os resumos usam apenas o último trecho. Sem dois pontos comparáveis não há
-retorno medido. Consulte **Trechos, lacunas e fontes** para identificar as falhas.
+cada ponto segue a data de execução teórica. A janela termina na última
+tentativa de avaliação da origem, até a coleta escolhida, mesmo se faltarem
+preços na saída. Se faltar uma das 20 posições, o intervalo fica indisponível.
+
+**Tudo** busca todos os trechos e abre o que tem mais pontos. Em empate abre
+o mais recente. O seletor mostra datas e retorno de cada trecho. A seleção
+fica guardada por painel, classe, origem, coleta e período na página aberta.
+A curva, os cartões, o controle de consulta por data e o CSV usam apenas o
+trecho escolhido. A pior queda é medida desde o pico anterior da carteira
+nas observações desse trecho. A legenda permite retirar e recolocar séries.
+O CSV contém datas ISO, origem, base, fim, método e retornos em porcentagem
+das séries visíveis. Célula vazia indica ausência. Não calculamos excesso
+do retorno de preço contra o retorno total dos índices. Sem dois pontos
+consecutivos válidos, a exportação fica desativada. Consulte **Método,
+fontes e lacunas** para identificar as falhas.
 
 ### Datas de coleta e datas das séries
 

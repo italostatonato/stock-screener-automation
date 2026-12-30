@@ -119,7 +119,13 @@ Confere ainda os hashes das duas classificações e dos arquivos de auditoria
 incluídos no marcador de publicação. Na revisão das curvas, estes são
 `historico/retornos.json`, `historico/indices.json`, `historico/observados.json`,
 `ml-audit/index.json` e `ml-audit/2026-12-21.json` sob `docs/data/`.
-Uma revisão já confirmada nos dois endereços dispensa novo envio.
+Também verifica se o HTML referencia as mesmas versões de `retornos.js`,
+`retornos-view.js` e `retornos.css` e compara os bytes desses arquivos com
+os hashes do marcador. Uma revisão já confirmada nos dois endereços dispensa novo envio.
+
+Antes de publicar alterações nas curvas, rode `python scripts/audit_return_inputs.py`
+e `python scripts/check_returns_browser.py`. Depois repita o teste de navegador
+com `--origin URL` em ambos os sites e confira os arquivos de `--shots PASTA`.
 
 O [procedimento de recálculo](../research/radar/PUBLICACAO.md) explica a atualização de coletas, a rodada retrospectiva separada, os testes e a reversão. O histórico de classificação atualizado entra no commit de `docs/data/`. A rotina semanal não precisa do acervo de pesquisa.
 

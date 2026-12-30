@@ -100,13 +100,13 @@ Ao explicar indicadores,
 diferencie referências de produtos, preço de proventos e histórico de previsão.
 
 Os períodos são 1M, 3M, 6M, 12M, 18M, 24M e Tudo.
-[Curvas de desempenho](docs/assets/psyche/retornos.js) têm duas origens.
+[Curvas de desempenho](docs/assets/psyche/retornos.js) separam três origens.
 A simulação retrospectiva, padrão, usa rankings revistos e negociação
 teórica no fechamento do primeiro pregão da semana. Coletas do Radar usa
-preços de tela das seleções observadas. Ambas exigem as 20 posições
+preços de tela a partir de 31/08/2026. Carteiras legadas preserva as composições anteriores, divergentes dos rankings recalculados. As três exigem as 20 posições
 comparáveis de cada classe envolvida, com ajuste de quantidade quando
 identificado. Os Top 20 excluem proventos em dinheiro, custos e impostos.
-Lacunas separam trechos com nova base zero. O resumo usa o último trecho.
+O painel usa um único trecho contínuo por vez para curva, cartões, consulta e CSV. O padrão é o maior por pontos e, em empate, o mais recente. Não calcule excesso do retorno de preço sobre um índice de retorno total.
 
 O CDI da curva compõe o SGS 12 de início inclusive a fim exclusive.
 Não extrapole a série nem copie a última taxa. A Híbrida exige intervalos

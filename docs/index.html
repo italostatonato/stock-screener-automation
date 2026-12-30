@@ -10,7 +10,9 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="assets/vendor/imask-7.6.1.min.js"></script>
   <link rel="stylesheet" href="assets/psyche/asset-details.css?v=20261224-1">
-  <script src="assets/psyche/retornos.js?v=20261224-1"></script>
+  <link rel="stylesheet" href="assets/psyche/retornos.css?v=20261229-2">
+  <script src="assets/psyche/retornos.js?v=20261229-2"></script>
+  <script src="assets/psyche/retornos-view.js?v=20261229-2"></script>
   <script src="assets/psyche/asset-details.js?v=20261224-1"></script>
   <style>
     @font-face{font-family:"Sora";src:url("assets/psyche/Sora-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
@@ -2397,10 +2399,7 @@
           <div><span class="overview-eyebrow">Desempenho</span><h3 id="overviewPerformanceTitle">Ações + FIIs (50/50) vs referências</h3><p id="overviewPerformanceDescription">Metade em Top 20 Ações e metade em Top 20 FIIs, contra CDI, IFIX e IBOV.</p></div>
           <div class="overview-toggle-group" role="group" aria-label="Classe exibida no desempenho"><button type="button" class="overview-toggle" data-overview-type="acoes" aria-pressed="false">Ações</button><button type="button" class="overview-toggle" data-overview-type="fiis" aria-pressed="false">FIIs</button><button type="button" class="overview-toggle active" data-overview-type="misto" aria-pressed="true">Ações + FIIs (50/50)</button></div>
         </div>
-        <div class="overview-performance-layout">
-          <div class="overview-performance-visual"><div class="chart-box overview-performance-chart"><canvas id="overviewPerformanceChart" role="img" aria-label="Desempenho do Top 20 selecionado comparado aos seus principais benchmarks"></canvas></div><div class="mini-note" id="overviewPerformanceNote"></div></div>
-          <aside id="overviewPerformanceStats" class="overview-performance-summary" aria-label="Resumo numérico do desempenho"></aside>
-        </div>
+        <div class="overview-performance-visual"><div class="chart-box overview-performance-chart"><canvas id="overviewPerformanceChart" data-return-panel role="img" aria-label="Desempenho do Top 20 selecionado comparado aos seus principais benchmarks"></canvas></div><div class="mini-note" id="overviewPerformanceNote"></div></div>
         <div class="chart-explain" id="overviewPerformanceExplain"><b>Como ler:</b> a carteira mantém 50% em cada classe a cada observação semanal. Compare com CDI, IFIX e IBOV. As séries Top 20 usam preços e não reinvestem proventos.</div>
       </article>
     </section>
@@ -2457,7 +2456,7 @@
       <div class="panel wide">
         <h3>Desempenho comparado</h3>
         <p>A curva simula um aporte inicial em frações ideais. Os pesos variam com o mercado. Só as seleções dentro dos Top 20 mudam a cada composição. Na rotina trimestral, reúna aportes e proventos e direcione o caixa aos blocos abaixo da meta, sem vender para corrigir pesos. Use “Rebalancear minha carteira” para informar seus valores.</p>
-        <div class="chart-box"><canvas id="hybridPortfolioChart" role="img" aria-label="Desempenho da Carteira Híbrida com os percentuais escolhidos comparado aos principais benchmarks"></canvas></div>
+        <div class="chart-box"><canvas id="hybridPortfolioChart" data-return-panel role="img" aria-label="Desempenho da Carteira Híbrida com os percentuais escolhidos comparado aos principais benchmarks"></canvas></div>
         <div class="mini-note" id="hybridPortfolioNote"></div>
         <div id="hybridUnavailable" class="empty hybrid-empty" hidden></div>
         <div class="hybrid-table-wrap" role="region" aria-label="Resultados e proventos estimados" tabindex="0">
@@ -2625,8 +2624,8 @@
       <div class="charts">
         <div class="panel"><h3>Mercado · IBOV e IFIX</h3><p>Variação percentual dos fechamentos da B3 via G20 Dados, por semana disponível.</p><div class="chart-box"><canvas id="marketChart" role="img" aria-label="Comparação em percentual entre IBOV e IFIX"></canvas></div><div class="chart-explain"><b>Como ler:</b> os dois índices partem do mesmo valor inicial. Assim, o gráfico compara crescimento relativo, e não pontos absolutos do índice.</div></div>
         <div class="panel"><h3>Macro · IPCA, IGP-M e Selic</h3><p>IPCA acumulado em 12 meses, IGP-M mensal e meta Selic.</p><div class="chart-box"><canvas id="macroChart" role="img" aria-label="Evolução histórica de IPCA, IGP-M e Selic" aria-describedby="macroChartSources macroChartExplain"></canvas></div><div class="mini-note" id="macroChartSources" aria-live="polite"></div><div class="chart-explain" id="macroChartExplain"><b>Como ler:</b> mostramos uma observação por semana, em degraus. Entre registros, mantemos o último valor da série. Isso não cria uma nova divulgação mensal de IPCA ou IGP-M. A referência original de cada ponto aparece no tooltip e no CSV.</div></div>
-        <div class="panel wide"><h3>Carteira FIIs Top 20</h3><p>Compare a variação de preço do Top 20 com IFIX, IMOB e CDI. Cada trecho começa em 0% e usa a mesma data-base para todas as curvas.</p><div class="chart-box"><canvas id="proxyFiisChart" role="img" aria-label="Carteira FIIs Top 20 comparada a IFIX, IMOB e CDI"></canvas></div><div class="mini-note" id="proxyFiisNote"></div><div class="chart-explain"><b>Como ler:</b> IFIX representa fundos imobiliários, IMOB representa o setor imobiliário listado e CDI representa a referência de renda fixa. Leve em conta as diferenças no tratamento de proventos.</div></div>
-        <div class="panel wide"><h3>Carteira Ações Top 20</h3><p>Compare a variação de preço do Top 20 com IBOV, IPCA e CDI. Cada trecho começa em 0% e usa a mesma data-base para todas as curvas.</p><div class="chart-box"><canvas id="proxyAcoesChart" role="img" aria-label="Carteira Ações Top 20 comparada a IBOV, IPCA e CDI"></canvas></div><div class="mini-note" id="proxyAcoesNote"></div><div class="chart-explain"><b>Como ler:</b> IBOV mede a bolsa brasileira, IPCA mede inflação e CDI mede a alternativa conservadora. O objetivo é ver se o ranking de ações compensa o risco assumido.</div></div>
+        <div class="panel wide"><h3>Carteira FIIs Top 20</h3><p>Compare a variação de preço do Top 20 com IFIX e CDI. O IMOB aguarda uma série diária validada. Selecione um trecho para comparar a partir da mesma data.</p><div class="chart-box"><canvas id="proxyFiisChart" data-return-panel role="img" aria-label="Carteira FIIs Top 20 comparada a IFIX, IMOB e CDI"></canvas></div><div class="mini-note" id="proxyFiisNote"></div><div class="chart-explain"><b>Como ler:</b> IFIX representa fundos imobiliários, IMOB representa o setor imobiliário listado e CDI representa a referência de renda fixa. O IFIX considera o retorno total e a carteira exclui rendimentos em dinheiro.</div></div>
+        <div class="panel wide"><h3>Carteira Ações Top 20</h3><p>Compare a variação de preço do Top 20 com IBOV e CDI. O IPCA mensal fica no painel macro. Selecione um trecho para comparar a partir da mesma data.</p><div class="chart-box"><canvas id="proxyAcoesChart" data-return-panel role="img" aria-label="Carteira Ações Top 20 comparada a IBOV, IPCA e CDI"></canvas></div><div class="mini-note" id="proxyAcoesNote"></div><div class="chart-explain"><b>Como ler:</b> IBOV mede a bolsa brasileira, IPCA mede inflação e CDI mede a alternativa conservadora. A carteira exclui proventos em dinheiro e o IBOV considera o retorno total.</div></div>
         <div class="panel wide"><h3>Câmbio e cripto</h3><p>Cotações do snapshot e as cinco maiores criptomoedas por valor de mercado. A variação diária é uma métrica da fonte. Dados ausentes podem ser consultados ao abrir o painel, sem atualizar o ranking semanal.</p><div id="fxGrid" class="market-data-sections"></div></div>
       </div>
 
@@ -3382,7 +3381,7 @@
     }
     function ensureCsvControls(){
       document.querySelectorAll('table,canvas,#hybridDistributionBar').forEach((target,index)=>{
-        if(target.dataset.csvReady) return;
+        if(target.dataset.csvReady || target.hasAttribute('data-return-panel')) return;
         const chart=target.tagName==='CANVAS';
         const distribution=target.id==='hybridDistributionBar';
         if(chart && !target.closest('.chart-box')) return;
@@ -3561,7 +3560,7 @@
       });
       if(title) title.textContent=isMixed?'Ações + FIIs (50/50) vs referências':isFiis?'Top 20 FIIs vs referências':'Top 20 Ações vs referências';
       if(description) description.textContent=isMixed?'Metade em Top 20 Ações e metade em Top 20 FIIs, contra CDI, IFIX e IBOV.':isFiis?'Retorno por preço contra IFIX e CDI no mesmo período.':'Retorno acumulado contra IBOV e CDI no mesmo período.';
-      if(explain) explain.innerHTML=isMixed?'<b>Como ler:</b> a carteira mantém 50% em cada classe a cada observação semanal. Compare com CDI, IFIX e IBOV. As séries Top 20 usam preços e não reinvestem proventos.':isFiis?'<b>Como ler:</b> compare o Top 20 com IFIX e CDI, lembrando que a série da carteira usa preços e não reinveste proventos.':'<b>Como ler:</b> compare a seleção de ações com IBOV e CDI. Os cartões resumem retorno, excesso e pior queda no período.';
+      if(explain) explain.innerHTML=isMixed?'<b>Como ler:</b> a carteira mantém 50% em cada classe a cada observação semanal. Compare com CDI, IFIX e IBOV. As séries Top 20 usam preços e não reinvestem proventos.':isFiis?'<b>Como ler:</b> compare o Top 20 com IFIX e CDI, lembrando que a série da carteira usa preços e não reinveste proventos.':'<b>Como ler:</b> compare a seleção de ações com IBOV e CDI. Os cartões mostram a variação de preço, a pior queda e os valores finais das referências.';
       renderPortfolioComparison(
         'overviewPerformanceChart',
         'overviewPerformanceNote',
@@ -4326,7 +4325,7 @@ const CHART_PERIODS = {
       renderHybridHoldings(hybrid);
       if(state.returns){
         if(unavailable) unavailable.hidden=true;
-        return RadarReturns.render('hybridPortfolioChart','hybridPortfolioNote','hibrida',
+        return ReturnPanel.render('hybridPortfolioChart','hybridPortfolioNote','hibrida',
           'Carteira Híbrida · '+hybridProfileName(),['Top 20 Ações','Top 20 FIIs','CDI','IFIX','IVVB11'],'',hybrid);
       }
 
@@ -4482,7 +4481,7 @@ const CHART_PERIODS = {
     }
     function renderPortfolioComparison(chartId,noteId,comparisonKey,portfolioLabel,benchmarkNames,summaryId=''){
       const note=document.getElementById(noteId);
-      if(state.returns) return RadarReturns.render(chartId,noteId,comparisonKey,portfolioLabel,benchmarkNames,summaryId);
+      if(state.returns) return ReturnPanel.render(chartId,noteId,comparisonKey,portfolioLabel,benchmarkNames,summaryId);
       let comp=portfolioComparisonData(comparisonKey);
       let carteira=comp.carteira||[];
       if(comp.unavailable){

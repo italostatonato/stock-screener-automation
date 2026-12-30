@@ -145,7 +145,7 @@ excluído. Compara-se somente quando há níveis nas datas necessárias.
 IVVB11 usa preço em reais do COTAHIST na simulação e cotações do snapshot
 nas coletas. IMOB não tem série diária histórica validada. O IPCA permanece
 mensal nos indicadores. Os Top 20 medem preço sem proventos em dinheiro,
-logo o excesso contra índices de retorno total tem essa limitação.
+por isso a tela mostra os níveis finais de cada série separadamente, sem calcular excesso contra os índices de retorno total.
 Consulte a [auditoria das curvas](../research/radar/RETORNOS.md).
 
 **Campos de benchmark do snapshot.** `src/benchmark.py` usa Yahoo/yfinance
