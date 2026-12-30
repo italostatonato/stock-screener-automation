@@ -40,9 +40,9 @@ disponibilidade contemporânea do motor point-in-time.
 
 **Coletas do Radar** mede variação entre preços de tela das 20 posições da
 composição observada, usando datas comuns às duas classes. Uma cotação pode
-ser intradiária ou defasada. Ambas as origens exigem 20 posições comparáveis
+ser intradiária ou defasada. Antes de 31/08/2026, as carteiras ficam separadas em **Carteiras legadas** por divergirem dos rankings recalculados. As três origens exigem 20 posições comparáveis
 por classe, ajustam quantidades conhecidas e excluem proventos em dinheiro,
-custos e impostos. O gráfico reinicia em zero após lacunas. Não componha
+custos e impostos. Cada trecho tem sua própria base. Curva, resumo e CSV seguem o trecho selecionado. Não componha
 trechos desconectados. As comparações usam IFIX e IBOV de retorno total e
 CDI do SGS 12. A [auditoria das curvas](https://github.com/italostatonato/stock-screener-automation/blob/main/research/radar/RETORNOS.md)
 registra os intervalos válidos e as premissas de cada origem.

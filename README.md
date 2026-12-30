@@ -188,7 +188,9 @@ O [site da Psyche](https://italostatonato.github.io/stock-screener-automation/) 
 - **Top 20:** ações, FIIs e recorrentes, com fichas por ativo quando há dados publicados.
 - **Indicadores:** macroeconomia, câmbio, cripto e benchmarks. A Frankfurter compara o câmbio com a referência anterior, com data, não com uma janela deslizante de 24h.
 
-O ranking e as fichas usam as capturas do Radar. Os gráficos de desempenho abrem em **Simulação retrospectiva**, com rankings reconstruídos, dados revistos e execução teórica no fechamento do primeiro pregão da semana. **Coletas do Radar** mede variações de preços de tela das seleções publicadas. As duas origens permanecem separadas. Cada intervalo exige as 20 posições por classe. Após uma lacuna, a curva recomeça em zero e o resumo usa o último trecho.
+O ranking e as fichas usam as capturas do Radar. Os gráficos de desempenho abrem em **Simulação retrospectiva**, com rankings reconstruídos, dados revistos e execução teórica no fechamento do primeiro pregão da semana. **Coletas do Radar** usa preços de tela das carteiras conciliadas desde 31/08/2026. **Carteiras legadas** preserva separadamente os sinais anteriores cujas composições diferem dos rankings recalculados. Cada intervalo exige as 20 posições por classe.
+
+**Tudo** pesquisa todo o período e lista os trechos contínuos com suas datas e variações. O painel abre o trecho com mais pontos, preferindo o mais recente em caso de empate. Ao escolher outro, mudam juntos curva, referências, resumo, consulta por data e CSV. O retorno de preço do Top 20 e o retorno total de IBOV e IFIX aparecem separadamente.
 
 Os Top 20 medem variação de preço com ajustes de quantidade conhecidos, sem proventos em dinheiro, custos ou impostos. A carteira 50/50 recompõe as metades por semana. A **Híbrida** aplica os pesos no início de cada trecho e deixa os blocos variarem, sem aportes posteriores ou vendas entre eles. A revisão trimestral usa o caixa informado em um simulador separado.
 

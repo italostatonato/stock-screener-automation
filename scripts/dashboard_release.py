@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta
@@ -65,7 +66,26 @@ def public_json(url: str):
         return json.load(response)
 
 
-def publication_errors(expected: dict, fetch=public_json) -> list[str]:
+def public_bytes(url: str) -> bytes:
+    request = Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "Radar-Publication-Check"})
+    with urlopen(request, timeout=12) as response:
+        return response.read()
+
+
+def return_assets(root: Path) -> dict[str, str]:
+    """Bind the URLs in the HTML to the exact files served, including version queries."""
+    html = (root / "index.html").read_text(encoding="utf-8")
+    result = {}
+    for name in ("retornos.js", "retornos-view.js", "retornos.css"):
+        path = "assets/psyche/" + name
+        matches = re.findall(r'"(' + re.escape(path) + r'\?v=[a-zA-Z0-9.-]+)"', html)
+        if len(matches) != 1:
+            raise ValueError(f"Falta uma referência única e versionada para {name}")
+        result[matches[0]] = hashlib.sha256((root / path).read_bytes()).hexdigest()
+    return result
+
+
+def publication_errors(expected: dict, fetch=public_json, fetch_bytes=public_bytes) -> list[str]:
     snapshot = expected["snapshot"]
     errors = []
     for origin in ORIGINS:
@@ -88,6 +108,14 @@ def publication_errors(expected: dict, fetch=public_json) -> list[str]:
             for filename, digest in expected.get("audit_sha256", {}).items():
                 if snapshot_digest(fetch(f"{data_url}/{filename}")) != digest:
                     raise ValueError(f"auditoria divergente em {filename}")
+            assets = expected.get("return_assets_sha256", {})
+            if assets:
+                html = fetch_bytes(origin + "/")
+                for path, digest in assets.items():
+                    if path.encode() not in html:
+                        raise ValueError(f"HTML não referencia {path}")
+                    if hashlib.sha256(fetch_bytes(f"{origin}/{path}")).hexdigest() != digest:
+                        raise ValueError(f"recurso divergente em {path}")
         except (OSError, ValueError) as exc:
             errors.append(f"{origin}: {exc}")
     return errors
@@ -149,6 +177,7 @@ def main() -> int:
             marker = {"commit": args.commit, "snapshot": day.isoformat(), "snapshot_sha256": snapshot_digest(payload)}
             marker["history_sha256"] = {FILES[k]: snapshot_digest(v) for k, v in histories.items()}
             if (args.data_dir / "historico/retornos.json").exists():
+                marker["return_assets_sha256"] = return_assets(args.data_dir.parent)
                 paths = ["historico/retornos.json", "historico/indices.json",
                          "historico/observados.json", "ml-audit/index.json", "ml-audit/2026-12-21.json"]
                 marker["audit_sha256"] = {

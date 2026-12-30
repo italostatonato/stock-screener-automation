@@ -1,95 +1,213 @@
-/* Price returns. No interpolation, portfolio substitutions or joining across breaks. */
-const RadarReturns = (()=>{
+/* Top 20. Contract: interval returns are fractions, presentation levels are
+   percentage points. A view has at most one base. No DOM or Chart.js state. */
+const RadarReturns = (() => {
+  const method='Top 20';
   const components=['acoes_top20','fiis_top20','cdi','ivvb11'];
-  const positive=x=>Number.isFinite(x)&&x>0;
-  const valid=w=>w?.cobertura===20 && Number.isFinite(w.retorno) && w.retorno>=-1;
-  const key=w=>w.inicio+'/'+w.fim;
+  const periods={'1M':1,'3M':3,'6M':6,'12M':12,'18M':18,'24M':24,ALL:0};
+  const key=r=>r.start+'/'+r.end;
+  const iso=d=>typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+    Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d;
+  const valid=w=>w?.cobertura===20 && Number.isFinite(w.retorno) && w.retorno>=-1 &&
+    (!w.falhas || (Array.isArray(w.falhas)&&!w.falhas.length));
+  const error=message=>{throw new Error(message);};
+  const pct=x=>x==null?null:100*(x-1);
+
   function intervals(source,kind,cutoff){
-    const actions=new Map((source?.acoes||[]).map(w=>[key(w),w]));
-    const funds=new Map((source?.fiis||[]).map(w=>[key(w),w]));
-    const pairs=kind==='fiis'?funds:actions;
-    const rows=[];
-    for(const [id,row] of pairs){
-      if(row.fim>cutoff) continue;
-      const a=actions.get(id),f=funds.get(id);
-      const required=kind==='acoes'?[a]:kind==='fiis'?[f]:[a,f];
-      if(required.some(w=>!w)) continue; // no shared interval
-      const ok=required.every(valid);
-      rows.push({start:row.inicio,end:row.fim,a:a?.retorno,f:f?.retorno,ok,
-        errors:required.flatMap(w=>w.falhas||[]),adjustments:required.flatMap(w=>w.ajustes||[])});
+    if(!iso(cutoff)||!['acoes','fiis','misto','hibrida'].includes(kind)) error('Seleção inválida.');
+    const classes=['acoes','fiis'].includes(kind)?[kind]:['acoes','fiis'];
+    const books=classes.map(cls=>{
+      if(!Array.isArray(source?.[cls])) error('Arquivo de retornos indisponível.');
+      const entries=source[cls].filter(w=>{
+        if(!iso(w?.fim)) error('Intervalo sem data de fim válida.');
+        return w.fim<=cutoff;
+      });
+      const book=new Map();
+      let prev='';
+      for(const w of entries){
+        if(!iso(w.inicio)||!iso(w.fim)||w.inicio>=w.fim||prev>w.inicio ||
+          (w.sinal!=null && (!iso(w.sinal)||w.sinal>w.inicio))) error('Datas de retorno inconsistentes.');
+        book.set(w.inicio+'/'+w.fim,w);
+        prev=w.fim;
+      }
+      return {book,start:entries[0]?.inicio,end:entries.at(-1)?.fim};
+    });
+    if(books.some(b=>!b.book.size)) return [];
+    const start=books.map(b=>b.start).sort().at(-1),end=books.map(b=>b.end).sort()[0];
+    const result=[];
+    const ids=new Set(books.flatMap(b=>[...b.book.keys()]));
+    for(const id of [...ids].sort()){
+      const [a,b]=id.split('/');
+      if(a<start||b>end) continue;
+      const pair=books.map(t=>t.book.get(id));
+      const errors=pair.flatMap((w,i)=>valid(w)?[]:
+        [classes[i]+' · '+(Array.isArray(w?.falhas)&&w.falhas.length?w.falhas.join(', '):
+          w?'cobertura inválida':'intervalo ausente')]);
+      const last=result.at(-1);
+      if(last&&last.end<a) result.push({start:last.end,end:a,ok:false,errors:['intervalo ausente']});
+      result.push({start:a,end:b,a:pair[classes.indexOf('acoes')]?.retorno,
+        f:pair[classes.indexOf('fiis')]?.retorno,ok:!errors.length,errors});
     }
-    return rows;
+    return result;
   }
+
   function blocks(rows){
     const result=[];
     let block;
     for(const row of rows){
-      if(!row.ok){ block=null;continue; }
-      if(!block||block.at(-1).end!==row.start){
-        block=[];
-        result.push(block);
-      }
+      if(!row.ok){block=null;continue;}
+      if(!block||block.at(-1).end!==row.start){block=[];result.push(block);}
       block.push(row);
     }
     return result;
   }
+
   function indexMaps(indices,etf){
-    return Object.fromEntries(Object.entries({...indices,IVVB11:etf}).map(([key,points])=>[
-      key,new Map((points||[]).filter(r=>positive(r.valor)).map(r=>[r.data,r.valor]))
-    ]));
-  }
-  function calculate(rows,kind,refs,weights,names,weekly){
-    const spans=[];
-    for(const block of blocks(rows)){
-      const dates=[block[0].start,...block.map(r=>r.end)];
-      const isHybrid=kind==='hibrida';
-      // Proventos em dinheiro e fluxos futuros não entram nesses níveis.
-      const eligible=d=>!isHybrid||((!weights.cdi||refs.CDI?.has(d))&&(!weights.ivvb11||refs.IVVB11?.has(d)));
-      const selection=weekly(dates.filter(eligible));
-      // An opening weekend has no index level. Keep original prices in the archive.
-      if(refs.IBOV&&refs.IFIX&&refs.CDI){
-        const common=selection.findIndex(d=>refs.IBOV.has(d)&&refs.IFIX.has(d)&&refs.CDI.has(d));
-        if(common>0&&common<selection.length-1) selection.splice(0,common);
+    const refs={};
+    for(const [name,points] of Object.entries({...indices,IVVB11:etf})){
+      const levels=new Map();
+      if(Array.isArray(points)) for(const p of points){
+        if(!iso(p?.data)) continue;
+        const v=p.valor;
+        // A conflicting duplicate is not a licence to choose the last print.
+        levels.set(p.data,Number.isFinite(v)&&v>0&&(!levels.has(p.data)||levels.get(p.data)===v)?v:null);
       }
-      if(selection.length<2) continue;
-      const start=selection[0],end=selection.at(-1);
-      const levels={acoes_top20:1,fiis_top20:1};
-      const relative=(name,d)=>{
+      refs[name]=new Map([...levels].filter(([,v])=>v!==null));
+    }
+    return refs;
+  }
+
+  function lastInWeek(dates){
+    const weeks=new Map();
+    for(const d of dates){
+      const t=new Date(d);
+      weeks.set(t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7),d);
+    }
+    return [...weeks.values()];
+  }
+
+  // Compound within the week before applying the 50/50 weights. Hybrid
+  // weights apply once to the initial capital, never to subsequent weeks.
+  function accumulate(block,dates,kind,refs,weights,names){
+    const start=dates[0],end=dates.at(-1);
+    let cursor=block.findIndex(r=>r.start===start),a=1,f=1,mix=1;
+    const points=dates.map(date=>{
+      let ra=1,rf=1;
+      while(cursor<block.length && block[cursor].end<=date){
+        const row=block[cursor++];
+        if(kind!=='fiis') ra*=1+row.a;
+        if(kind!=='acoes') rf*=1+row.f;
+      }
+      a*=ra; f*=rf; mix*=(ra+rf)/2;
+      const relative=name=>{
         const m=refs[name];
-        return m?.has(start)&&m.has(d)?m.get(d)/m.get(start):null;
+        return m?.has(start)&&m.has(date)?pct(m.get(date)/m.get(start)):null;
       };
-      let mixed=1,cursor=dates.indexOf(start);
-      const points=selection.map((d,i)=>{
-        let ra=1,rf=1;
-        while(cursor<block.length&&block[cursor].end<=d){
-          const r=block[cursor++];
-          if(kind!=='fiis') ra*=1+r.a;
-          if(kind!=='acoes') rf*=1+r.f;
-        }
-        mixed*=.5*(ra+rf);
-        levels.acoes_top20*=ra;
-        levels.fiis_top20*=rf;
-        levels.cdi=relative('CDI',d);
-        levels.ivvb11=relative('IVVB11',d);
-        const componentReturns={contributions:{}};
-        for(const k of components){
-          componentReturns[k]=levels[k]==null?null:100*(levels[k]-1);
-          if(isHybrid) componentReturns.contributions[k]=weights[k]===0?0:weights[k]*componentReturns[k];
-        }
-        const value=isHybrid?Object.values(componentReturns.contributions).reduce((a,b)=>a+b,0)
-          :kind==='misto'?(mixed-1)*100:componentReturns[kind+'_top20'];
-        const comparisons=names.map(name=>{
-          if(name==='Top 20 Ações') return componentReturns.acoes_top20;
-          if(name==='Top 20 FIIs') return componentReturns.fiis_top20;
-          const ratio=relative(name,d);
-          return ratio===null?null:(ratio-1)*100;
-        });
-        return {date:d,base:start,values:[value,...comparisons],componentReturns};
-      });
-      spans.push({start,end,points});
+      const c={acoes_top20:kind==='fiis'?null:pct(a),fiis_top20:kind==='acoes'?null:pct(f),
+        cdi:relative('CDI'),ivvb11:relative('IVVB11'),contributions:{}};
+      let value=kind==='misto'?pct(mix):c[kind+'_top20'];
+      if(kind==='hibrida'){
+        for(const k of components) c.contributions[k]=weights[k]===0?0:weights[k]*c[k];
+        value=Object.values(c.contributions).reduce((x,y)=>x+y);
+      }
+      const comparisons=names.map(n=>n==='Top 20 Ações'?c.acoes_top20:n==='Top 20 FIIs'?c.fiis_top20:relative(n));
+      if(!Number.isFinite(value)) error('Níveis inválidos.');
+      return {date,base:start,values:[value,...comparisons],componentReturns:c};
+    });
+    return {start,end,points};
+  }
+
+  function calculate(rows,kind,refs,weights,names,weekly,missing=[]){
+    const spans=[],hybrid=kind==='hibrida';
+    if(hybrid && (!components.every(k=>Number.isFinite(weights?.[k])&&weights[k]>=0) ||
+       Math.abs(components.reduce((t,k)=>t+weights[k],0)-1)>1e-8)) error('Confira os pesos da carteira.');
+    for(const block of blocks(rows)){
+      const dates=weekly([block[0].start,...block.map(r=>r.end)]);
+      // Preserve the collected series' convention for a weekend opening.
+      if(weekly===lastInWeek && !hybrid){
+        const common=dates.findIndex(d=>['IBOV','IFIX','CDI'].every(n=>refs[n]?.has(d)));
+        if(common>0&&common<dates.length-1) dates.splice(0,common);
+      }
+      let run=[];
+      const close=()=>{
+        if(run.length>=2) spans.push(accumulate(block,run,kind,refs,weights,names));
+        run=[];
+      };
+      for(const date of dates){
+        const absent=hybrid?['CDI','IVVB11'].filter(n=>weights[n.toLowerCase()]>0&&!refs[n]?.has(date)):[];
+        if(absent.length){close();missing.push(date+' · '+absent.join(', '));}
+        else run.push(date);
+      }
+      close();
     }
     return spans;
   }
+
+  function minus(date,n){
+    const d=new Date(date), day=d.getUTCDate();
+    d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-n);
+    d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
+    return d.toISOString().slice(0,10);
+  }
+
+  function view({data,etf,cutoff,kind,title,period,origin,names,hidden=[],weights,segment}){
+    const trial=origin==='simulacao',legacy=origin==='legado';
+    const source=trial?data?.history:data?.observed;
+    const result={method,origin:trial?'Simulação retrospectiva':legacy?'Carteiras legadas':'Coletas do Radar',
+      period,title,spans:[],series:[],gaps:[],missing:[],cutoff,kind};
+    try{
+      if(!trial && !legacy && origin!=='coletas') error('Origem inválida.');
+      if(!Object.hasOwn(periods,period)) error('Período inválido.');
+      if(trial && (source?.versao!==1 || source.tipo!=='SIMULACAO_RETROSPECTIVA' ||
+        source.metodo!=='984c9846af3da262b44ca2aea243e24f81818cc627343766db0b0fa759948042'))
+        error('Arquivo de simulação do Top 20 ausente ou incompatível.');
+      // Shared endpoint, different holdings. Never compound across the transition.
+      const all=intervals(source,kind,cutoff).filter(r=>trial ||
+        (legacy?r.end<='2026-08-31':r.start>='2026-08-31'));
+      if(!all.length) error('Sem intervalos completos até esta coleta.');
+      const end=all.at(-1).end;
+      const start=periods[period]?minus(end,periods[period]):all[0].start;
+      const rows=all.filter(r=>r.start>=start);
+      result.window={start:rows[0]?.start||start,end};
+      result.gaps=rows.filter(r=>!r.ok);
+      const refs=indexMaps(data.indices?.versao===1?data.indices.series:{},trial?source.ivvb11:etf);
+      const spans=calculate(rows,kind,refs,weights,names,trial?ds=>ds:lastInWeek,result.missing);
+      result.spans=spans;
+      if(!spans.length) error('Sem dois pontos consecutivos válidos neste período.');
+      const longest=spans.reduce((a,b)=>a.points.length>b.points.length?a:b);
+      const active=spans.find(s=>key(s)===segment)||longest;
+      result.active=active;
+      result.longest=key(longest);
+      const points=active.points;
+      result.options=names.map((label,i)=>{
+        const values=points.map(p=>p.values[i+1]),absent=points.filter((p,j)=>values[j]===null).map(p=>p.date);
+        const available=values.length-absent.length>=2;
+        return {label,values,absent,available,on:available&&!hidden.includes(label)};
+      });
+      result.series=[{label:title,values:points.map(p=>p.values[0])},...result.options.filter(s=>s.on)];
+      let peak=1,drawdown=0;
+      for(const v of result.series[0].values){
+        const level=1+v/100;
+        peak=Math.max(peak,level);drawdown=Math.min(drawdown,pct(level/peak));
+      }
+      result.total=points.at(-1).values[0];
+      result.drawdown=drawdown;
+    }catch(e){result.error=e.message;result.active=null;result.series=[];}
+    return result;
+  }
+
+  function basis(name){
+    if(['IBOV','IFIX','IMOB'].includes(name)) return 'retorno total';
+    if(name==='CDI') return 'taxa acumulada';
+    return name.startsWith('Carteira Híbrida')?'retorno teórico':'retorno de preço';
+  }
+
+  function csv(v){
+    if(!v.active||v.error) return [];
+    return [['Data','Origem','Base do trecho','Fim do trecho','Método',...v.series.map(s=>s.label+' · '+basis(s.label)+' (%)')],
+      ...v.active.points.map((p,i)=>[p.date,v.origin,v.active.start,v.active.end,v.method,
+        ...v.series.map(s=>s.values[i]==null?'':Number(s.values[i].toFixed(12)))])];
+  }
+
   const get=async path=>{
     const res=await fetch('data/'+path+'.json',{cache:'no-store'});
     if(!res.ok) throw Error('Falha carregando '+path);
@@ -116,116 +234,6 @@ const RadarReturns = (()=>{
     }
     return result;
   }
-
-  function controls(id,labels){
-    ensureChartPeriodControls(id,labels);
-    const bar=document.querySelector('.chart-periodbar[data-chart="'+id+'"]');
-    if(!bar) return;
-    let wrap=bar.parentNode.querySelector('.returns-source[data-for="'+id+'"]');
-    if(!wrap){
-      wrap=document.createElement('div');
-      wrap.dataset.for=id;
-      wrap.className='returns-source';
-      wrap.setAttribute('role','group');
-      wrap.setAttribute('aria-label','Origem dos retornos');
-      bar.before(wrap);
-      for(const [key,title] of [['simulacao','Simulação retrospectiva'],['coletas','Coletas do Radar']]){
-        const btn=document.createElement('button');
-        btn.type='button';btn.dataset.origin=key;btn.textContent=title;
-        btn.onclick=()=>{
-          state.returnOrigin=key;
-          renderOverviewPerformance();renderHybridPortfolio();renderProxyCharts();
-        };
-        wrap.append(btn);
-      }
-    }
-    wrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.origin===state.returnOrigin)));
-  }
-
-  function render(id,noteId,comparison,title,names,summaryId,hybrid){
-    const kind=comparison.replace('comparativo_','');
-    const isHybrid=kind==='hibrida';
-    const {history,indices,observed}=state.returns;
-    state.returnOrigin??='simulacao';
-    const trial=state.returnOrigin==='simulacao';
-    const origin=trial?'Simulação retrospectiva':'Coletas do Radar';
-    const all=intervals(trial?history:observed,kind,state.selectedDate);
-    const dates=[...new Set(all.flatMap(r=>[r.start,r.end]))];
-    controls(id,dates);
-    const win=labelsForPeriod(dates,id);
-    const rows=all.filter(r=>r.start>=win[0]&&r.end<=win.at(-1));
-    const refs=indexMaps(indices?.series,trial?history?.ivvb11:state.data.benchmarks?.IVVB11);
-    const weights=isHybrid?hybridSettings.weights:null;
-    const spans=calculate(rows,kind,refs,weights,names,trial?d=>d:weeklyLabels);
-    const note=document.getElementById(noteId);
-    const summary=summaryId&&document.getElementById(summaryId);
-    const gaps=rows.filter(r=>!r.ok);
-    const messages=gaps.map(r=>fmtDateShort(r.start)+' → '+fmtDateShort(r.end)+' · '+r.errors.join(', '));
-    const last=spans.at(-1);
-    document.querySelectorAll('.chart-ai[data-chart="'+id+'"]').forEach(item=>item.remove());
-    if(!last){
-      if(summary) summary.replaceChildren();
-      if(isHybrid) renderHybridTable(hybrid,{});
-      emptyPortfolioChart(id,noteId,origin+' · Sem dois pontos comparáveis nesta janela. '+messages.join(' / '));
-      return;
-    }
-    const points=spans.flatMap((s,i)=>i?[null,...s.points]:s.points);
-    const labels=points.map(p=>p?.date||'Lacuna');
-    const datasets=[title.replace(/^Carteira (?!Híbrida)/,''),...names].map((label,i)=>({
-      label,origin,bases:points.map(p=>p?.base||''),data:points.map(p=>p?.values[i]??null),
-      spanGaps:false,tension:0,borderWidth:i?2:3,pointRadius:points.length>60?0:i?1.3:2,
-      pointHitRadius:6,...(isHybrid&&!i?{color:hybridProfileColor()}:{})
-    })).filter(ds=>ds.data.filter(Number.isFinite).length>=2);
-    const lastSeries=datasets.map(ds=>({...ds,data:ds.data.slice(-last.points.length)}))
-      .filter(ds=>Number.isFinite(ds.data.at(-1))&&Number.isFinite(ds.data[0]));
-    const range=s=>fmtDateShort(s.start)+' a '+fmtDateShort(s.end);
-    const unavailable=names.filter(n=>!lastSeries.some(ds=>ds.label===n));
-    const truncated=last.end!==win.at(-1)||spans[0].start!==win[0];
-    const method=trial?
-      'Sinal com corte anterior à segunda. Compra no fechamento do primeiro pregão da semana. Dados revisados e aproximações podem incorporar informações conhecidas só depois do sinal.':
-      'Variação observada entre coletas completas. Usa preços de tela, que podem estar defasados. Não representa operações executadas.';
-    const headline=origin+' · '+range({start:spans[0].start,end:last.end})+'. '+
-      (spans.length>1?spans.length+' trechos independentes. Cada trecho reinicia em 0%. ':'')+
-      ((truncated||spans.length>1)?'Resultado do último trecho de '+range(last)+'. ':'')+
-      (isHybrid?'Pesos iniciais, sem aportes posteriores ou vendas entre blocos. ':'')+
-      (gaps.length?gaps.length+(gaps.length===1?' intervalo sem as 20 posições. ':' intervalos sem as 20 posições. '):'');
-    note.replaceChildren();
-    const intro=document.createElement('strong');intro.textContent=headline;note.append(intro);
-    note.append(method+' Top 20 por preço, sem proventos em dinheiro, custos ou impostos. Índices podem incorporar proventos.');
-    if(names.includes('IMOB')&&!refs.IMOB?.size&&trial) note.append(' IMOB indisponível. Só 9 das 477 datas coincidem, quatro com leituras conflitantes.');
-    if(unavailable.length) note.append(' Sem base e fim comparáveis para '+unavailable.join(', ')+'.');
-    const detail=document.createElement('details');
-    const caption=document.createElement('summary');caption.textContent='Trechos, lacunas e fontes';detail.append(caption);
-    const line=t=>{const p=document.createElement('p');p.textContent=t;detail.append(p);};
-    for(const s of spans) line(range(s)+' · '+signedPctPoint(s.points.at(-1).values[0],1)+' · '+s.points.length+' pontos.');
-    messages.forEach(text=>line('Interrupção em '+text+'.'));
-    if(truncated) line('Janela solicitada de '+range({start:win[0],end:win.at(-1)})+'. Sem extrapolar os pontos disponíveis.');
-    if(trial) line('COTAHIST B3 por ISIN. Ajustes de quantidade por eventos documentados. Sinais reconstruídos até '+fmtDateShort(history[kind==='fiis'?'fiis':'acoes'].at(-1)?.fim)+'.');
-    if(isHybrid) line('IVVB11 · '+(trial?'COTAHIST B3':'cotações das coletas')+'. Só há pontos com referências disponíveis para os componentes com peso.');
-    for(const name of names.filter(n=>!n.startsWith('Top 20'))){
-      const meta=indices?.metadados?.[name];
-      const missing=points.filter(p=>p&&!refs[name]?.has(p.date));
-      line(name+' · '+(meta?.fonte||'sem série diária compatível')+'. '+(meta?.nota||'')+
-        (missing.length?' Ausente em '+missing.length+' de '+points.filter(Boolean).length+' datas, de '+fmtDateShort(missing[0].date)+' a '+fmtDateShort(missing.at(-1).date)+'.':''));
-    }
-    note.append(detail);
-    if(summary){
-      overviewPerformanceSummary(summaryId,comparison,lastSeries);
-      const p=document.createElement('strong');p.textContent=origin+' · '+range(last);
-      summary.prepend(p);
-    }
-    if(isHybrid) renderHybridTable(hybrid,last.points.at(-1).componentReturns);
-    makeChart(id,{type:'line',data:{labels,datasets},options:baseOptions({
-      interaction:{mode:'index',intersect:false},
-      plugins:{valueLabelPlugin:{enabled:true,datasetIndex:0,suffix:'%',maxLabels:window.innerWidth<=440?3:6,hideZero:true,color:'#1f3552'},
-        tooltip:{callbacks:{title:items=>fmtDateShort(items[0]?.label),
-          label:c=>c.dataset.label+' · '+signedPctPoint(c.parsed.y,1),
-          footer:items=>'Base de '+fmtDateShort(items[0].dataset.bases[items[0].dataIndex])}}},
-      scales:{x:{title:axisTitle('Data'),ticks:{autoSkip:true,maxTicksLimit:window.innerWidth<=440?4:chartMaxTicks(id),maxRotation:0,minRotation:0,
-        callback:function(i){const d=labels[i];return d==='Lacuna'?'':points.length>50?d.slice(5,7)+'/'+d.slice(2,4):fmtDateShort(d).slice(0,5);}}},
-        y:{grace:'18%',title:axisTitle('Retorno (%)'),ticks:{callback:v=>fmtNum(v,1)+'%'}}}
-    })});
-  }
-  return {load,render,intervals,blocks,indexMaps,calculate};
+  return {load,intervals,blocks,indexMaps,calculate,periods,view,key,csv,basis};
 })();
 if(typeof module!=='undefined') module.exports=RadarReturns;
