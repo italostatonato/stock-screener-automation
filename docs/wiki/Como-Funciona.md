@@ -111,7 +111,7 @@ o diretório de saída do dashboard. O Excel conserva células numéricas.
 Metadados externos são escapados ao inserir texto em HTML e tooltips usam
 `textContent`. Os testes de rendering cobrem markup, aspas e entidades.
 
-`docs/index.html` carrega o módulo [retornos.js](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/assets/psyche/retornos.js) para as curvas e as revisões de ML. O navegador
+`docs/index.html` carrega o módulo [retornos.js](https://github.com/italostatonato/stock-screener-automation/blob/main/docs/assets/psyche/retornos.js) para as curvas e as revisões de ML. A camada de interface em `retornos-view.js` usa um único trecho da origem escolhida para todos os componentes e para o CSV. O navegador
 consome os snapshots e calcula a alocação, as quantidades inteiras e as curvas
 da carteira híbrida com os pesos selecionados. A máscara IMask é distribuída
 localmente em `docs/assets/vendor/`. Não há backend de ordens ou autenticação

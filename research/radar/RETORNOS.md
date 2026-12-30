@@ -1,4 +1,4 @@
-# Auditoria de retorno do Radar · 24/12/2026
+# Auditoria de retorno do Radar · 29/12/2026
 
 O painel tem duas leituras. A primeira aplica os rankings simulados já publicados à evolução do preço. A segunda mede variações entre preços de tela das carteiras registradas em cada coleta. Nenhuma das duas constitui uma conta investida. O backtest de pesquisa com custos permanece separado.
 
@@ -7,9 +7,25 @@ O painel tem duas leituras. A primeira aplica os rankings simulados já publicad
 | Ações | 23/08/2021 | 21/12/2026 | 276 de 278 | JBSS3 em 02 e 09/06/25 |
 | FIIs | 06/11/2017 | 07/12/2026 | 471 de 476 | MFII11 em 16/07/18, IRDM11 em 20/10/25, VCJR11 em 02/11/26 e OUJP11 em 07 e 14/12/26 |
 | Mista e Híbrida balanceada | 23/08/2021 | 07/12/2026 | 272 de 278 | União das falhas no período comum |
-| Coletas em comum | 04/07/2026 | 21/12/2026 | Ações 60 de 60 e FIIs 59 de 60 | RBRR11 sem cotação de saída em 09/11 |
+| Coletas em comum | 04/07/2026 | 28/12/2026 | Ações 61 de 61 e FIIs 60 de 61 | RBRR11 sem cotação de saída em 09/11 |
 
-**Tudo** mostra trechos independentes com base zero. Métricas, excesso, queda e valores em reais resumem o último trecho. Há retornos de cada trecho em “Trechos, lacunas e fontes”. O CSV indica origem e base. Nunca multiplicar trechos separados por lacunas. Os intervalos abrangem a seleção completa. Saídas sem preço, códigos ambíguos e reorganizações sem par comparável invalidam a semana. O último ranking não tem retorno futuro. Não avançar o último preço, ignorar o ativo ou trocá-lo por sobrevivente. A incompletude pode introduzir viés.
+**Tudo** pesquisa a história disponível e abre o trecho com mais pontos semanais. Em empate prevalece o mais recente. O seletor apresenta todos os trechos, cada um com datas e retorno próprios. Curva, cartões, pior queda desde um pico semanal, consulta, valores teóricos da Híbrida e CSV são da mesma seleção. A exportação identifica origem, base, fim, método e séries visíveis. IBOV e IFIX incluem proventos. Não calculamos excesso sobre esses índices. Nunca multiplicar trechos separados por lacunas. Os intervalos abrangem a seleção completa. Saídas sem preço, códigos ambíguos e reorganizações sem par comparável invalidam a semana. O último ranking não tem retorno futuro. Não avançar o último preço, ignorar o ativo ou trocá-lo por sobrevivente. A incompletude pode introduzir viés.
+
+## Conferência da revisão de 29/12
+
+A auditoria de 28/12 conciliou 2.540 preços das carteiras e as composições em 23 datas comuns desde 31/08. Nos 39 sinais comuns anteriores, as carteiras do arquivo de backtest divergem do recálculo dos rankings em ambas as classes. Em 06/07 coincidiram só 2 ações e 5 FIIs. Mantivemos esses sinais em **Carteiras legadas**, com saída até 31/08, sem encadear com **Coletas do Radar**. Entre 21 e 25/08 houve três sinais exclusivos de FIIs. A leitura semanal usa a última observação da semana, acumulando as variações intermediárias. Em aberturas sem índice, a base começa na primeira observação semanal comum que ainda permita medir um retorno. Na Híbrida, uma referência obrigatória ausente divide os trechos.
+
+| Controle de FIIs | Início | Fim | Variação de preço |
+|---|---|---|---:|
+| Simulação · Tudo · 1 | 06/11/2017 | 16/07/2018 | −5,6538% |
+| Simulação · Tudo · 2, padrão | 23/07/2018 | 20/10/2025 | −25,3751% |
+| Simulação · Tudo · 3 | 27/10/2025 | 03/11/2026 | −21,8777% |
+| Simulação · Tudo · 4 | 09/11/2026 | 07/12/2026 | −3,4574% |
+| Simulação · 1M | 23/11/2026 | 07/12/2026 | +3,3247% |
+| Coletas · último trecho | 09/11/2026 | 28/12/2026 | −4,7173% |
+| Coletas · 1M | 30/11/2026 | 28/12/2026 | −3,2227% |
+
+A simulação tenta avaliar até 21/12. As duas últimas saídas de FIIs esbarram em OUJP11. Nas coletas as referências IBOV, IFIX e CDI chegam até 21/12. Em 28/12 os cartões mostram ausência e o CSV deixa a célula vazia. A carteira mista simulada em Tudo tem quatro resultados independentes de −10,3871%, −0,4549%, −17,2980% e −0,8876%. Nenhum representa o retorno acumulado entre 2021 e 2026.
 
 ## Cálculo e fontes
 
@@ -34,6 +50,8 @@ python scripts/rebuild_ml_audit.py
 python -m pytest tests/ -q
 node --test tests/*.test.cjs
 python scripts/dashboard_release.py validate --minimum-date 2026-12-21
+python scripts/audit_return_inputs.py --json
+python scripts/check_returns_browser.py --shots .radar-cache/curvas
 python scripts/check_radar_browser.py
 python scripts/check_ranking_browser.py
 ```

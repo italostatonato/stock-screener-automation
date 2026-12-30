@@ -105,13 +105,13 @@ def check(origin, images=None):
                                     assert chart_info(chart)[3] is not None
                                 info = chart_info(chart)
                                 print(width, mode, info, flush=True)
-                                assert info[0] == ("2017-11-06" if mode == "fiis" else "2021-08-23")
-                                assert info[4] >= 1
+                                assert info[0] == ("2018-07-23" if mode == "fiis" else "2021-08-23")
+                                assert info[4] == 0
                                 assert "CDI" in info[2] and ("IFIX" if mode == "fiis" else "IBOV") in info[2]
                                 image(mode, "#" + chart)
                                 fits(mode)
                             click("[data-for=overviewPerformanceChart] [data-origin=coletas]")
-                            assert chart_info(chart)[0].startswith("2026-07")
+                            assert chart_info(chart)[0] >= "2026-08-31"
                             click("[data-for=overviewPerformanceChart] [data-origin=simulacao]")
                             if width == 1360:
                                 js("document.querySelector('#overviewPerformanceChart').closest('.chart-box')"
@@ -120,7 +120,7 @@ def check(origin, images=None):
                                 with next(Path(tmp).glob("*.csv")).open(encoding="utf-8-sig") as f:
                                     rows = list(csv.reader(f, delimiter=";"))
                                 assert rows[0][1:3] == ["Origem", "Base do trecho"], rows[0]
-                                assert rows[1][1] == "Simulação retrospectiva" and len(rows) > 250
+                                assert rows[1][1] == "Simulação retrospectiva" and len(rows) == 199
                         if tab == "hibrida":
                             chart = "hybridPortfolioChart"
                             period(chart)
@@ -192,7 +192,7 @@ def check(origin, images=None):
                             for name in ("proxyAcoesChart", "proxyFiisChart", "marketChart", "macroChart"):
                                 period(name)
                                 if name.startswith("proxy"):
-                                    assert chart_info(name)[0].startswith("2017" if "Fiis" in name else "2021")
+                                    assert chart_info(name)[0].startswith("2018" if "Fiis" in name else "2021")
                                     assert "CDI" in chart_info(name)[2]
                             assert "IMOB indisponível" in js("return document.getElementById('proxyFiisNote').textContent")
                             image("indicadores", "#proxyFiisChart")
