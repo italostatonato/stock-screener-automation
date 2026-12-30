@@ -123,6 +123,18 @@ Também verifica se o HTML referencia as mesmas versões de `retornos.js`,
 `retornos-view.js` e `retornos.css` e compara os bytes desses arquivos com
 os hashes do marcador. Uma revisão já confirmada nos dois endereços dispensa novo envio.
 
+A coleta reaproveita a resposta do SGS 12 recebida por `get_benchmarks`.
+O original fica cifrado em `data/reference-archive/DATA/RUN-TENTATIVA/sgs12.zip.cms`,
+fora do par de envelopes de ações e FIIs. O marcador inclui o hash de `indices.json`.
+A validação exige a correspondência de cada extensão do CDI com o hash do envelope.
+
+Se o job emitir aviso de CDI, confira a data de referência anterior, o calendário
+financeiro, a resposta do SGS 12 e os níveis diários do snapshot. Falta de taxa,
+fonte, conciliação ou criptografia mantém o último nível válido, sem copiá-lo
+para a nova data. Não repita a coleta de carteiras por causa do comparativo.
+A semana seguinte pode avançar se houver todas as taxas entre as bases, mantendo
+o ponto ausente. Revisar feriados da ANBIMA antes de 2030 ou após mudança oficial.
+
 Antes de publicar alterações nas curvas, rode `python scripts/audit_return_inputs.py`
 e `python scripts/check_returns_browser.py`. Depois repita o teste de navegador
 com `--origin URL` em ambos os sites e confira os arquivos de `--shots PASTA`.

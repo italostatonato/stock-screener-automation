@@ -10,7 +10,7 @@ base 100 para permitir comparação visual de crescimento.
 """
 
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from time import sleep
 
 import pandas as pd
@@ -88,6 +88,7 @@ def _fetch_bcb(codigo: int, meses: int = 13) -> pd.DataFrame:
         try:
             resp = requests.get(url, timeout=15)
             resp.raise_for_status()
+            captured = datetime.now(timezone.utc)
             data = resp.json()
 
             if not data:
@@ -97,6 +98,9 @@ def _fetch_bcb(codigo: int, meses: int = 13) -> pd.DataFrame:
             df["data"] = pd.to_datetime(df["data"], format="%d/%m/%Y")
             df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
             df = df.dropna(subset=["valor"]).sort_values("data").reset_index(drop=True)
+            if codigo == 12 and getattr(resp, "content", None):
+                # Reuse the original response, never recover rates from rounded levels.
+                df.attrs["sgs12"] = (url, captured, resp.content)
             return df
         except requests.RequestException as error:
             status = getattr(error.response, "status_code", None)
@@ -148,6 +152,8 @@ def get_benchmarks(meses: int = 13) -> dict:
     for nome, codigo in BCB_SERIES.items():
         df_raw = _fetch_bcb(codigo, meses)
         result[nome] = _acumular_base100(df_raw)
+        if "sgs12" in df_raw.attrs:
+            result[nome].attrs["sgs12"] = df_raw.attrs["sgs12"]
         logger.info(
             f"  {nome} (BCB {codigo}): {len(result[nome])} pontos "
             f"{'OK' if not result[nome].empty else 'VAZIO'}"

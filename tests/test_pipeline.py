@@ -88,3 +88,20 @@ def test_operational_pipeline_trains_seven_day_horizon(stages):
     assert set(stages["append_collection"].call_args.args[3]) == {"acoes", "fiis"}
     assert stages["run_ml_pipeline"].call_args.kwargs["horizon"] == 7
     assert stages["run_data_quality_checks"].call_args.kwargs["expected_date"] == pipeline.current_run_date()
+
+
+def test_weekly_uses_same_sgs_response_and_does_not_retry_an_official_collection(stages, monkeypatch, tmp_path):
+    archive_response = ("url", "received", b"private")
+    series = pd.DataFrame({"valor": [100.]})
+    series.attrs["sgs12"] = archive_response
+    stages["get_benchmarks"].return_value = {"CDI": series}
+    (tmp_path/"docs/data/historico/indices.json").write_text("{}")
+    append = Mock(side_effect=ValueError("sem evidência"))
+    monkeypatch.setattr(pipeline, "update_cdi", append)
+    pipeline.main()
+    stages["get_benchmarks"].assert_called_once()
+    stages["append_collection"].assert_called_once()
+    append.assert_called_once()
+    assert append.call_args.args[2] == archive_response
+    assert "sgs12" not in stages["export_dashboard_json"].call_args.kwargs["benchmarks"]["CDI"].attrs
+    stages["deliver_excel"].assert_called_once()
