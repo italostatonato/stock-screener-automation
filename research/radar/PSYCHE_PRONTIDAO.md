@@ -109,6 +109,6 @@ Dos 486 DY de fundos que deixam de atender à exigência, 477 falham só por atu
 ## Próximas integrações
 
 1. Preservar os universos V1. Acrescentar um fluxo independente com identificação histórica, classe, negócio, unidade da cota ou ação e calendário autorizado. Arquivar originais protegidos, protocolo, revisão, hora de disponibilidade e hashes em cada execução.
-2. Para ações, conciliar FCA, FRE, DFP e ITR, escopo e escala da quantidade integralizada. Para FIIs, conciliar mensal e quatro trimestres e segregar FIAGRO na classificação vigente. As [entregas](https://dados.cvm.gov.br/dataset/fi-doc-entrega) ajudam a localizar versões ausentes.
+2. Para [ações](PSYCHE_ACOES.md), conciliar FCA, FRE, DFP e ITR, escopo e escala da quantidade integralizada. Para [FIIs](PSYCHE_FIIS.md), conciliar mensal e quatro trimestres e segregar FIAGRO na classificação vigente. As [entregas](PSYCHE_ENTREGAS.md) ajudam a localizar versões ausentes.
 3. Priorizar nos fundos a atualização dos avisos por CNPJ e ISIN até o pregão do preço. Conferir retificações, pagamento versus data-com, natureza do evento, amortizações e alterações de capital. A frequência das distribuições não comprova que a fonte foi atualizada.
 4. Antes de habilitar coletas V2, verificar autorização de automação e uso, executar em paralelo, investigar os cruzamentos de piso e conferir o funil completo. Se faltar evidência, manter a semana sem coleta V2. A remoção do passo de diagnóstico não exige migração ou reversão de dados.

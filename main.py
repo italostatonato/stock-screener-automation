@@ -570,5 +570,23 @@ def main():
     )
 
 
+def run_psyche15(argv):
+    import argparse
+    from src.psyche15_store import collect
+
+    parser = argparse.ArgumentParser(description="Coleta versionada do Radar, a partir de insumos pré-score.")
+    parser.add_argument("--psyche15", type=Path, required=True)
+    parser.add_argument("--dashboard", type=Path, required=True)
+    parser.add_argument("--arquivo", type=Path, required=True)
+    args = parser.parse_args(argv)
+    changed = collect(args.psyche15, args.dashboard, args.arquivo,
+                      os.getenv("SCREENER_RAW_RECIPIENT", "config-data/raw-archive-recipient.pem"),
+                      expected_day=current_run_date())
+    print("Nova coleta v2" if changed else "Coleta v2 já arquivada, sem nova observação")
+
+
 if __name__ == "__main__":
-    main()
+    if "--psyche15" in sys.argv:
+        run_psyche15(sys.argv[1:])
+    else:
+        main()
